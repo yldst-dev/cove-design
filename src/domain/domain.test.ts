@@ -245,7 +245,8 @@ test("api key domain operations create, rotate, revoke, remove, and purge immuta
 test("agent spec catalog, rule filtering, and component search return accurate results", () => {
   assert.equal(AGENT_ENDPOINTS.length, 12)
   assert.equal(buildEndpointUrl("/llms.txt"), "https://cove.design.yldst.com/llms.txt")
-  assert.equal(COVE_DESIGN_RULES.length, 20)
+  assert.equal(COVE_DESIGN_RULES.length, 21)
+  assert.ok(COVE_DESIGN_RULES.some((r) => r.id === "sheet-slide-transition"))
   assert.equal(COVE_COMPONENT_CATALOG.length, 30)
 
   assert.equal(filterDesignRules(COVE_DESIGN_RULES, "all").length, COVE_DESIGN_RULES.length)

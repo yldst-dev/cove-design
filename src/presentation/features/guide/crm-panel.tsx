@@ -22,7 +22,7 @@ import {
   WalletIcon,
 } from "lucide-react"
 import { AnimatePresence, motion } from "motion/react"
-import { useMemo, useState, type FormEvent } from "react"
+import { useEffect, useMemo, useState, type FormEvent } from "react"
 import { toast } from "sonner"
 
 import { formatKoreanDate } from "@/domain/calendar"
@@ -122,6 +122,7 @@ export function CrmPanel() {
   const [page, setPage] = useState(1)
   const [selectedIds, setSelectedIds] = useState<string[]>([])
   const [activeId, setActiveId] = useState<string | null>(null)
+  const [renderedAccount, setRenderedAccount] = useState<CrmAccount | null>(null)
   const [createOpen, setCreateOpen] = useState(false)
   const [newCompany, setNewCompany] = useState("")
   const [newOwner, setNewOwner] = useState("")
@@ -144,6 +145,14 @@ export function CrmPanel() {
     () => accounts.find((item) => item.id === activeId) ?? null,
     [accounts, activeId],
   )
+
+  useEffect(() => {
+    if (activeAccount) {
+      setRenderedAccount(activeAccount)
+    }
+  }, [activeAccount])
+
+  const displayedAccount = activeAccount ?? renderedAccount
 
   const visibleIds = paged.items.map((item) => item.id)
   const allVisibleSelected =
@@ -680,16 +689,22 @@ export function CrmPanel() {
         </DialogContent>
       </Dialog>
 
-      <Dialog open={activeAccount !== null} onOpenChange={(open) => !open && setActiveId(null)}>
+      <Dialog
+        open={activeAccount !== null}
+        onOpenChange={(open) => !open && setActiveId(null)}
+        onOpenChangeComplete={(open) => {
+          if (!open) setRenderedAccount(null)
+        }}
+      >
         <DialogContent variant="sheet">
-          {activeAccount && (
+          {displayedAccount && (
             <>
               <DialogHeader>
                 <div className="flex items-center gap-3">
-                  <Avatar initials={activeAccount.initials} />
+                  <Avatar initials={displayedAccount.initials} />
                   <div className="min-w-0">
-                    <DialogTitle>{activeAccount.company}</DialogTitle>
-                    <DialogDescription>{activeAccount.owner} 담당</DialogDescription>
+                    <DialogTitle>{displayedAccount.company}</DialogTitle>
+                    <DialogDescription>{displayedAccount.owner} 담당</DialogDescription>
                   </div>
                 </div>
               </DialogHeader>
@@ -698,13 +713,13 @@ export function CrmPanel() {
                 <div>
                   <p className="text-[13px] text-muted-foreground">계약 규모</p>
                   <p className="metric-figure mt-1 text-base font-semibold text-foreground">
-                    {formatKRW(activeAccount.amount)}
+                    {formatKRW(displayedAccount.amount)}
                   </p>
                 </div>
                 <div>
                   <p className="text-[13px] text-muted-foreground">최근 갱신</p>
                   <p className="metric-figure mt-1 text-sm font-medium text-foreground">
-                    {formatDate(activeAccount.updatedAt)}
+                    {formatDate(displayedAccount.updatedAt)}
                   </p>
                 </div>
               </div>
@@ -712,9 +727,9 @@ export function CrmPanel() {
               <div className="flex items-center justify-between gap-2 rounded-xl border border-border bg-card px-3.5 py-2.5">
                 <span className="inline-flex min-w-0 items-center gap-2 text-sm text-foreground">
                   <MailIcon className="size-4 shrink-0 text-muted-foreground" />
-                  <span className="truncate">{activeAccount.email}</span>
+                  <span className="truncate">{displayedAccount.email}</span>
                 </span>
-                <CopyButton value={activeAccount.email} label="이메일 복사" iconOnly />
+                <CopyButton value={displayedAccount.email} label="이메일 복사" iconOnly />
               </div>
 
               <div className="grid gap-4 sm:grid-cols-2">
@@ -722,9 +737,9 @@ export function CrmPanel() {
                   <span className="text-sm font-medium text-foreground">진행 단계</span>
                   <Select<CrmStage>
                     items={CRM_STAGE_LABELS}
-                    value={activeAccount.stage}
+                    value={displayedAccount.stage}
                     onValueChange={(value) => {
-                      if (value) changeStage([activeAccount.id], value)
+                      if (value) changeStage([displayedAccount.id], value)
                     }}
                   >
                     <SelectTrigger aria-label="상세 진행 단계">
@@ -745,9 +760,9 @@ export function CrmPanel() {
                   </span>
                   <DatePicker
                     ariaLabel="후속 미팅일 변경"
-                    value={activeAccount.followUpDate}
+                    value={displayedAccount.followUpDate}
                     onChange={(next) => {
-                      setAccounts((prev) => updateAccountFollowUp(prev, activeAccount.id, next))
+                      setAccounts((prev) => updateAccountFollowUp(prev, displayedAccount.id, next))
                       toast.success(`미팅일 변경: ${formatKoreanDate(next)}`)
                     }}
                   />
@@ -760,8 +775,8 @@ export function CrmPanel() {
                 <span className="text-sm font-medium text-foreground">상담 메모</span>
                 <Textarea
                   aria-label="상담 메모"
-                  value={activeAccount.note}
-                  onChange={(event) => updateNote(activeAccount.id, event.target.value)}
+                  value={displayedAccount.note}
+                  onChange={(event) => updateNote(displayedAccount.id, event.target.value)}
                 />
               </div>
             </>

@@ -3,7 +3,7 @@
 Live JSON: https://cove.design.yldst.com/design-rules.json
 Companion Gate: https://github.com/yldst-dev/design-pro
 
-## 1. Automated & Structural Rules (20 Rules)
+## 1. Automated & Structural Rules (21 Rules)
 
 ### 1. 100% 무그림자 무광 표면 (`shadowless`)
 - **Source:** `design-pro` | **Severity:** `error` | **Category:** `surface`
@@ -117,28 +117,35 @@ Companion Gate: https://github.com/yldst-dev/design-pro
 - **Forbid patterns:** `animate-pulse`
 - **Preferred patterns:** `.skeleton-shimmer`, `LoaderCircleIcon animate-spin`
 
-### 17. Combobox 빈 상태 0px 유지 (`combobox-empty-zero-height`)
+### 17. 우측 시트 부드러운 슬라이드 개폐 (`sheet-slide-transition`)
+- **Source:** `cove` | **Severity:** `error` | **Category:** `motion`
+- **Require:** 우측 시트 Dialog는 translate-x-0 기준에서 translate-x-[calc(100%+1.5rem)]로 transition-[translate] 300ms 슬라이드하고, 닫힘 전환 중에도 마지막 콘텐츠를 유지한 뒤 onOpenChangeComplete에서 비웁니다.
+- **Avoid:** Tailwind v4에서 translate나 scale을 transition-[opacity,transform]으로 묶어 슬라이드가 끊기게 두거나 닫힘 즉시 내용을 비워 빈 패널이 사라지게 하지 않습니다.
+- **Forbid patterns:** `transition-[opacity,transform] with Tailwind v4 translate-x-* or scale-*`, `clearing sheet children immediately on close before transitionend`
+- **Preferred patterns:** `translate-x-0 transition-[translate] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]`, `data-starting-style:translate-x-[calc(100%+1.5rem)] data-ending-style:translate-x-[calc(100%+1.5rem)]`, `retain rendered content until Dialog onOpenChangeComplete(false)`
+
+### 18. Combobox 빈 상태 0px 유지 (`combobox-empty-zero-height`)
 - **Source:** `cove` | **Severity:** `error` | **Category:** `accessibility`
 - **Require:** ComboboxPrimitive.Empty의 role status 요소는 DOM에 유지하되 여백은 안쪽 span에만 주어 항목이 있을 때 상단 빈칸을 없앱니다.
 - **Avoid:** Empty 루트에 직접 패딩을 주거나 display none으로 스크린 리더 알림 영역을 숨기지 않습니다.
 - **Forbid patterns:** `padding directly on ComboboxPrimitive.Empty`, `display: none on role=status`
 - **Preferred patterns:** `inner <span className="block px-3 py-5 ..."> inside ComboboxPrimitive.Empty`
 
-### 18. OTP와 폼 라벨 명시적 연결 (`otp-label-binding`)
+### 19. OTP와 폼 라벨 명시적 연결 (`otp-label-binding`)
 - **Source:** `cove` | **Severity:** `error` | **Category:** `accessibility`
 - **Require:** OTPField.Root와 모든 입력 필드에 id와 label htmlFor를 연결해 키보드와 스크린 리더 접근성을 보장합니다.
 - **Avoid:** 첫 번째 OTP 슬롯에 aria-label만 붙이거나 라벨 없는 입력칸을 두지 않습니다.
 - **Forbid patterns:** `aria-label on OTPFieldInput slot 0 without htmlFor`
 - **Preferred patterns:** `FieldLabel htmlFor={id} + OTPField.Root id={id}`
 
-### 19. 4계층 클린 아키텍처 준수 (`clean-architecture-layers`)
+### 20. 4계층 클린 아키텍처 준수 (`clean-architecture-layers`)
 - **Source:** `cove` | **Severity:** `error` | **Category:** `architecture`
 - **Require:** domain은 프레임워크 독립 순수 로직, application은 포트와 유스케이스, infrastructure는 브라우저 어댑터, presentation은 React UI로 분리합니다.
 - **Avoid:** domain이나 application 계층에서 React나 브라우저 API를 직접 참조하지 않습니다.
 - **Forbid patterns:** `domain importing react/application/infrastructure/presentation`
 - **Preferred patterns:** `domain -> application -> infrastructure -> presentation`
 
-### 20. 자동 감사와 빌드 및 시각 검수 게이트 (`mandatory-finish-gate`)
+### 21. 자동 감사와 빌드 및 시각 검수 게이트 (`mandatory-finish-gate`)
 - **Source:** `design-pro` | **Severity:** `error` | **Category:** `architecture`
 - **Require:** 작업 완료 전 design-pro audit.mjs 위반 0건, 린트, 단위 테스트, 프로덕션 빌드, 데스크톱과 모바일 화면 점검을 모두 통과합니다.
 - **Avoid:** 검증 없이 완료로 마감하거나 콘솔 오류와 가로 스크롤을 방치하지 않습니다.

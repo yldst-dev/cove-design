@@ -2,15 +2,15 @@
 
 > Shadowless flat matte OKLCH design system with concentric radii (24/16/12/full), 44px plump touch controls, Pretendard Variable typography, 30 Base UI primitives, Motion spring choreography, and 4-layer Clean Architecture.
 
-Version: 1.0.0
+Version: 1.1.0
 Live Site: https://cove.design.yldst.com
 Repository: https://github.com/yldst-dev/cove-design
 Companion Audit Skill: https://github.com/yldst-dev/design-pro
 
 ## Agent Entry Points
-- [Full Single-File Specification](https://cove.design.yldst.com/llms-full.txt): Complete self-contained Markdown spec covering tokens, 20 rules, 30 components, 9 page patterns, motion, and architecture.
+- [Full Single-File Specification](https://cove.design.yldst.com/llms-full.txt): Complete self-contained Markdown spec covering tokens, 21 rules, 30 components, 9 page patterns, motion, and architecture.
 - [Design Tokens JSON](https://cove.design.yldst.com/design-tokens.json): Machine-readable light/dark OKLCH tokens, radius scale, typography, and motion physics.
-- [Design Rules JSON](https://cove.design.yldst.com/design-rules.json): Machine-readable 14 design-pro rules plus 6 Cove system rules with forbidden and preferred patterns.
+- [Design Rules JSON](https://cove.design.yldst.com/design-rules.json): Machine-readable 14 design-pro rules plus 7 Cove system rules with forbidden and preferred patterns.
 - [Components Catalog JSON](https://cove.design.yldst.com/components-catalog.json): All 30 UI primitives and 9 page templates with engine and accessibility requirements.
 
 ## Focused Reference Sheets

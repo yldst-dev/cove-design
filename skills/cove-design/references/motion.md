@@ -17,6 +17,11 @@ export const panelEase: Transition = {
   ease: [0.22, 1, 0.36, 1],
 }
 
+export const sheetEase: Transition = {
+  duration: 0.3,
+  ease: [0.22, 1, 0.36, 1],
+}
+
 export const staggerList: Variants = {
   hidden: { opacity: 0 },
   visible: {
@@ -42,6 +47,8 @@ export const staggerItem: Variants = {
 - **Root Wrapper:** Always wrap the app root with `<MotionConfig reducedMotion="user">`.
 - **Shared Pill Transitions:** Use `LayoutGroup` + `motion.span layoutId="..."` with `pillSpring` for segmented tabs, theme switchers, billing toggles, and filter bars.
 - **Panel Transitions:** Use `AnimatePresence mode="wait" initial={false}` with subtle `y: 10 -> 0` and `panelEase` (`0.22s`).
+- **Right Slide-Over Sheet:** Slide from completely past the right viewport edge (`translate-x-[calc(100%+1.5rem)]` to `translate-x-0`) using `transition-[translate] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]` (`sheetEase`) with a synchronized 300ms backdrop fade, and keep sheet content mounted until `onOpenChangeComplete(false)`.
+- **Tailwind v4 Overlay Transitions:** Always transition standalone CSS `translate` / `scale` properties (`transition-[translate]`, `transition-[opacity,scale]` with `translate-x-0` / `scale-100` base) instead of `transition-[opacity,transform]`.
 - **Hover Discipline:** Never animate hover scale or vertical lift; use crisp `transition-colors duration-200` on surface and border tokens only.
 - **Feathered Skeleton Shimmer:** Use CSS `.skeleton-shimmer` linear-gradient sweep (`1.45s ease-in-out infinite`) rather than clipped sliding child elements so there is never a hard seam or `overflow-hidden` audit hit.
 - **Active Loading Feedback:** Pair `.skeleton-shimmer` placeholders with a rotating `LoaderCircleIcon` (`animate-spin`) during active async fetches.

@@ -119,6 +119,18 @@ const RULE_AUTOMATION_DETAILS = {
     forbidTokens: ["animate-pulse"],
     requireTokens: [".skeleton-shimmer", "LoaderCircleIcon animate-spin"],
   },
+  "sheet-slide-transition": {
+    auditRuleId: "playwright-motion-check",
+    forbidTokens: [
+      "transition-[opacity,transform] with Tailwind v4 translate-x-* or scale-*",
+      "clearing sheet children immediately on close before transitionend",
+    ],
+    requireTokens: [
+      "translate-x-0 transition-[translate] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]",
+      "data-starting-style:translate-x-[calc(100%+1.5rem)] data-ending-style:translate-x-[calc(100%+1.5rem)]",
+      "retain rendered content until Dialog onOpenChangeComplete(false)",
+    ],
+  },
   "combobox-empty-zero-height": {
     auditRuleId: "playwright-visual-check",
     forbidTokens: ["padding directly on ComboboxPrimitive.Empty", "display: none on role=status"],
@@ -246,6 +258,12 @@ ${COVE_COMPONENT_CATALOG.map((c) => `| \`${c.name}\` | ${c.engine} | ${c.categor
 
 ### Comma-Formatted Currency Input
 Format numeric currency strings live via \`formatAmountInput\` (stripping non-digits and formatting with \`Intl.NumberFormat("ko-KR")\`) and parse back to \`number\` on submit via \`parseAmountInput\`.
+
+### Right Slide-Over Sheet Motion & Close Content Retention
+In Tailwind CSS v4, \`translate-x-*\` and \`scale-*\` write to standalone CSS \`translate\` and \`scale\` properties rather than \`transform\`. Using \`transition-[opacity,transform]\` silently breaks slide and scale transitions.
+- Animate \`DialogContent variant="sheet"\` with \`translate-x-0 transition-[translate] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-[translate]\` and full off-screen edge travel \`data-starting-style:translate-x-[calc(100%+1.5rem)] data-ending-style:translate-x-[calc(100%+1.5rem)]\`, paired with a 300ms backdrop opacity fade.
+- Animate centered dialogs, selects, comboboxes, popovers, dropdowns, and tooltips with \`scale-100 transition-[opacity,scale] ease-[cubic-bezier(0.22,1,0.36,1)]\`.
+- Keep the last selected item rendered during the closing transition (\`const displayed = active ?? rendered\`) and clear \`rendered\` inside Base UI's \`onOpenChangeComplete={(open) => { if (!open) setRendered(null) }}\` so the sheet never collapses blank before sliding out.
 `
 
 const patternsSheet = `# Cove Design Guide: Page Pattern Blueprints
@@ -277,6 +295,8 @@ ${motionSource}
 - **Root Wrapper:** Always wrap the app root with \`<MotionConfig reducedMotion="user">\`.
 - **Shared Pill Transitions:** Use \`LayoutGroup\` + \`motion.span layoutId="..."\` with \`pillSpring\` for segmented tabs, theme switchers, billing toggles, and filter bars.
 - **Panel Transitions:** Use \`AnimatePresence mode="wait" initial={false}\` with subtle \`y: 10 -> 0\` and \`panelEase\` (\`0.22s\`).
+- **Right Slide-Over Sheet:** Slide from completely past the right viewport edge (\`translate-x-[calc(100%+1.5rem)]\` to \`translate-x-0\`) using \`transition-[translate] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]\` (\`sheetEase\`) with a synchronized 300ms backdrop fade, and keep sheet content mounted until \`onOpenChangeComplete(false)\`.
+- **Tailwind v4 Overlay Transitions:** Always transition standalone CSS \`translate\` / \`scale\` properties (\`transition-[translate]\`, \`transition-[opacity,scale]\` with \`translate-x-0\` / \`scale-100\` base) instead of \`transition-[opacity,transform]\`.
 - **Hover Discipline:** Never animate hover scale or vertical lift; use crisp \`transition-colors duration-200\` on surface and border tokens only.
 - **Feathered Skeleton Shimmer:** Use CSS \`.skeleton-shimmer\` linear-gradient sweep (\`1.45s ease-in-out infinite\`) rather than clipped sliding child elements so there is never a hard seam or \`overflow-hidden\` audit hit.
 - **Active Loading Feedback:** Pair \`.skeleton-shimmer\` placeholders with a rotating \`LoaderCircleIcon\` (\`animate-spin\`) during active async fetches.
@@ -309,10 +329,10 @@ Repository: ${COVE_REPO_URL}
 Companion Audit Skill: ${DESIGN_PRO_REPO_URL}
 
 ## Agent Entry Points
-- [Full Single-File Specification](${COVE_SITE_URL}/llms-full.txt): Complete self-contained Markdown spec covering tokens, 20 rules, 30 components, 9 page patterns, motion, and architecture.
+- [Full Single-File Specification](${COVE_SITE_URL}/llms-full.txt): Complete self-contained Markdown spec covering tokens, ${COVE_DESIGN_RULES.length} rules, ${COVE_COMPONENT_CATALOG.length} components, ${COVE_PATTERN_BLUEPRINTS.length} page patterns, motion, and architecture.
 - [Design Tokens JSON](${COVE_SITE_URL}/design-tokens.json): Machine-readable light/dark OKLCH tokens, radius scale, typography, and motion physics.
-- [Design Rules JSON](${COVE_SITE_URL}/design-rules.json): Machine-readable 14 design-pro rules plus 6 Cove system rules with forbidden and preferred patterns.
-- [Components Catalog JSON](${COVE_SITE_URL}/components-catalog.json): All 30 UI primitives and 9 page templates with engine and accessibility requirements.
+- [Design Rules JSON](${COVE_SITE_URL}/design-rules.json): Machine-readable 14 design-pro rules plus ${COVE_DESIGN_RULES.length - 14} Cove system rules with forbidden and preferred patterns.
+- [Components Catalog JSON](${COVE_SITE_URL}/components-catalog.json): All ${COVE_COMPONENT_CATALOG.length} UI primitives and ${COVE_PATTERN_BLUEPRINTS.length} page templates with engine and accessibility requirements.
 
 ## Focused Reference Sheets
 - [Tokens & Surfaces](${COVE_SITE_URL}/sheets/tokens.md): OKLCH 18 semantic variables, Pretendard Variable, concentric radii, full CSS source.
@@ -405,6 +425,12 @@ const designTokensJson = {
     reducedMotionPolicy: "user",
     pillSpring: { type: "spring", stiffness: 460, damping: 34, mass: 0.85 },
     panelEase: { duration: 0.22, ease: [0.22, 1, 0.36, 1] },
+    sheetSlide: {
+      durationSeconds: 0.3,
+      ease: [0.22, 1, 0.36, 1],
+      offscreenTranslateX: "calc(100% + 1.5rem)",
+      transitionProperty: "translate",
+    },
     stagger: { staggerChildren: 0.04, delayChildren: 0.02 },
     skeletonShimmer: { durationSeconds: 1.45, easing: "ease-in-out" },
   },

@@ -1,6 +1,6 @@
 {
   "name": "Cove Design Guide",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "repository": "https://github.com/yldst-dev/cove-design",
   "componentCount": 30,
   "patternCount": 9,
@@ -90,8 +90,8 @@
       "file": "src/presentation/components/ui/dialog.tsx",
       "engine": "Base UI",
       "category": "overlay",
-      "summary": "중앙 모달과 우측 슬라이드 시트 공용 대화상자",
-      "a11yNote": "variant center와 sheet 지원, 단색 차단막 사용"
+      "summary": "중앙 모달과 우측 전체 슬라이드 시트 공용 대화상자",
+      "a11yNote": "variant center와 300ms 우측 슬라이드 sheet 지원, 닫힘 전환 동안 콘텐츠 유지"
     },
     {
       "name": "DropdownMenu",

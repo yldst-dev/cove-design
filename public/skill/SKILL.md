@@ -10,7 +10,7 @@ description: >-
   CRM tables, admin consoles, SaaS landing pages, forms, auth/OTP flows, or design
   systems grounded in Cove Design Guide and its live agent sheets.
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
   license: MIT
   site_url: https://cove.design.yldst.com
   repo_url: https://github.com/yldst-dev/cove-design
@@ -68,7 +68,7 @@ Use local bundled sheets first for zero-latency offline access, and fetch live e
 | Structured rules (JSON) | — | `https://cove.design.yldst.com/design-rules.json` |
 | Component catalog (JSON) | — | `https://cove.design.yldst.com/components-catalog.json` |
 | Tokens, OKLCH, typography, radii | [references/tokens.md](./references/tokens.md) | `https://cove.design.yldst.com/sheets/tokens.md` |
-| 20 craft & Cove rules | [references/rules.md](./references/rules.md) | `https://cove.design.yldst.com/sheets/rules.md` |
+| 21 craft & Cove rules | [references/rules.md](./references/rules.md) | `https://cove.design.yldst.com/sheets/rules.md` |
 | 30 UI primitives & Base UI fixes | [references/components.md](./references/components.md) | `https://cove.design.yldst.com/sheets/components.md` |
 | Page blueprints (CRM, Admin, Landing, Auth) | [references/patterns.md](./references/patterns.md) | `https://cove.design.yldst.com/sheets/patterns.md` |
 | Motion springs & CSS shimmer | [references/motion.md](./references/motion.md) | `https://cove.design.yldst.com/sheets/motion.md` |
@@ -85,15 +85,16 @@ Never copy demo brand text or placeholder rows verbatim into a target product. I
 4. **Typography & Tight Numerals:** Use `Pretendard Variable` with `word-break: keep-all`. Zero monospace fonts outside genuine code blocks. Zero Tailwind `tracking-*` classes in JSX; keep optical tracking in global CSS (`h1, h2, h3` at `-0.025em`, `.metric-figure` at `-0.035em`). Use `proportional-nums` outside multi-row aligned data tables and compact slash ratios (`1/4`).
 5. **Zero Native Browser Widgets:** Never expose native HTML `title` tooltips, `<select>`, `<input type="date">`, `window.alert`, or `window.confirm`. Use `@base-ui/react` primitives (`ActionTooltip`, `Select`, `SearchableCombobox`, `DatePicker`, `AlertDialog`, `Dialog`, `Checkbox`, `RadioGroup`, `Switch`, `Slider`, `OtpInput`).
 6. **Natural Plain Korean Copy:** Zero middot separators (`·`, `•`), zero ALL-CAPS eyebrow kickers or `01/02` decorative ordinals, zero UI emojis, and plain everyday Korean copy understandable in one read.
-7. **Known Base UI Accessibility Fixes:**
+7. **Known Base UI Accessibility & Motion Fixes:**
    - `ComboboxPrimitive.Empty`: keep mounted in DOM (`role="status"`), place padding (`px-3 py-5`) on an inner `<span>` so height collapses to `0px` when items exist.
    - `OTPField.Root`: assign `id` and pair with `<FieldLabel htmlFor={id}>`; do not rely on `aria-label` on slot 0.
    - Currency inputs: format thousand-separator commas live on change (`formatAmountInput`) and parse cleanly on submit (`parseAmountInput`).
+   - Right slide-over sheets (`Dialog variant="sheet"`) & Tailwind v4 overlays: Tailwind v4 maps `translate-x-*` and `scale-*` to standalone CSS `translate`/`scale` properties (not `transform`), so animate sheets with `translate-x-0 transition-[translate] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]` and `data-starting-style:translate-x-[calc(100%+1.5rem)] data-ending-style:translate-x-[calc(100%+1.5rem)]` (and popovers/modals with `scale-100 transition-[opacity,scale]`). Always retain the closing item's content until `onOpenChangeComplete(false)` so the sheet glides out smoothly without going blank.
 
 ### Safe Adaptation Axes
 - **Brand accent:** Keep neutral 260-hue matte light/dark tokens as the foundation, or tune `--ring` and `--primary` slightly to match a client brand while keeping WCAG AA contrast (`>= 4.5:1`).
 - **Page composition:** Combine blueprints from [references/patterns.md](./references/patterns.md) (CRM pipeline table + right drawer sheet, admin quota console + audit log, SaaS landing + `1:1.12:1` asymmetric pricing grid, auth + 6-digit OTP + 1.8s CSS shimmer skeleton).
-- **Motion:** Reuse `pillSpring` (`stiffness: 460, damping: 34, mass: 0.85`), `panelEase` (`0.22s, [0.22, 1, 0.36, 1]`), CSS `.skeleton-shimmer`, and wrap the app in `<MotionConfig reducedMotion="user">`.
+- **Motion:** Reuse `pillSpring` (`stiffness: 460, damping: 34, mass: 0.85`), `panelEase` (`0.22s, [0.22, 1, 0.36, 1]`), `sheetEase` (`0.3s, [0.22, 1, 0.36, 1]`), CSS `.skeleton-shimmer`, and wrap the app in `<MotionConfig reducedMotion="user">`.
 
 ## 3. Execution Workflow
 

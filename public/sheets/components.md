@@ -16,7 +16,7 @@ Live JSON: https://cove.design.yldst.com/components-catalog.json
 | `Checkbox` | Base UI | input | `src/presentation/components/ui/checkbox.tsx` | 일괄 선택과 동의용 커스텀 체크박스 | indeterminate 부분 선택 상태 지원 |
 | `SearchableCombobox` | Base UI | input | `src/presentation/components/ui/combobox.tsx` | 실시간 검색과 필터가 가능한 커스텀 드롭다운 | Empty 패딩을 내부 span에 배치해 상단 빈칸 0px 유지 |
 | `DatePicker` | Base UI | input | `src/presentation/components/ui/date-picker.tsx` | 한국어 월 달력 팝오버 날짜 선택기 | 브라우저 기본 date input 대체, 42일 고정 그리드 |
-| `Dialog` | Base UI | overlay | `src/presentation/components/ui/dialog.tsx` | 중앙 모달과 우측 슬라이드 시트 공용 대화상자 | variant center와 sheet 지원, 단색 차단막 사용 |
+| `Dialog` | Base UI | overlay | `src/presentation/components/ui/dialog.tsx` | 중앙 모달과 우측 전체 슬라이드 시트 공용 대화상자 | variant center와 300ms 우측 슬라이드 sheet 지원, 닫힘 전환 동안 콘텐츠 유지 |
 | `DropdownMenu` | Base UI | overlay | `src/presentation/components/ui/dropdown-menu.tsx` | 행별 작업과 컨텍스트 메뉴 | 키보드 상하 탐색과 위험 항목 구분선 제공 |
 | `Field` | Cove | input | `src/presentation/components/ui/field.tsx` | 라벨, 입력창, 도움말, 오류 문구 조합 레이아웃 | data-invalid 상태와 FieldError 연계 |
 | `FileDropzone` | Cove | input | `src/presentation/components/ui/file-dropzone.tsx` | 드래그 앤 드롭과 파일 크기 검증 업로더 | 키보드 Enter/Space 파일 선택 지원 |
@@ -61,3 +61,9 @@ Live JSON: https://cove.design.yldst.com/components-catalog.json
 
 ### Comma-Formatted Currency Input
 Format numeric currency strings live via `formatAmountInput` (stripping non-digits and formatting with `Intl.NumberFormat("ko-KR")`) and parse back to `number` on submit via `parseAmountInput`.
+
+### Right Slide-Over Sheet Motion & Close Content Retention
+In Tailwind CSS v4, `translate-x-*` and `scale-*` write to standalone CSS `translate` and `scale` properties rather than `transform`. Using `transition-[opacity,transform]` silently breaks slide and scale transitions.
+- Animate `DialogContent variant="sheet"` with `translate-x-0 transition-[translate] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-[translate]` and full off-screen edge travel `data-starting-style:translate-x-[calc(100%+1.5rem)] data-ending-style:translate-x-[calc(100%+1.5rem)]`, paired with a 300ms backdrop opacity fade.
+- Animate centered dialogs, selects, comboboxes, popovers, dropdowns, and tooltips with `scale-100 transition-[opacity,scale] ease-[cubic-bezier(0.22,1,0.36,1)]`.
+- Keep the last selected item rendered during the closing transition (`const displayed = active ?? rendered`) and clear `rendered` inside Base UI's `onOpenChangeComplete={(open) => { if (!open) setRendered(null) }}` so the sheet never collapses blank before sliding out.

@@ -97,7 +97,7 @@ export const AGENT_ENDPOINTS: readonly AgentEndpoint[] = [
     path: "/llms-full.txt",
     title: "단일 파일 전체 스펙",
     format: "Markdown",
-    summary: "토큰, 20개 규칙, 30개 컴포넌트, 페이지 패턴, 클린 아키텍처를 한 번에 읽습니다.",
+    summary: "토큰, 21개 규칙, 30개 컴포넌트, 페이지 패턴, 클린 아키텍처를 한 번에 읽습니다.",
   },
   {
     id: "tokens-json",
@@ -111,7 +111,7 @@ export const AGENT_ENDPOINTS: readonly AgentEndpoint[] = [
     path: "/design-rules.json",
     title: "디자인 규칙 JSON",
     format: "JSON",
-    summary: "design-pro 14개 엄격 규칙과 Cove 시스템 기준 6개를 자동 검사 항목과 함께 제공합니다.",
+    summary: "design-pro 14개 엄격 규칙과 Cove 시스템 기준 7개를 자동 검사 항목과 함께 제공합니다.",
   },
   {
     id: "components-json",
@@ -317,6 +317,15 @@ export const COVE_DESIGN_RULES: readonly CoveDesignRule[] = [
     avoid: "정적 상태 문구 옆에 깜빡이는 장식 점을 두지 않습니다.",
   },
   {
+    id: "sheet-slide-transition",
+    category: "motion",
+    source: "cove",
+    severity: "error",
+    title: "우측 시트 부드러운 슬라이드 개폐",
+    require: "우측 시트 Dialog는 translate-x-0 기준에서 translate-x-[calc(100%+1.5rem)]로 transition-[translate] 300ms 슬라이드하고, 닫힘 전환 중에도 마지막 콘텐츠를 유지한 뒤 onOpenChangeComplete에서 비웁니다.",
+    avoid: "Tailwind v4에서 translate나 scale을 transition-[opacity,transform]으로 묶어 슬라이드가 끊기게 두거나 닫힘 즉시 내용을 비워 빈 패널이 사라지게 하지 않습니다.",
+  },
+  {
     id: "combobox-empty-zero-height",
     category: "accessibility",
     source: "cove",
@@ -365,7 +374,7 @@ export const COVE_COMPONENT_CATALOG: readonly CoveComponentSpec[] = [
   { name: "Checkbox", file: "src/presentation/components/ui/checkbox.tsx", engine: "Base UI", category: "input", summary: "일괄 선택과 동의용 커스텀 체크박스", a11yNote: "indeterminate 부분 선택 상태 지원" },
   { name: "SearchableCombobox", file: "src/presentation/components/ui/combobox.tsx", engine: "Base UI", category: "input", summary: "실시간 검색과 필터가 가능한 커스텀 드롭다운", a11yNote: "Empty 패딩을 내부 span에 배치해 상단 빈칸 0px 유지" },
   { name: "DatePicker", file: "src/presentation/components/ui/date-picker.tsx", engine: "Base UI", category: "input", summary: "한국어 월 달력 팝오버 날짜 선택기", a11yNote: "브라우저 기본 date input 대체, 42일 고정 그리드" },
-  { name: "Dialog", file: "src/presentation/components/ui/dialog.tsx", engine: "Base UI", category: "overlay", summary: "중앙 모달과 우측 슬라이드 시트 공용 대화상자", a11yNote: "variant center와 sheet 지원, 단색 차단막 사용" },
+  { name: "Dialog", file: "src/presentation/components/ui/dialog.tsx", engine: "Base UI", category: "overlay", summary: "중앙 모달과 우측 전체 슬라이드 시트 공용 대화상자", a11yNote: "variant center와 300ms 우측 슬라이드 sheet 지원, 닫힘 전환 동안 콘텐츠 유지" },
   { name: "DropdownMenu", file: "src/presentation/components/ui/dropdown-menu.tsx", engine: "Base UI", category: "overlay", summary: "행별 작업과 컨텍스트 메뉴", a11yNote: "키보드 상하 탐색과 위험 항목 구분선 제공" },
   { name: "Field", file: "src/presentation/components/ui/field.tsx", engine: "Cove", category: "input", summary: "라벨, 입력창, 도움말, 오류 문구 조합 레이아웃", a11yNote: "data-invalid 상태와 FieldError 연계" },
   { name: "FileDropzone", file: "src/presentation/components/ui/file-dropzone.tsx", engine: "Cove", category: "input", summary: "드래그 앤 드롭과 파일 크기 검증 업로더", a11yNote: "키보드 Enter/Space 파일 선택 지원" },

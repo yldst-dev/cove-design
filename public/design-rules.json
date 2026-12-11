@@ -1,12 +1,12 @@
 {
   "name": "Cove Design Guide",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "companionSkill": {
     "name": "design-pro",
     "repository": "https://github.com/yldst-dev/design-pro",
     "auditCommand": "node ~/.gemini/config/skills/design-pro/scripts/audit.mjs src"
   },
-  "ruleCount": 20,
+  "ruleCount": 21,
   "rules": [
     {
       "id": "shadowless",
@@ -323,6 +323,25 @@
       "requireTokens": [
         ".skeleton-shimmer",
         "LoaderCircleIcon animate-spin"
+      ]
+    },
+    {
+      "id": "sheet-slide-transition",
+      "category": "motion",
+      "source": "cove",
+      "severity": "error",
+      "title": "우측 시트 부드러운 슬라이드 개폐",
+      "require": "우측 시트 Dialog는 translate-x-0 기준에서 translate-x-[calc(100%+1.5rem)]로 transition-[translate] 300ms 슬라이드하고, 닫힘 전환 중에도 마지막 콘텐츠를 유지한 뒤 onOpenChangeComplete에서 비웁니다.",
+      "avoid": "Tailwind v4에서 translate나 scale을 transition-[opacity,transform]으로 묶어 슬라이드가 끊기게 두거나 닫힘 즉시 내용을 비워 빈 패널이 사라지게 하지 않습니다.",
+      "auditRuleId": "playwright-motion-check",
+      "forbidTokens": [
+        "transition-[opacity,transform] with Tailwind v4 translate-x-* or scale-*",
+        "clearing sheet children immediately on close before transitionend"
+      ],
+      "requireTokens": [
+        "translate-x-0 transition-[translate] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]",
+        "data-starting-style:translate-x-[calc(100%+1.5rem)] data-ending-style:translate-x-[calc(100%+1.5rem)]",
+        "retain rendered content until Dialog onOpenChangeComplete(false)"
       ]
     },
     {

@@ -16,7 +16,7 @@
 | `/llms.txt` | Markdown | 전체 인덱스, 설치 명령, 빠른 실행 순서 |
 | `/llms-full.txt` | Markdown | 토큰·규칙·컴포넌트·패턴·아키텍처 단일 통합 문서 |
 | `/design-tokens.json` | JSON | 라이트·다크 OKLCH 18개 변수, 곡률 8단계, 타이포, 모션 수치 |
-| `/design-rules.json` | JSON | `design-pro` 14개 엄격 규칙과 Cove 시스템 기준 6개 |
+| `/design-rules.json` | JSON | `design-pro` 14개 엄격 규칙과 Cove 시스템 기준 7개 |
 | `/components-catalog.json` | JSON | 30종 UI 프리미티브와 9개 페이지 패턴 카탈로그 |
 | `/sheets/tokens.md` | Markdown | OKLCH 팔레트와 CSS 변수 시트 |
 | `/sheets/rules.md` | Markdown | 크래프트 규칙과 완료 게이트 시트 |

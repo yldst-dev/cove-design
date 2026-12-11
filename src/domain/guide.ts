@@ -2,7 +2,7 @@ export const COVE_BRAND_NAME = "Cove Design Guide"
 export const COVE_SITE_URL = "https://cove.design.yldst.com"
 export const COVE_REPO_URL = "https://github.com/yldst-dev/cove-design"
 export const DESIGN_PRO_REPO_URL = "https://github.com/yldst-dev/design-pro"
-export const COVE_VERSION = "1.0.0"
+export const COVE_VERSION = "1.1.0"
 
 export type GuideTabId =
   | "tokens"

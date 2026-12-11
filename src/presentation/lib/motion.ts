@@ -12,6 +12,11 @@ export const panelEase: Transition = {
   ease: [0.22, 1, 0.36, 1],
 }
 
+export const sheetEase: Transition = {
+  duration: 0.3,
+  ease: [0.22, 1, 0.36, 1],
+}
+
 export const staggerList: Variants = {
   hidden: { opacity: 0 },
   visible: {

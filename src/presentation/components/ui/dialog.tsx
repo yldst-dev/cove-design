@@ -27,16 +27,16 @@ function DialogContent({
     <DialogPrimitive.Portal>
       <DialogPrimitive.Backdrop
         data-slot="dialog-overlay"
-        className="fixed inset-0 z-50 bg-[#111318]/45 transition-opacity duration-200 data-starting-style:opacity-0 data-ending-style:opacity-0"
+        className="fixed inset-0 z-50 bg-[#111318]/45 transition-opacity duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] data-starting-style:opacity-0 data-ending-style:opacity-0"
       />
       <DialogPrimitive.Popup
         data-slot="dialog-content"
         data-variant={variant}
         className={cn(
-          "fixed z-50 flex flex-col gap-5 rounded-3xl border border-border bg-popover p-6 text-popover-foreground outline-none transition-[opacity,transform] duration-200",
+          "fixed z-50 flex flex-col gap-5 rounded-3xl border border-border bg-popover p-6 text-popover-foreground outline-none",
           variant === "sheet"
-            ? "inset-y-4 right-4 w-[calc(100%-2rem)] max-w-md overflow-y-auto data-starting-style:translate-x-8 data-starting-style:opacity-0 data-ending-style:translate-x-8 data-ending-style:opacity-0"
-            : "top-1/2 left-1/2 w-[calc(100%-2rem)] max-w-lg -translate-x-1/2 -translate-y-1/2 data-starting-style:scale-95 data-starting-style:opacity-0 data-ending-style:scale-95 data-ending-style:opacity-0",
+            ? "inset-y-4 right-4 w-[calc(100%-2rem)] max-w-md translate-x-0 overflow-y-auto transition-[translate] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-[translate] data-starting-style:translate-x-[calc(100%+1.5rem)] data-ending-style:translate-x-[calc(100%+1.5rem)]"
+            : "top-1/2 left-1/2 w-[calc(100%-2rem)] max-w-lg -translate-x-1/2 -translate-y-1/2 scale-100 transition-[opacity,scale] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] data-starting-style:scale-95 data-starting-style:opacity-0 data-ending-style:scale-95 data-ending-style:opacity-0",
           className,
         )}
         {...props}
