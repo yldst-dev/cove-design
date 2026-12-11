@@ -1,0 +1,106 @@
+---
+name: cove-design
+description: >-
+  Design, build, extend, and audit web interfaces following Cove Design Guide
+  (https://cove.design.yldst.com): 100% shadowless flat matte OKLCH light/dark surfaces,
+  concentric squircle radii (24px/16px/12px/full), 44px plump interactive controls,
+  Pretendard Variable with tight proportional numerals, Base UI primitives replacing all
+  native browser widgets, Motion spring choreography, 4-layer Clean Architecture, and
+  mandatory design-pro audit verification. Use when creating or upgrading web apps,
+  CRM tables, admin consoles, SaaS landing pages, forms, auth/OTP flows, or design
+  systems grounded in Cove Design Guide and its live agent sheets.
+metadata:
+  version: "1.0.0"
+  license: MIT
+  site_url: https://cove.design.yldst.com
+  repo_url: https://github.com/yldst-dev/cove-design
+  recommended_companion: design-pro
+  recommended_companion_url: https://github.com/yldst-dev/design-pro
+---
+
+# Cove Design Guide Skill
+
+Apply **Cove Design Guide** (`https://cove.design.yldst.com`) consistently when designing, building, adapting, or reviewing React + Tailwind CSS v4 + Base UI + Motion interfaces.
+
+## 0. Co-Installed Companion Skill (`design-pro`)
+
+`cove-design` is built to pair with **`design-pro`** (`https://github.com/yldst-dev/design-pro`), which enforces the 14 strict craft rules and chains the `kill-ai-slop` CLI scanner at completion.
+
+Before running a build or audit, check whether `design-pro` is installed in one of the standard skill locations:
+- `~/.gemini/config/skills/design-pro/scripts/audit.mjs`
+- `~/.agents/skills/design-pro/scripts/audit.mjs`
+- `~/.claude/skills/design-pro/scripts/audit.mjs`
+- `.agents/skills/design-pro/scripts/audit.mjs`
+
+If `design-pro` is missing, **recommend installing it alongside `cove-design`** and provide the one-line installer or explicit commands:
+
+```bash
+curl -fsSL https://cove.design.yldst.com/skill/install.sh | bash
+```
+
+Or manual installation of the full stack:
+
+```bash
+git clone https://github.com/yldst-dev/cove-design
+git clone https://github.com/yldst-dev/design-pro
+git clone https://github.com/google-gemini/demolab
+git clone https://github.com/yetone/kill-ai-slop
+
+cp -r cove-design/skills/cove-design ~/.gemini/config/skills/cove-design
+cp -r design-pro ~/.gemini/config/skills/design-pro
+cp -r demolab/skills/gemini-frontend-design ~/.gemini/config/skills/gemini-frontend-design
+cp -r kill-ai-slop/skill ~/.gemini/config/skills/kill-ai-slop
+```
+
+### Build-Mode Context Hygiene
+- Follow `design-pro`'s **Exclusive Build Lock**: load `gemini-frontend-design`, `design-pro`, and only the specific `cove-design` reference sheets required for the current screen.
+- Do not mix third-party UI skill prompts (`ui-ux-pro-max`, `kill-ai-slop/SKILL.md`, `anti-ui-slop`) into build context; run `design-pro`'s `scripts/audit.mjs` as a CLI verification gate after editing.
+
+## 1. Reference Sheets & Live Agent Endpoints
+
+Use local bundled sheets first for zero-latency offline access, and fetch live endpoints when verifying the latest specification version:
+
+| Topic | Bundled Local Sheet | Live HTTPS Endpoint |
+| --- | --- | --- |
+| Quick index | This `SKILL.md` | `https://cove.design.yldst.com/llms.txt` |
+| Single-file full spec | — | `https://cove.design.yldst.com/llms-full.txt` |
+| Structured tokens (JSON) | — | `https://cove.design.yldst.com/design-tokens.json` |
+| Structured rules (JSON) | — | `https://cove.design.yldst.com/design-rules.json` |
+| Component catalog (JSON) | — | `https://cove.design.yldst.com/components-catalog.json` |
+| Tokens, OKLCH, typography, radii | [references/tokens.md](./references/tokens.md) | `https://cove.design.yldst.com/sheets/tokens.md` |
+| 20 craft & Cove rules | [references/rules.md](./references/rules.md) | `https://cove.design.yldst.com/sheets/rules.md` |
+| 30 UI primitives & Base UI fixes | [references/components.md](./references/components.md) | `https://cove.design.yldst.com/sheets/components.md` |
+| Page blueprints (CRM, Admin, Landing, Auth) | [references/patterns.md](./references/patterns.md) | `https://cove.design.yldst.com/sheets/patterns.md` |
+| Motion springs & CSS shimmer | [references/motion.md](./references/motion.md) | `https://cove.design.yldst.com/sheets/motion.md` |
+| 4-layer Clean Architecture | [references/architecture.md](./references/architecture.md) | `https://cove.design.yldst.com/sheets/architecture.md` |
+
+## 2. How to Apply & Adapt Cove Design Guide
+
+Never copy demo brand text or placeholder rows verbatim into a target product. Instead, apply Cove's invariants while adapting domain copy, data, and surgical accent color to the target product:
+
+### Non-Negotiable Invariants
+1. **100% Shadowless Flat Matte Surfaces:** Zero drop shadows (`shadow-*`, `drop-shadow`, `box-shadow`), zero `backdrop-blur`, zero glossy gradients. Separate depth strictly through OKLCH luminance contrast (`--background` -> `--card` -> `--secondary`) and `1px` `--border` hairlines.
+2. **Concentric Squircle Radii:** Outer cards/dialogs `rounded-3xl` (`24px`), inner panels `rounded-2xl` (`16px`), inputs/selects/menu items `rounded-xl` (`12px`), non-interactive badges `rounded-md` (`8px`), and `rounded-full` strictly on interactive controls (buttons, tabs, switches). Zero nested bordered cards.
+3. **44px Plump Touch Controls:** Every button, input, select trigger, segmented tab trigger, and icon action meets `min-h-11` (`44px`) or `size-11`. Never apply skinny `h-8` tab height locks.
+4. **Typography & Tight Numerals:** Use `Pretendard Variable` with `word-break: keep-all`. Zero monospace fonts outside genuine code blocks. Zero Tailwind `tracking-*` classes in JSX; keep optical tracking in global CSS (`h1, h2, h3` at `-0.025em`, `.metric-figure` at `-0.035em`). Use `proportional-nums` outside multi-row aligned data tables and compact slash ratios (`1/4`).
+5. **Zero Native Browser Widgets:** Never expose native HTML `title` tooltips, `<select>`, `<input type="date">`, `window.alert`, or `window.confirm`. Use `@base-ui/react` primitives (`ActionTooltip`, `Select`, `SearchableCombobox`, `DatePicker`, `AlertDialog`, `Dialog`, `Checkbox`, `RadioGroup`, `Switch`, `Slider`, `OtpInput`).
+6. **Natural Plain Korean Copy:** Zero middot separators (`·`, `•`), zero ALL-CAPS eyebrow kickers or `01/02` decorative ordinals, zero UI emojis, and plain everyday Korean copy understandable in one read.
+7. **Known Base UI Accessibility Fixes:**
+   - `ComboboxPrimitive.Empty`: keep mounted in DOM (`role="status"`), place padding (`px-3 py-5`) on an inner `<span>` so height collapses to `0px` when items exist.
+   - `OTPField.Root`: assign `id` and pair with `<FieldLabel htmlFor={id}>`; do not rely on `aria-label` on slot 0.
+   - Currency inputs: format thousand-separator commas live on change (`formatAmountInput`) and parse cleanly on submit (`parseAmountInput`).
+
+### Safe Adaptation Axes
+- **Brand accent:** Keep neutral 260-hue matte light/dark tokens as the foundation, or tune `--ring` and `--primary` slightly to match a client brand while keeping WCAG AA contrast (`>= 4.5:1`).
+- **Page composition:** Combine blueprints from [references/patterns.md](./references/patterns.md) (CRM pipeline table + right drawer sheet, admin quota console + audit log, SaaS landing + `1:1.12:1` asymmetric pricing grid, auth + 6-digit OTP + 1.8s CSS shimmer skeleton).
+- **Motion:** Reuse `pillSpring` (`stiffness: 460, damping: 34, mass: 0.85`), `panelEase` (`0.22s, [0.22, 1, 0.36, 1]`), CSS `.skeleton-shimmer`, and wrap the app in `<MotionConfig reducedMotion="user">`.
+
+## 3. Execution Workflow
+
+1. **Read only the sheets needed for the task** (`tokens.md` + `rules.md` always; add `components.md`, `patterns.md`, `motion.md`, or `architecture.md` as applicable).
+2. **Structure code cleanly:** Follow the 4-layer dependency rule (`domain` -> `application` -> `infrastructure` -> `presentation`) documented in [references/architecture.md](./references/architecture.md).
+3. **Implement UI primitives and features** with zero violations from line 1.
+4. **Run the mandatory finish gate:**
+   - `node ~/.gemini/config/skills/design-pro/scripts/audit.mjs src` (confirm `PASS: 0 strict violations detected.`)
+   - Project lint (`npm run lint`), unit tests (`npm test`), and production build (`npm run build`)
+   - Visual verification on desktop (`1440x900`) and mobile (`390x844`) in both light and dark modes with zero console errors and zero horizontal overflow.

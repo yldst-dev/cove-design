@@ -1,0 +1,376 @@
+{
+  "name": "Cove Design Guide",
+  "version": "1.0.0",
+  "repository": "https://github.com/yldst-dev/cove-design",
+  "componentCount": 30,
+  "patternCount": 9,
+  "components": [
+    {
+      "name": "Accordion",
+      "file": "src/presentation/components/ui/accordion.tsx",
+      "engine": "Base UI",
+      "category": "layout",
+      "summary": "자주 묻는 질문과 접이식 상세 영역",
+      "a11yNote": "키보드 화살표 이동과 aria-expanded 자동 관리"
+    },
+    {
+      "name": "Alert",
+      "file": "src/presentation/components/ui/alert.tsx",
+      "engine": "Cove",
+      "category": "feedback",
+      "summary": "중립 안내와 위험 경고 배너",
+      "a11yNote": "role alert로 중요 경고 즉시 전달"
+    },
+    {
+      "name": "AlertDialog",
+      "file": "src/presentation/components/ui/alert-dialog.tsx",
+      "engine": "Base UI",
+      "category": "overlay",
+      "summary": "삭제와 폐기 전 2단계 확인 모달",
+      "a11yNote": "포커스 트랩과 ESC 닫기, 그림자 없는 1px 경계"
+    },
+    {
+      "name": "Avatar",
+      "file": "src/presentation/components/ui/avatar.tsx",
+      "engine": "Base UI",
+      "category": "data",
+      "summary": "사용자 이니셜과 프로필 원형 배지",
+      "a11yNote": "이미지 로드 실패 시 이니셜 폴백 유지"
+    },
+    {
+      "name": "Badge",
+      "file": "src/presentation/components/ui/badge.tsx",
+      "engine": "Cove",
+      "category": "data",
+      "summary": "둥근 사각 8px 상태 라벨",
+      "a11yNote": "비클릭 상태에 알약형 대신 rounded-md 적용"
+    },
+    {
+      "name": "Button",
+      "file": "src/presentation/components/ui/button.tsx",
+      "engine": "Base UI",
+      "category": "input",
+      "summary": "44px 알약형 기본, 외곽선, 보조, 고스트, 위험 버튼",
+      "a11yNote": "focus-visible 단일 포커스 링 유지"
+    },
+    {
+      "name": "Card",
+      "file": "src/presentation/components/ui/card.tsx",
+      "engine": "Cove",
+      "category": "layout",
+      "summary": "24px 곡률과 1px 테두리의 최상위 무광 컨테이너",
+      "a11yNote": "카드 중첩 금지, CardTitle text-xl 기준"
+    },
+    {
+      "name": "Checkbox",
+      "file": "src/presentation/components/ui/checkbox.tsx",
+      "engine": "Base UI",
+      "category": "input",
+      "summary": "일괄 선택과 동의용 커스텀 체크박스",
+      "a11yNote": "indeterminate 부분 선택 상태 지원"
+    },
+    {
+      "name": "SearchableCombobox",
+      "file": "src/presentation/components/ui/combobox.tsx",
+      "engine": "Base UI",
+      "category": "input",
+      "summary": "실시간 검색과 필터가 가능한 커스텀 드롭다운",
+      "a11yNote": "Empty 패딩을 내부 span에 배치해 상단 빈칸 0px 유지"
+    },
+    {
+      "name": "DatePicker",
+      "file": "src/presentation/components/ui/date-picker.tsx",
+      "engine": "Base UI",
+      "category": "input",
+      "summary": "한국어 월 달력 팝오버 날짜 선택기",
+      "a11yNote": "브라우저 기본 date input 대체, 42일 고정 그리드"
+    },
+    {
+      "name": "Dialog",
+      "file": "src/presentation/components/ui/dialog.tsx",
+      "engine": "Base UI",
+      "category": "overlay",
+      "summary": "중앙 모달과 우측 슬라이드 시트 공용 대화상자",
+      "a11yNote": "variant center와 sheet 지원, 단색 차단막 사용"
+    },
+    {
+      "name": "DropdownMenu",
+      "file": "src/presentation/components/ui/dropdown-menu.tsx",
+      "engine": "Base UI",
+      "category": "overlay",
+      "summary": "행별 작업과 컨텍스트 메뉴",
+      "a11yNote": "키보드 상하 탐색과 위험 항목 구분선 제공"
+    },
+    {
+      "name": "Field",
+      "file": "src/presentation/components/ui/field.tsx",
+      "engine": "Cove",
+      "category": "input",
+      "summary": "라벨, 입력창, 도움말, 오류 문구 조합 레이아웃",
+      "a11yNote": "data-invalid 상태와 FieldError 연계"
+    },
+    {
+      "name": "FileDropzone",
+      "file": "src/presentation/components/ui/file-dropzone.tsx",
+      "engine": "Cove",
+      "category": "input",
+      "summary": "드래그 앤 드롭과 파일 크기 검증 업로더",
+      "a11yNote": "키보드 Enter/Space 파일 선택 지원"
+    },
+    {
+      "name": "Input",
+      "file": "src/presentation/components/ui/input.tsx",
+      "engine": "Cove",
+      "category": "input",
+      "summary": "44px 높이와 12px 곡률의 표준 텍스트 입력창",
+      "a11yNote": "aria-invalid 시 위험 경계색 자동 전환"
+    },
+    {
+      "name": "Label",
+      "file": "src/presentation/components/ui/label.tsx",
+      "engine": "Cove",
+      "category": "input",
+      "summary": "폼 입력 연결용 접근성 라벨",
+      "a11yNote": "htmlFor로 입력 컨트롤과 1대1 연결"
+    },
+    {
+      "name": "OtpInput",
+      "file": "src/presentation/components/ui/otp-input.tsx",
+      "engine": "Base UI",
+      "category": "input",
+      "summary": "6자리 2단계 인증 숫자 코드 입력기",
+      "a11yNote": "루트 id와 FieldLabel htmlFor 연결 필수"
+    },
+    {
+      "name": "Popover",
+      "file": "src/presentation/components/ui/popover.tsx",
+      "engine": "Base UI",
+      "category": "overlay",
+      "summary": "클릭으로 열리는 경량 부가 정보 패널",
+      "a11yNote": "무그림자 1px 경계와 외부 클릭 닫기"
+    },
+    {
+      "name": "Progress",
+      "file": "src/presentation/components/ui/progress.tsx",
+      "engine": "Base UI",
+      "category": "feedback",
+      "summary": "할당량과 진행률 막대 표시기",
+      "a11yNote": "aria-valuenow와 최대값 자동 노출"
+    },
+    {
+      "name": "RadioGroup",
+      "file": "src/presentation/components/ui/radio-group.tsx",
+      "engine": "Base UI",
+      "category": "input",
+      "summary": "단일 선택 라디오 옵션 그룹",
+      "a11yNote": "화살표 키로 옵션 간 즉시 이동"
+    },
+    {
+      "name": "Select",
+      "file": "src/presentation/components/ui/select.tsx",
+      "engine": "Base UI",
+      "category": "input",
+      "summary": "네이티브 select를 대체하는 커스텀 선택 박스",
+      "a11yNote": "키보드 탐색과 선택 체크 표시 포함"
+    },
+    {
+      "name": "Separator",
+      "file": "src/presentation/components/ui/separator.tsx",
+      "engine": "Base UI",
+      "category": "layout",
+      "summary": "섹션 구분용 1px 가로 세로 실선",
+      "a11yNote": "장식용 구분선 역할 분리"
+    },
+    {
+      "name": "Skeleton",
+      "file": "src/presentation/components/ui/skeleton.tsx",
+      "engine": "Cove",
+      "category": "feedback",
+      "summary": "부드러운 CSS 그라데이션 쉬머 로딩 블록",
+      "a11yNote": "prefers-reduced-motion 시 애니메이션 자동 정지"
+    },
+    {
+      "name": "Slider",
+      "file": "src/presentation/components/ui/slider.tsx",
+      "engine": "Base UI",
+      "category": "input",
+      "summary": "임계치와 비율 조절 범위 슬라이더",
+      "a11yNote": "키보드 좌우 증감과 포커스 링 대응"
+    },
+    {
+      "name": "Toaster",
+      "file": "src/presentation/components/ui/sonner.tsx",
+      "engine": "Sonner",
+      "category": "feedback",
+      "summary": "라이트 다크 테마 연동 토스트 알림",
+      "a11yNote": "우측 하단 비차단 상태 피드백"
+    },
+    {
+      "name": "Switch",
+      "file": "src/presentation/components/ui/switch.tsx",
+      "engine": "Base UI",
+      "category": "input",
+      "summary": "즉시 적용 설정용 토글 스위치",
+      "a11yNote": "aria-checked와 키보드 Space 전환"
+    },
+    {
+      "name": "Table",
+      "file": "src/presentation/components/ui/table.tsx",
+      "engine": "Cove",
+      "category": "data",
+      "summary": "CRM과 감사 로그용 반응형 데이터 표",
+      "a11yNote": "수평 스크롤 래퍼와 정렬 버튼 지원"
+    },
+    {
+      "name": "Tabs",
+      "file": "src/presentation/components/ui/tabs.tsx",
+      "engine": "Base UI",
+      "category": "layout",
+      "summary": "가로 세로 전환과 Motion 공유 알약 탭",
+      "a11yNote": "높이 고정 없이 min-h-11 이상 유지"
+    },
+    {
+      "name": "Textarea",
+      "file": "src/presentation/components/ui/textarea.tsx",
+      "engine": "Cove",
+      "category": "input",
+      "summary": "여러 줄 메모와 설명 입력창",
+      "a11yNote": "12px 곡률과 포커스 링 일관 적용"
+    },
+    {
+      "name": "ActionTooltip",
+      "file": "src/presentation/components/ui/tooltip.tsx",
+      "engine": "Base UI",
+      "category": "overlay",
+      "summary": "브라우저 기본 title을 대체하는 React 툴팁",
+      "a11yNote": "호버와 키보드 포커스 모두에서 표시"
+    }
+  ],
+  "patterns": [
+    {
+      "id": "tokens",
+      "title": "토큰과 표면",
+      "routeTab": "tokens",
+      "components": [
+        "Card",
+        "Separator",
+        "ActionTooltip"
+      ],
+      "summary": "핵심 5대 수치, OKLCH 6종 클릭 복사 스와치, 타이포와 동심원 곡률 견본을 제공합니다."
+    },
+    {
+      "id": "controls",
+      "title": "컨트롤과 오버레이",
+      "routeTab": "controls",
+      "components": [
+        "Button",
+        "Select",
+        "SearchableCombobox",
+        "DatePicker",
+        "Switch",
+        "Checkbox",
+        "RadioGroup",
+        "Slider",
+        "Progress",
+        "Popover",
+        "DropdownMenu",
+        "Dialog"
+      ],
+      "summary": "네이티브 위젯 없이 Base UI와 Motion으로 구성한 모든 인터랙티브 컨트롤 패턴입니다."
+    },
+    {
+      "id": "forms",
+      "title": "검증 폼과 파일 업로드",
+      "routeTab": "forms",
+      "components": [
+        "Field",
+        "Input",
+        "Textarea",
+        "FileDropzone",
+        "Alert"
+      ],
+      "summary": "네트워크 주소 검증, 비밀번호 확인 규칙, 드래그 앤 드롭 업로드를 실시간 피드백으로 처리합니다."
+    },
+    {
+      "id": "list",
+      "title": "API 키 목록 관리",
+      "routeTab": "list",
+      "components": [
+        "Table",
+        "AlertDialog",
+        "DropdownMenu",
+        "Badge",
+        "Button"
+      ],
+      "summary": "키 생성, 1회성 복사, 재발급, 폐기, 일괄 정리와 2단계 확인 흐름을 다룹니다."
+    },
+    {
+      "id": "crm",
+      "title": "CRM 파이프라인 표와 상세 시트",
+      "routeTab": "crm",
+      "components": [
+        "Table",
+        "Checkbox",
+        "Select",
+        "Dialog",
+        "DatePicker",
+        "Input",
+        "Avatar"
+      ],
+      "summary": "검색, 단계 필터, 정렬, 페이지 이동, 일괄 변경, 콤마 금액 등록 모달, 우측 상세 시트를 포함합니다."
+    },
+    {
+      "id": "admin",
+      "title": "어드민 콘솔과 감사 로그",
+      "routeTab": "admin",
+      "components": [
+        "Progress",
+        "Slider",
+        "Switch",
+        "Table",
+        "Badge",
+        "Popover"
+      ],
+      "summary": "서비스 상태, 리소스 할당량 임계치 조절, 권한 정책 토글, 위험 이벤트 필터 로그를 보여 줍니다."
+    },
+    {
+      "id": "landing",
+      "title": "홈페이지와 비대칭 요금표",
+      "routeTab": "landing",
+      "components": [
+        "Button",
+        "Accordion",
+        "Avatar",
+        "Input",
+        "Separator"
+      ],
+      "summary": "히어로, 파트너 로고 열, 기능 요약, 월간 연간 토글과 1:1.12:1 비대칭 요금표, 후기, FAQ, 구독 폼입니다."
+    },
+    {
+      "id": "auth",
+      "title": "인증과 2단계 OTP와 스켈레톤 로딩",
+      "routeTab": "auth",
+      "components": [
+        "Tabs",
+        "Input",
+        "OtpInput",
+        "Alert",
+        "Skeleton"
+      ],
+      "summary": "로그인 비밀번호 토글, 6자리 OTP 입력, 초기 설정 링크, 1.8초 쉬머 스켈레톤 전환 패턴입니다."
+    },
+    {
+      "id": "agent",
+      "title": "에이전트 스펙과 스킬 허브",
+      "routeTab": "agent",
+      "components": [
+        "Card",
+        "Tabs",
+        "Input",
+        "Badge",
+        "Button"
+      ],
+      "summary": "llms.txt, JSON 토큰과 규칙, 시트 주소 복사, cove-design과 design-pro 동시 설치 가이드를 제공합니다."
+    }
+  ]
+}

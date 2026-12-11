@@ -1,0 +1,258 @@
+import assert from "node:assert/strict"
+import test from "node:test"
+
+import { INITIAL_AUDIT_LOGS, evaluateQuotaStatus, filterAuditLogs } from "./admin.ts"
+import {
+  AGENT_ENDPOINTS,
+  COVE_COMPONENT_CATALOG,
+  COVE_DESIGN_RULES,
+  buildEndpointUrl,
+  filterDesignRules,
+  searchComponents,
+} from "./agent-spec.ts"
+import {
+  INITIAL_API_KEYS,
+  createApiKeyEntry,
+  partitionApiKeys,
+  purgeRevokedApiKeys,
+  removeApiKeyEntry,
+  revokeApiKeyEntry,
+  rotateApiKeyEntry,
+} from "./api-key.ts"
+import { buildMonthGrid, formatKoreanDate, parseIsoDate, shiftMonth } from "./calendar.ts"
+import { evaluatePasswordChange, validateLoginPassword } from "./credentials.ts"
+import {
+  INITIAL_CRM_ACCOUNTS,
+  createCrmAccount,
+  filterAndSortAccounts,
+  formatAmountInput,
+  formatKRW,
+  paginateItems,
+  parseAmountInput,
+  removeAccountsByIds,
+  updateAccountFollowUp,
+  updateAccountsStage,
+} from "./crm.ts"
+import { formatDate } from "./date-format.ts"
+import { formatFileSize } from "./files.ts"
+import { parseGuideTabId } from "./guide.ts"
+import { PRICING_TIERS, formatTierPrice, isValidEmail } from "./landing.ts"
+import {
+  apiBaseURL,
+  isExternalListen,
+  isLoopbackListen,
+  isWildcardHost,
+  parseListenAddress,
+} from "./network-address.ts"
+import { nextColorSchemeMode, parseColorSchemeMode, resolveColorScheme } from "./theme.ts"
+
+test("network address parsing handles IPv4, IPv6, bracketed IPv6, and hostnames", () => {
+  assert.deepEqual(parseListenAddress("127.0.0.1:8080"), { host: "127.0.0.1", port: "8080" })
+  assert.deepEqual(parseListenAddress("[::1]:8080"), { host: "::1", port: "8080" })
+  assert.deepEqual(parseListenAddress("::1"), { host: "::1", port: "" })
+  assert.deepEqual(parseListenAddress("::"), { host: "::", port: "" })
+
+  assert.equal(isLoopbackListen("127.0.0.1:8080"), true)
+  assert.equal(isLoopbackListen("localhost:8080"), true)
+  assert.equal(isLoopbackListen("[::1]:8080"), true)
+  assert.equal(isLoopbackListen("::1"), true)
+  assert.equal(isLoopbackListen("0.0.0.0:8080"), false)
+  assert.equal(isLoopbackListen("[::]:8080"), false)
+  assert.equal(isLoopbackListen("::"), false)
+
+  assert.equal(isWildcardHost("0.0.0.0:8080"), true)
+  assert.equal(isWildcardHost("[::]:8080"), true)
+  assert.equal(isWildcardHost("::"), true)
+  assert.equal(isWildcardHost("127.0.0.1:8080"), false)
+
+  assert.equal(isExternalListen("0.0.0.0:8080"), true)
+  assert.equal(isExternalListen("127.0.0.1:8080"), false)
+  assert.equal(isExternalListen("   "), false)
+})
+
+test("apiBaseURL normalizes wildcard and IPv6 addresses", () => {
+  assert.equal(apiBaseURL("127.0.0.1:8080"), "http://127.0.0.1:8080/v1")
+  assert.equal(apiBaseURL("0.0.0.0:8080"), "http://서버-주소:8080/v1")
+  assert.equal(apiBaseURL("[::1]:8080"), "http://[::1]:8080/v1")
+  assert.equal(apiBaseURL("::1"), "http://[::1]/v1")
+  assert.equal(apiBaseURL("localhost"), "http://localhost/v1")
+})
+
+test("formatDate returns fallback for empty or invalid values", () => {
+  assert.equal(formatDate(undefined), "없음")
+  assert.equal(formatDate("not-a-date"), "not-a-date")
+  assert.notEqual(formatDate("2026-12-12T01:50:00+09:00"), "없음")
+})
+
+test("color scheme parsing, resolution, and cycling work deterministically", () => {
+  assert.equal(parseColorSchemeMode("light"), "light")
+  assert.equal(parseColorSchemeMode("dark"), "dark")
+  assert.equal(parseColorSchemeMode("invalid"), "system")
+  assert.equal(parseColorSchemeMode(null), "system")
+
+  assert.equal(resolveColorScheme("system", true), "dark")
+  assert.equal(resolveColorScheme("system", false), "light")
+  assert.equal(resolveColorScheme("light", true), "light")
+  assert.equal(resolveColorScheme("dark", false), "dark")
+
+  assert.equal(nextColorSchemeMode("system"), "light")
+  assert.equal(nextColorSchemeMode("light"), "dark")
+  assert.equal(nextColorSchemeMode("dark"), "system")
+})
+
+test("guide tab parser falls back to tokens on unknown values", () => {
+  assert.equal(parseGuideTabId("list"), "list")
+  assert.equal(parseGuideTabId("crm"), "crm")
+  assert.equal(parseGuideTabId("admin"), "admin")
+  assert.equal(parseGuideTabId("landing"), "landing")
+  assert.equal(parseGuideTabId("agent"), "agent")
+  assert.equal(parseGuideTabId("unknown"), "tokens")
+  assert.equal(parseGuideTabId(null), "tokens")
+})
+
+test("crm filtering, sorting, pagination, and bulk updates work cleanly", () => {
+  const won = filterAndSortAccounts(INITIAL_CRM_ACCOUNTS, {
+    query: "",
+    stage: "won",
+    sortBy: "amount",
+    sortDir: "desc",
+  })
+  assert.equal(won.length, 2)
+  assert.equal(won[0].amount >= won[1].amount, true)
+
+  const searched = filterAndSortAccounts(INITIAL_CRM_ACCOUNTS, {
+    query: "노바",
+    stage: "all",
+    sortBy: "amount",
+    sortDir: "desc",
+  })
+  assert.equal(searched.length, 1)
+  assert.equal(searched[0].company, "노바 물류")
+
+  const page1 = paginateItems(INITIAL_CRM_ACCOUNTS, 1, 4)
+  assert.equal(page1.items.length, 4)
+  assert.equal(page1.totalPages, 2)
+  assert.equal(paginateItems(INITIAL_CRM_ACCOUNTS, 99, 4).page, 2)
+
+  const updated = updateAccountsStage(INITIAL_CRM_ACCOUNTS, ["crm-4"], "won")
+  assert.equal(updated.find((a) => a.id === "crm-4")?.probability, 100)
+
+  const removed = removeAccountsByIds(INITIAL_CRM_ACCOUNTS, ["crm-6"])
+  assert.equal(removed.length, INITIAL_CRM_ACCOUNTS.length - 1)
+  assert.equal(formatKRW(14800000), "₩14,800,000")
+  assert.equal(formatAmountInput("12000000"), "12,000,000")
+  assert.equal(formatAmountInput("12,340원"), "12,340")
+  assert.equal(formatAmountInput(""), "")
+  assert.equal(parseAmountInput("12,000,000"), 12000000)
+})
+
+test("admin quota thresholds and landing pricing helpers compute accurate outputs", () => {
+  assert.equal(evaluateQuotaStatus(82, 80), "warning")
+  assert.equal(evaluateQuotaStatus(54, 80), "normal")
+  assert.equal(filterAuditLogs(INITIAL_AUDIT_LOGS, true).length, 1)
+  assert.equal(formatTierPrice(PRICING_TIERS[1], "monthly"), "₩29,000")
+  assert.equal(formatTierPrice(PRICING_TIERS[1], "yearly"), "₩23,000")
+  assert.equal(isValidEmail("ops@studio.example"), true)
+  assert.equal(isValidEmail("invalid-email"), false)
+})
+
+test("calendar grid, file sizing, and crm creation rules behave accurately", () => {
+  const grid = buildMonthGrid(2026, 11)
+  assert.equal(grid.length, 42)
+  assert.equal(grid.filter((d) => d.inCurrentMonth).length, 31)
+  assert.deepEqual(shiftMonth(2026, 11, 1), { year: 2027, monthIndex: 0 })
+  assert.deepEqual(parseIsoDate("2026-12-12"), { year: 2026, monthIndex: 11, day: 12 })
+  assert.equal(parseIsoDate("2026-02-31"), null)
+  assert.equal(formatKoreanDate("2026-12-12"), "2026. 12. 12.")
+
+  assert.equal(formatFileSize(512), "512B")
+  assert.equal(formatFileSize(2048), "2.0KB")
+  assert.equal(formatFileSize(1572864), "1.5MB")
+
+  const created = createCrmAccount(INITIAL_CRM_ACCOUNTS, {
+    id: "crm-new",
+    company: "루멘 웍스",
+    owner: "송하준",
+    email: "ops@lumen.example",
+    stage: "lead",
+    amount: 8500000,
+    followUpDate: "2026-12-24",
+    nowIso: "2026-12-12T04:50:00.000Z",
+  })
+  assert.equal(created[0].initials, "하준")
+  const rescheduled = updateAccountFollowUp(created, "crm-new", "2026-12-30")
+  assert.equal(rescheduled[0].followUpDate, "2026-12-30")
+})
+
+test("password validation requires minimum length and matching confirmation", () => {
+  assert.deepEqual(evaluatePasswordChange("12345678", ""), {
+    tooShort: false,
+    mismatch: false,
+    canSubmit: false,
+  })
+  assert.deepEqual(evaluatePasswordChange("1234", "1234"), {
+    tooShort: true,
+    mismatch: false,
+    canSubmit: false,
+  })
+  assert.deepEqual(evaluatePasswordChange("12345678", "12345679"), {
+    tooShort: false,
+    mismatch: true,
+    canSubmit: false,
+  })
+  assert.deepEqual(evaluatePasswordChange("12345678", "12345678"), {
+    tooShort: false,
+    mismatch: false,
+    canSubmit: true,
+  })
+
+  assert.notEqual(validateLoginPassword("short"), null)
+  assert.equal(validateLoginPassword("12345678"), null)
+})
+
+test("api key domain operations create, rotate, revoke, remove, and purge immutably", () => {
+  const created = createApiKeyEntry(INITIAL_API_KEYS, {
+    id: "key-new",
+    name: "  deploy-bot  ",
+    tokenHex: "abcdef0123456789abcdef01",
+    createdAt: "2026-12-12T02:00:00.000Z",
+  })
+  assert.equal(created.keys.length, INITIAL_API_KEYS.length + 1)
+  assert.equal(created.keys[0].name, "deploy-bot")
+  assert.equal(created.revealed.prefix, "cove_live_abcd")
+  assert.equal(created.revealed.secret, "cove_live_abcdef0123456789abcdef01")
+
+  const rotated = rotateApiKeyEntry(created.keys, "key-new", "999988887777666655554444")
+  assert.ok(rotated)
+  assert.equal(rotated.keys[0].prefix, "cove_live_9999")
+  assert.equal(rotated.revealed.secret, "cove_live_999988887777666655554444")
+
+  assert.equal(rotateApiKeyEntry(created.keys, "key-3", "11112222"), null)
+
+  const revoked = revokeApiKeyEntry(rotated.keys, "key-new", "2026-12-12T03:00:00.000Z")
+  const groups = partitionApiKeys(revoked)
+  assert.equal(groups.active.length, 2)
+  assert.equal(groups.revoked.length, 2)
+
+  const removed = removeApiKeyEntry(revoked, "key-new")
+  assert.equal(removed.length, 3)
+
+  const purged = purgeRevokedApiKeys(revoked)
+  assert.equal(purged.removedCount, 2)
+  assert.equal(purged.keys.length, 2)
+})
+
+test("agent spec catalog, rule filtering, and component search return accurate results", () => {
+  assert.equal(AGENT_ENDPOINTS.length, 12)
+  assert.equal(buildEndpointUrl("/llms.txt"), "https://cove.design.yldst.com/llms.txt")
+  assert.equal(COVE_DESIGN_RULES.length, 20)
+  assert.equal(COVE_COMPONENT_CATALOG.length, 30)
+
+  assert.equal(filterDesignRules(COVE_DESIGN_RULES, "all").length, COVE_DESIGN_RULES.length)
+  assert.ok(filterDesignRules(COVE_DESIGN_RULES, "surface").every((r) => r.category === "surface"))
+
+  const comboboxHits = searchComponents(COVE_COMPONENT_CATALOG, "combobox")
+  assert.equal(comboboxHits.length, 1)
+  assert.equal(comboboxHits[0].name, "SearchableCombobox")
+  assert.equal(searchComponents(COVE_COMPONENT_CATALOG, "존재하지않는컴포넌트").length, 0)
+})

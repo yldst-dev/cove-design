@@ -1,0 +1,30 @@
+# Cove Design Guide
+
+> Shadowless flat matte OKLCH design system with concentric radii (24/16/12/full), 44px plump touch controls, Pretendard Variable typography, 30 Base UI primitives, Motion spring choreography, and 4-layer Clean Architecture.
+
+Version: 1.0.0
+Live Site: https://cove.design.yldst.com
+Repository: https://github.com/yldst-dev/cove-design
+Companion Audit Skill: https://github.com/yldst-dev/design-pro
+
+## Agent Entry Points
+- [Full Single-File Specification](https://cove.design.yldst.com/llms-full.txt): Complete self-contained Markdown spec covering tokens, 20 rules, 30 components, 9 page patterns, motion, and architecture.
+- [Design Tokens JSON](https://cove.design.yldst.com/design-tokens.json): Machine-readable light/dark OKLCH tokens, radius scale, typography, and motion physics.
+- [Design Rules JSON](https://cove.design.yldst.com/design-rules.json): Machine-readable 14 design-pro rules plus 6 Cove system rules with forbidden and preferred patterns.
+- [Components Catalog JSON](https://cove.design.yldst.com/components-catalog.json): All 30 UI primitives and 9 page templates with engine and accessibility requirements.
+
+## Focused Reference Sheets
+- [Tokens & Surfaces](https://cove.design.yldst.com/sheets/tokens.md): OKLCH 18 semantic variables, Pretendard Variable, concentric radii, full CSS source.
+- [Craft Rules & Finish Gate](https://cove.design.yldst.com/sheets/rules.md): Shadowless matte rules, tight proportional numerals, plain Korean copy, audit commands.
+- [Components & Accessibility](https://cove.design.yldst.com/sheets/components.md): Base UI wrappers, zero native browser widgets, Combobox empty-height and OTP label fixes.
+- [Page Pattern Blueprints](https://cove.design.yldst.com/sheets/patterns.md): CRM table/drawer, admin console, SaaS asymmetric pricing, auth/OTP/skeleton patterns.
+- [Motion & Loading](https://cove.design.yldst.com/sheets/motion.md): Motion spring curves, shared pill transitions, CSS shimmer skeleton, reduced-motion hygiene.
+- [Clean Architecture](https://cove.design.yldst.com/sheets/architecture.md): 4-layer dependency boundaries and automated test verification.
+
+## Agent Skill Installation (Recommended: Install Together with design-pro)
+- [cove-design SKILL.md](https://cove.design.yldst.com/skill/SKILL.md): Skill instructions for AI agents to apply and adapt Cove Design Guide.
+- [One-Command Installer](https://cove.design.yldst.com/skill/install.sh): Installs `cove-design`, `design-pro`, `gemini-frontend-design`, and `kill-ai-slop` together.
+
+```bash
+curl -fsSL https://cove.design.yldst.com/skill/install.sh | bash
+```

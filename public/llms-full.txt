@@ -1,0 +1,676 @@
+# Cove Design Guide — Full Specification (v1.0.0)
+
+Live Site: https://cove.design.yldst.com
+GitHub Repository: https://github.com/yldst-dev/cove-design
+Companion Gate Skill (design-pro): https://github.com/yldst-dev/design-pro
+
+---
+
+# Cove Design Guide: Tokens & Surface Sheet
+
+Live JSON: https://cove.design.yldst.com/design-tokens.json
+
+## 1. Visual Philosophy
+- **100% Shadowless Flat Matte:** Separate layers exclusively with OKLCH surface lightness contrast and 1px `--border` hairlines. Never add drop shadows or `backdrop-blur`.
+- **Single Neutral Hue (260):** Both light and dark themes share cool neutral hue `260` with one restrained blue focus ring (`--ring`) and one red danger token (`--destructive`).
+- **Typography:** Single sans family `Pretendard Variable` with `word-break: keep-all`, proportional numerals globally, and optical kerning strictly inside CSS (`h1, h2, h3` and `.metric-figure`).
+
+## 2. OKLCH Semantic Palette (18 Variables)
+
+| Token | Role | Light | Dark |
+| --- | --- | --- | --- |
+| `--background` | 전체 페이지 바탕 | `oklch(0.976 0.004 260)` | `oklch(0.155 0.008 260)` |
+| `--foreground` | 기본 본문과 제목 글자 | `oklch(0.165 0.012 260)` | `oklch(0.965 0.004 260)` |
+| `--card` | 기본 카드와 주요 패널 표면 | `oklch(1 0 0)` | `oklch(0.205 0.009 260)` |
+| `--card-foreground` | 카드 내부 글자 | `oklch(0.165 0.012 260)` | `oklch(0.965 0.004 260)` |
+| `--popover` | 드롭다운과 팝오버와 다이얼로그 표면 | `oklch(1 0 0)` | `oklch(0.205 0.009 260)` |
+| `--popover-foreground` | 오버레이 내부 글자 | `oklch(0.165 0.012 260)` | `oklch(0.965 0.004 260)` |
+| `--primary` | 핵심 실행 버튼과 활성 강조 | `oklch(0.195 0.014 260)` | `oklch(0.945 0.005 260)` |
+| `--primary-foreground` | 핵심 버튼 위 글자 | `oklch(0.985 0.002 260)` | `oklch(0.165 0.012 260)` |
+| `--secondary` | 보조 영역과 탭 트랙 배경 | `oklch(0.946 0.006 260)` | `oklch(0.26 0.01 260)` |
+| `--secondary-foreground` | 보조 영역 위 글자 | `oklch(0.205 0.012 260)` | `oklch(0.965 0.004 260)` |
+| `--muted` | 비활성 상태와 완충 배경 | `oklch(0.946 0.006 260)` | `oklch(0.26 0.01 260)` |
+| `--muted-foreground` | 보조 설명과 아이콘 글자 | `oklch(0.49 0.014 260)` | `oklch(0.735 0.01 260)` |
+| `--accent` | 호버와 선택 강조 배경 | `oklch(0.946 0.006 260)` | `oklch(0.26 0.01 260)` |
+| `--accent-foreground` | 선택 강조 글자 | `oklch(0.195 0.014 260)` | `oklch(0.965 0.004 260)` |
+| `--destructive` | 삭제와 폐기 같은 위험 동작 | `oklch(0.555 0.22 27)` | `oklch(0.704 0.191 22)` |
+| `--border` | 1px 표면 경계선과 구분선 | `oklch(0.898 0.007 260)` | `oklch(0.305 0.01 260)` |
+| `--input` | 입력 필드 외곽선 | `oklch(0.875 0.008 260)` | `oklch(0.34 0.012 260)` |
+| `--ring` | 키보드 포커스 링 강조색 | `oklch(0.54 0.16 258)` | `oklch(0.66 0.15 258)` |
+
+## 3. Concentric Radius Scale
+
+| Token | Value | Usage |
+| --- | --- | --- |
+| `--radius-sm` | 6px (0.375rem) | 체크박스와 작은 내부 칩 |
+| `--radius-md` | 8px (0.5rem) | 배지와 인라인 코드 조각 |
+| `--radius-lg` | 10px (0.625rem) | 소형 항목과 보조 박스 |
+| `--radius-xl` | 12px (0.75rem) | 입력창, 셀렉트, 드롭다운 메뉴 항목 |
+| `--radius-2xl` | 16px (1rem) | 카드 내부 블록, 팝오버, 툴팁 |
+| `--radius-3xl` | 24px (1.5rem) | 최상위 카드, 다이얼로그, 모달 |
+| `--radius-4xl` | 32px (2rem) | 대형 랜딩 쇼케이스 스테이지 |
+| `rounded-full` | 9999px (9999px) | 버튼, 탭, 스위치 등 클릭 가능한 컨트롤 전용 |
+
+## 4. Typography & Touch Targets
+- Page title (`h1`): `30px` (`text-3xl`), `font-semibold`, `letter-spacing: -0.025em`
+- Section title (`h2` / `CardTitle`): `20px` (`text-xl`), `font-semibold`, `letter-spacing: -0.025em`
+- Body copy: `14px` (`text-sm`), `font-normal`
+- Secondary metadata: `13px` (`text-[13px]`), `text-muted-foreground`
+- Display figures (`.metric-figure`): `proportional-nums`, `"pnum" on, "kern" on`, `letter-spacing: -0.035em`
+- Minimum interactive target height: `44px` (`min-h-11` / `h-11`)
+
+## 5. Production CSS Source (`src/index.css`)
+
+```css
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-heading: var(--font-sans);
+  --font-sans: "Pretendard Variable", "Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-foreground: var(--foreground);
+  --color-background: var(--background);
+  --radius-sm: 0.375rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.625rem;
+  --radius-xl: 0.75rem;
+  --radius-2xl: 1rem;
+  --radius-3xl: 1.5rem;
+  --radius-4xl: 2rem;
+}
+
+:root {
+  --background: oklch(0.976 0.004 260);
+  --foreground: oklch(0.165 0.012 260);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.165 0.012 260);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.165 0.012 260);
+  --primary: oklch(0.195 0.014 260);
+  --primary-foreground: oklch(0.985 0.002 260);
+  --secondary: oklch(0.946 0.006 260);
+  --secondary-foreground: oklch(0.205 0.012 260);
+  --muted: oklch(0.946 0.006 260);
+  --muted-foreground: oklch(0.49 0.014 260);
+  --accent: oklch(0.946 0.006 260);
+  --accent-foreground: oklch(0.195 0.014 260);
+  --destructive: oklch(0.555 0.22 27);
+  --border: oklch(0.898 0.007 260);
+  --input: oklch(0.875 0.008 260);
+  --ring: oklch(0.54 0.16 258);
+  --radius: 0.75rem;
+}
+
+.dark {
+  --background: oklch(0.155 0.008 260);
+  --foreground: oklch(0.965 0.004 260);
+  --card: oklch(0.205 0.009 260);
+  --card-foreground: oklch(0.965 0.004 260);
+  --popover: oklch(0.205 0.009 260);
+  --popover-foreground: oklch(0.965 0.004 260);
+  --primary: oklch(0.945 0.005 260);
+  --primary-foreground: oklch(0.165 0.012 260);
+  --secondary: oklch(0.26 0.01 260);
+  --secondary-foreground: oklch(0.965 0.004 260);
+  --muted: oklch(0.26 0.01 260);
+  --muted-foreground: oklch(0.735 0.01 260);
+  --accent: oklch(0.26 0.01 260);
+  --accent-foreground: oklch(0.965 0.004 260);
+  --destructive: oklch(0.704 0.191 22);
+  --border: oklch(0.305 0.01 260);
+  --input: oklch(0.34 0.012 260);
+  --ring: oklch(0.66 0.15 258);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-variant-numeric: proportional-nums;
+    font-feature-settings: "pnum" on, "kern" on;
+    word-break: keep-all;
+  }
+  h1,
+  h2,
+  h3 {
+    letter-spacing: -0.025em;
+  }
+  html {
+    @apply font-sans;
+  }
+}
+
+.metric-figure {
+  font-variant-numeric: proportional-nums;
+  font-feature-settings: "pnum" on, "kern" on;
+  letter-spacing: -0.035em;
+}
+
+@keyframes skeleton-shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+.skeleton-shimmer {
+  background-color: color-mix(in oklch, var(--foreground) 9%, transparent);
+  background-image: linear-gradient(
+    90deg,
+    transparent 0%,
+    color-mix(in oklch, var(--foreground) 14%, transparent) 50%,
+    transparent 100%
+  );
+  background-size: 200% 100%;
+  animation: skeleton-shimmer 1.45s ease-in-out infinite;
+}
+
+.dark .skeleton-shimmer {
+  background-color: color-mix(in oklch, var(--foreground) 11%, transparent);
+  background-image: linear-gradient(
+    90deg,
+    transparent 0%,
+    color-mix(in oklch, var(--foreground) 18%, transparent) 50%,
+    transparent 100%
+  );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+```
+
+
+---
+
+# Cove Design Guide: Craft Rules & Verification Sheet
+
+Live JSON: https://cove.design.yldst.com/design-rules.json
+Companion Gate: https://github.com/yldst-dev/design-pro
+
+## 1. Automated & Structural Rules (20 Rules)
+
+### 1. 100% 무그림자 무광 표면 (`shadowless`)
+- **Source:** `design-pro` | **Severity:** `error` | **Category:** `surface`
+- **Require:** 표면 명도 대비와 1px 실선 경계로 계층을 구분합니다.
+- **Avoid:** 카드, 모달, 드롭다운, 버튼 어디에도 그림자 효과를 넣지 않습니다.
+- **Forbid patterns:** `shadow`, `shadow-sm`, `shadow-md`, `shadow-lg`, `shadow-xl`, `shadow-2xl`, `drop-shadow`, `box-shadow`
+- **Preferred patterns:** `border border-border`, `bg-card`, `bg-secondary`
+
+### 2. 불투명 단색 표면 유지 (`no-glassmorphism`)
+- **Source:** `design-pro` | **Severity:** `error` | **Category:** `surface`
+- **Require:** 단색 배경과 반투명 어두운 차단막으로 레이어를 명확히 분리합니다.
+- **Avoid:** 유리 블러 효과와 무지개 그라데이션 광택을 쓰지 않습니다.
+- **Forbid patterns:** `backdrop-blur`, `backdrop-blur-sm`, `backdrop-blur-md`, `backdrop-blur-lg`
+- **Preferred patterns:** `bg-card`, `bg-popover`, `bg-foreground/45`
+
+### 3. 동심원 곡률과 카드 중첩 금지 (`concentric-radii`)
+- **Source:** `cove` | **Severity:** `recommended` | **Category:** `surface`
+- **Require:** 바깥 카드 24px, 내부 블록 16px, 입력창 12px로 동심원을 맞추고 단일 카드 안에서 공백과 구분선으로 나눕니다.
+- **Avoid:** 테두리가 있는 카드 안에 또 다른 카드를 중첩하거나 0px 직각 모서리를 쓰지 않습니다.
+- **Forbid patterns:** `rounded-none`, `nested Card inside Card`
+- **Preferred patterns:** `rounded-3xl`, `rounded-2xl`, `rounded-xl`, `rounded-md`
+
+### 4. OKLCH 라이트 다크 단일 팔레트 (`oklch-dual-theme`)
+- **Source:** `cove` | **Severity:** `recommended` | **Category:** `surface`
+- **Require:** 색상 각도 260 기준의 중립 쿨 그레이 무광 표면과 1개 포커스 강조색을 변수로만 참조합니다.
+- **Avoid:** 컴포넌트 안에 하드코딩된 임의 색상이나 다채로운 장식 색상을 섞지 않습니다.
+- **Forbid patterns:** `hardcoded hex colors`, `rainbow gradients`
+- **Preferred patterns:** `oklch(... 260)`, `CSS semantic variables`
+
+### 5. 고정폭 글꼴 전면 배제 (`no-mono-font`)
+- **Source:** `design-pro` | **Severity:** `error` | **Category:** `typography`
+- **Require:** 코드 블록 외 모든 라벨, 번호, 지표에 단일 산세리프 Pretendard Variable을 사용합니다.
+- **Avoid:** 배지나 수치나 ID 표기에 고정폭 글꼴을 섞지 않습니다.
+- **Forbid patterns:** `font-mono`, `JetBrains_Mono`, `Geist_Mono`, `--font-mono`, `monospace`
+- **Preferred patterns:** `Pretendard Variable`, `font-sans`
+
+### 6. 한국어 최적화 단일 산세리프 (`no-default-ai-font`)
+- **Source:** `design-pro` | **Severity:** `error` | **Category:** `typography`
+- **Require:** Pretendard Variable과 word-break keep-all을 전역 기본값으로 유지합니다.
+- **Avoid:** 기본 영문 템플릿 글꼴을 한국어 UI 기본값으로 방치하지 않습니다.
+- **Forbid patterns:** `Inter`, `Geist`, `Space_Grotesk`
+- **Preferred patterns:** `Pretendard Variable`, `word-break: keep-all`
+
+### 7. JSX 자간 유틸리티 금지 (`no-tracking-class`)
+- **Source:** `design-pro` | **Severity:** `error` | **Category:** `typography`
+- **Require:** 제목과 수치의 미세 자간은 전역 CSS 선택자 h1, h2, h3와 .metric-figure에서만 관리합니다.
+- **Avoid:** JSX 요소나 span 태그에 자간 유틸리티 클래스를 흩뿌리지 않습니다.
+- **Forbid patterns:** `tracking-tight`, `tracking-wide`, `tracking-wider`, `tracking-widest`, `tracking-[...]`
+- **Preferred patterns:** `h1, h2, h3 { letter-spacing: -0.025em }`, `.metric-figure { letter-spacing: -0.035em }`
+
+### 8. 촘촘한 비례 숫자와 간결한 비율 (`proportional-numerals`)
+- **Source:** `design-pro` | **Severity:** `error` | **Category:** `typography`
+- **Require:** 표 밖의 금액, 날짜, 통계에는 비례 숫자와 .metric-figure 클래스를 쓰고 비율은 1/4처럼 붙여 적습니다.
+- **Avoid:** 카드 지표에 고정폭 숫자를 쓰거나 슬래시 양옆을 넓게 띄우지 않습니다.
+- **Forbid patterns:** `tabular-nums outside <td>`, `1 / 4 spaced ratios`
+- **Preferred patterns:** `font-variant-numeric: proportional-nums`, `.metric-figure`, `1/4`
+
+### 9. 중간점 구분자 금지 (`no-interpunct-separator`)
+- **Source:** `design-pro` | **Severity:** `error` | **Category:** `typography`
+- **Require:** 자연스러운 한국어 한 문장으로 쓰거나 flex gap과 글자 명도 대비로 정보를 나눕니다.
+- **Avoid:** 제목이나 메타 정보 사이에 중간점 특수기호를 끼워 넣지 않습니다.
+- **Forbid patterns:** `·`, `•`, `・`, `∙`, `‧`
+- **Preferred patterns:** `flex gap-2`, `plain Korean phrasing`
+
+### 10. 장식 키커와 번호 라벨 제거 (`no-kicker-ordinal`)
+- **Source:** `design-pro` | **Severity:** `error` | **Category:** `typography`
+- **Require:** 섹션은 바로 한국어 제목으로 시작하고 진짜 순서가 있는 단계에만 번호를 붙입니다.
+- **Avoid:** 제목 위 영문 대문자 키커나 01, 02 장식 번호를 달지 않습니다.
+- **Forbid patterns:** `01 · ORIGIN`, `ALL-CAPS eyebrow kickers`
+- **Preferred patterns:** `direct Korean h1/h2 headings`
+
+### 11. 한 번에 읽히는 일상 한국어 (`plain-korean-copy`)
+- **Source:** `design-pro` | **Severity:** `error` | **Category:** `typography`
+- **Require:** 처음 방문한 사용자도 바로 이해하는 짧고 명확한 일상 한국어 라벨을 씁니다.
+- **Avoid:** 딱딱한 전문 용어, 번역투, 불필요한 영문 음차, UI 이모지를 넣지 않습니다.
+- **Forbid patterns:** `translationese`, `stiff jargon`, `UI emojis`
+- **Preferred patterns:** `concise everyday Korean labels`
+
+### 12. 44px 이상 도톰한 인터랙티브 컨트롤 (`plump-touch-controls`)
+- **Source:** `design-pro` | **Severity:** `error` | **Category:** `control`
+- **Require:** 버튼, 입력창, 탭, 토글 높이를 최소 44px로 맞추고 클릭 가능한 컨트롤에만 알약형 rounded-full을 씁니다.
+- **Avoid:** 높이가 눌린 얇은 탭이나 클릭되지 않는 상태 문구에 알약 테두리를 두르지 않습니다.
+- **Forbid patterns:** `group-data-horizontal/tabs:h-8`, `h-[calc(100%-1px)]`, `rounded-full on static badges`
+- **Preferred patterns:** `min-h-11`, `rounded-full on buttons/tabs/switches`
+
+### 13. 브라우저 기본 위젯 전면 대체 (`zero-native-browser-ui`)
+- **Source:** `cove` | **Severity:** `error` | **Category:** `control`
+- **Require:** 툴팁, 셀렉트, 콤보박스, 날짜 선택기, 확인 모달, 체크박스를 모두 Base UI 기반 React 컴포넌트로 구현합니다.
+- **Avoid:** HTML 기본 title 속성 툴팁이나 브라우저 기본 select, alert, confirm을 노출하지 않습니다.
+- **Forbid patterns:** `HTML title attribute tooltips`, `native <select>`, `native <input type="date">`, `window.confirm`
+- **Preferred patterns:** `ActionTooltip`, `Select`, `SearchableCombobox`, `DatePicker`, `AlertDialog`
+
+### 14. 금액 입력과 표시 콤마 포맷 (`comma-formatted-currency`)
+- **Source:** `cove` | **Severity:** `recommended` | **Category:** `control`
+- **Require:** 금액 입력칸은 입력 중 실시간으로 천 단위 콤마를 보여 주고 제출 시 숫자로 안전하게 파싱합니다.
+- **Avoid:** 12000000처럼 자릿수 구분 없는 긴 숫자를 그대로 노출하지 않습니다.
+- **Forbid patterns:** `unformatted 12000000 input strings`
+- **Preferred patterns:** `formatAmountInput`, `parseAmountInput`, `Intl.NumberFormat("ko-KR")`
+
+### 15. 차분한 호버와 스프링 레이아웃 전환 (`no-springy-hover`)
+- **Source:** `design-pro` | **Severity:** `error` | **Category:** `motion`
+- **Require:** 호버는 배경과 테두리 색 변화로만 처리하고, 탭과 토글 전환은 Motion layoutId 스프링과 AnimatePresence를 사용합니다.
+- **Avoid:** 호버 시 카드가 튀어 오르거나 커지는 효과와 포괄적 전체 전환 속성을 쓰지 않습니다.
+- **Forbid patterns:** `hover:-translate-y-*`, `hover:scale-*`, `transition-all`
+- **Preferred patterns:** `transition-colors duration-200`, `pillSpring`, `panelEase`
+
+### 16. 장식 펄스 금지와 부드러운 쉬머 로딩 (`no-pulsing-dot`)
+- **Source:** `design-pro` | **Severity:** `error` | **Category:** `motion`
+- **Require:** 로딩 중에는 .skeleton-shimmer 부드러운 그라데이션 파동과 회전 스피너를 쓰고 저모션 설정을 존중합니다.
+- **Avoid:** 정적 상태 문구 옆에 깜빡이는 장식 점을 두지 않습니다.
+- **Forbid patterns:** `animate-pulse`
+- **Preferred patterns:** `.skeleton-shimmer`, `LoaderCircleIcon animate-spin`
+
+### 17. Combobox 빈 상태 0px 유지 (`combobox-empty-zero-height`)
+- **Source:** `cove` | **Severity:** `error` | **Category:** `accessibility`
+- **Require:** ComboboxPrimitive.Empty의 role status 요소는 DOM에 유지하되 여백은 안쪽 span에만 주어 항목이 있을 때 상단 빈칸을 없앱니다.
+- **Avoid:** Empty 루트에 직접 패딩을 주거나 display none으로 스크린 리더 알림 영역을 숨기지 않습니다.
+- **Forbid patterns:** `padding directly on ComboboxPrimitive.Empty`, `display: none on role=status`
+- **Preferred patterns:** `inner <span className="block px-3 py-5 ..."> inside ComboboxPrimitive.Empty`
+
+### 18. OTP와 폼 라벨 명시적 연결 (`otp-label-binding`)
+- **Source:** `cove` | **Severity:** `error` | **Category:** `accessibility`
+- **Require:** OTPField.Root와 모든 입력 필드에 id와 label htmlFor를 연결해 키보드와 스크린 리더 접근성을 보장합니다.
+- **Avoid:** 첫 번째 OTP 슬롯에 aria-label만 붙이거나 라벨 없는 입력칸을 두지 않습니다.
+- **Forbid patterns:** `aria-label on OTPFieldInput slot 0 without htmlFor`
+- **Preferred patterns:** `FieldLabel htmlFor={id} + OTPField.Root id={id}`
+
+### 19. 4계층 클린 아키텍처 준수 (`clean-architecture-layers`)
+- **Source:** `cove` | **Severity:** `error` | **Category:** `architecture`
+- **Require:** domain은 프레임워크 독립 순수 로직, application은 포트와 유스케이스, infrastructure는 브라우저 어댑터, presentation은 React UI로 분리합니다.
+- **Avoid:** domain이나 application 계층에서 React나 브라우저 API를 직접 참조하지 않습니다.
+- **Forbid patterns:** `domain importing react/application/infrastructure/presentation`
+- **Preferred patterns:** `domain -> application -> infrastructure -> presentation`
+
+### 20. 자동 감사와 빌드 및 시각 검수 게이트 (`mandatory-finish-gate`)
+- **Source:** `design-pro` | **Severity:** `error` | **Category:** `architecture`
+- **Require:** 작업 완료 전 design-pro audit.mjs 위반 0건, 린트, 단위 테스트, 프로덕션 빌드, 데스크톱과 모바일 화면 점검을 모두 통과합니다.
+- **Avoid:** 검증 없이 완료로 마감하거나 콘솔 오류와 가로 스크롤을 방치하지 않습니다.
+- **Forbid patterns:** `shipping with strict audit hits or console errors`
+- **Preferred patterns:** `audit.mjs PASS 0`, `oxlint 0`, `npm test pass`, `npm run build pass`
+
+## 2. Mandatory Verification Gate
+
+Run these checks before marking any UI task complete:
+
+```bash
+node ~/.gemini/config/skills/design-pro/scripts/audit.mjs src
+npm run lint
+npm test
+npm run build
+```
+
+Confirm:
+1. `design-pro` reports `PASS: 0 strict violations detected.`
+2. `oxlint` reports 0 errors and 0 warnings.
+3. Unit and architecture tests pass with 0 failures.
+4. Desktop (`1440x900`) and mobile (`390x844`) live checks show 0 console errors and 0 horizontal overflow in both light and dark modes.
+
+
+---
+
+# Cove Design Guide: Components & Accessibility Sheet
+
+Live JSON: https://cove.design.yldst.com/components-catalog.json
+
+## 1. Component Inventory (30 Primitives)
+
+| Component | Engine | Category | File | Summary | Accessibility Rule |
+| --- | --- | --- | --- | --- | --- |
+| `Accordion` | Base UI | layout | `src/presentation/components/ui/accordion.tsx` | 자주 묻는 질문과 접이식 상세 영역 | 키보드 화살표 이동과 aria-expanded 자동 관리 |
+| `Alert` | Cove | feedback | `src/presentation/components/ui/alert.tsx` | 중립 안내와 위험 경고 배너 | role alert로 중요 경고 즉시 전달 |
+| `AlertDialog` | Base UI | overlay | `src/presentation/components/ui/alert-dialog.tsx` | 삭제와 폐기 전 2단계 확인 모달 | 포커스 트랩과 ESC 닫기, 그림자 없는 1px 경계 |
+| `Avatar` | Base UI | data | `src/presentation/components/ui/avatar.tsx` | 사용자 이니셜과 프로필 원형 배지 | 이미지 로드 실패 시 이니셜 폴백 유지 |
+| `Badge` | Cove | data | `src/presentation/components/ui/badge.tsx` | 둥근 사각 8px 상태 라벨 | 비클릭 상태에 알약형 대신 rounded-md 적용 |
+| `Button` | Base UI | input | `src/presentation/components/ui/button.tsx` | 44px 알약형 기본, 외곽선, 보조, 고스트, 위험 버튼 | focus-visible 단일 포커스 링 유지 |
+| `Card` | Cove | layout | `src/presentation/components/ui/card.tsx` | 24px 곡률과 1px 테두리의 최상위 무광 컨테이너 | 카드 중첩 금지, CardTitle text-xl 기준 |
+| `Checkbox` | Base UI | input | `src/presentation/components/ui/checkbox.tsx` | 일괄 선택과 동의용 커스텀 체크박스 | indeterminate 부분 선택 상태 지원 |
+| `SearchableCombobox` | Base UI | input | `src/presentation/components/ui/combobox.tsx` | 실시간 검색과 필터가 가능한 커스텀 드롭다운 | Empty 패딩을 내부 span에 배치해 상단 빈칸 0px 유지 |
+| `DatePicker` | Base UI | input | `src/presentation/components/ui/date-picker.tsx` | 한국어 월 달력 팝오버 날짜 선택기 | 브라우저 기본 date input 대체, 42일 고정 그리드 |
+| `Dialog` | Base UI | overlay | `src/presentation/components/ui/dialog.tsx` | 중앙 모달과 우측 슬라이드 시트 공용 대화상자 | variant center와 sheet 지원, 단색 차단막 사용 |
+| `DropdownMenu` | Base UI | overlay | `src/presentation/components/ui/dropdown-menu.tsx` | 행별 작업과 컨텍스트 메뉴 | 키보드 상하 탐색과 위험 항목 구분선 제공 |
+| `Field` | Cove | input | `src/presentation/components/ui/field.tsx` | 라벨, 입력창, 도움말, 오류 문구 조합 레이아웃 | data-invalid 상태와 FieldError 연계 |
+| `FileDropzone` | Cove | input | `src/presentation/components/ui/file-dropzone.tsx` | 드래그 앤 드롭과 파일 크기 검증 업로더 | 키보드 Enter/Space 파일 선택 지원 |
+| `Input` | Cove | input | `src/presentation/components/ui/input.tsx` | 44px 높이와 12px 곡률의 표준 텍스트 입력창 | aria-invalid 시 위험 경계색 자동 전환 |
+| `Label` | Cove | input | `src/presentation/components/ui/label.tsx` | 폼 입력 연결용 접근성 라벨 | htmlFor로 입력 컨트롤과 1대1 연결 |
+| `OtpInput` | Base UI | input | `src/presentation/components/ui/otp-input.tsx` | 6자리 2단계 인증 숫자 코드 입력기 | 루트 id와 FieldLabel htmlFor 연결 필수 |
+| `Popover` | Base UI | overlay | `src/presentation/components/ui/popover.tsx` | 클릭으로 열리는 경량 부가 정보 패널 | 무그림자 1px 경계와 외부 클릭 닫기 |
+| `Progress` | Base UI | feedback | `src/presentation/components/ui/progress.tsx` | 할당량과 진행률 막대 표시기 | aria-valuenow와 최대값 자동 노출 |
+| `RadioGroup` | Base UI | input | `src/presentation/components/ui/radio-group.tsx` | 단일 선택 라디오 옵션 그룹 | 화살표 키로 옵션 간 즉시 이동 |
+| `Select` | Base UI | input | `src/presentation/components/ui/select.tsx` | 네이티브 select를 대체하는 커스텀 선택 박스 | 키보드 탐색과 선택 체크 표시 포함 |
+| `Separator` | Base UI | layout | `src/presentation/components/ui/separator.tsx` | 섹션 구분용 1px 가로 세로 실선 | 장식용 구분선 역할 분리 |
+| `Skeleton` | Cove | feedback | `src/presentation/components/ui/skeleton.tsx` | 부드러운 CSS 그라데이션 쉬머 로딩 블록 | prefers-reduced-motion 시 애니메이션 자동 정지 |
+| `Slider` | Base UI | input | `src/presentation/components/ui/slider.tsx` | 임계치와 비율 조절 범위 슬라이더 | 키보드 좌우 증감과 포커스 링 대응 |
+| `Toaster` | Sonner | feedback | `src/presentation/components/ui/sonner.tsx` | 라이트 다크 테마 연동 토스트 알림 | 우측 하단 비차단 상태 피드백 |
+| `Switch` | Base UI | input | `src/presentation/components/ui/switch.tsx` | 즉시 적용 설정용 토글 스위치 | aria-checked와 키보드 Space 전환 |
+| `Table` | Cove | data | `src/presentation/components/ui/table.tsx` | CRM과 감사 로그용 반응형 데이터 표 | 수평 스크롤 래퍼와 정렬 버튼 지원 |
+| `Tabs` | Base UI | layout | `src/presentation/components/ui/tabs.tsx` | 가로 세로 전환과 Motion 공유 알약 탭 | 높이 고정 없이 min-h-11 이상 유지 |
+| `Textarea` | Cove | input | `src/presentation/components/ui/textarea.tsx` | 여러 줄 메모와 설명 입력창 | 12px 곡률과 포커스 링 일관 적용 |
+| `ActionTooltip` | Base UI | overlay | `src/presentation/components/ui/tooltip.tsx` | 브라우저 기본 title을 대체하는 React 툴팁 | 호버와 키보드 포커스 모두에서 표시 |
+
+## 2. Critical Implementation Patterns
+
+### Zero Native Browser Widgets
+- Never put `title="..."` on interactive icons or buttons; wrap with `ActionTooltip`.
+- Replace native `<select>` with `Select` or `SearchableCombobox`.
+- Replace native `<input type="date">` with `DatePicker`.
+- Replace `window.alert` / `window.confirm` with `AlertDialog` or `ConfirmAction`.
+
+### Base UI Combobox Empty-State Fix
+`@base-ui/react/combobox` keeps `ComboboxPrimitive.Empty` (`role="status"`) mounted in the DOM when items exist and only omits its children. Never place padding directly on `ComboboxPrimitive.Empty` and never hide it with `display: none`. Place padding on an inner `<span>`:
+
+```tsx
+<ComboboxPrimitive.Empty>
+  <span className="block px-3 py-5 text-center text-sm text-muted-foreground">
+    {emptyText}
+  </span>
+</ComboboxPrimitive.Empty>
+```
+
+### Base UI OTP Input Label Binding
+`@base-ui/react/otp-field` requires a real `<label htmlFor={id}>` paired with `OTPField.Root id={id}` instead of `aria-label` on slot 0.
+
+### Comma-Formatted Currency Input
+Format numeric currency strings live via `formatAmountInput` (stripping non-digits and formatting with `Intl.NumberFormat("ko-KR")`) and parse back to `number` on submit via `parseAmountInput`.
+
+
+---
+
+# Cove Design Guide: Page Pattern Blueprints
+
+## 1. 토큰과 표면 (Tab: `tokens`)
+- **Summary:** 핵심 5대 수치, OKLCH 6종 클릭 복사 스와치, 타이포와 동심원 곡률 견본을 제공합니다.
+- **Composed primitives:** `Card`, `Separator`, `ActionTooltip`
+
+## 2. 컨트롤과 오버레이 (Tab: `controls`)
+- **Summary:** 네이티브 위젯 없이 Base UI와 Motion으로 구성한 모든 인터랙티브 컨트롤 패턴입니다.
+- **Composed primitives:** `Button`, `Select`, `SearchableCombobox`, `DatePicker`, `Switch`, `Checkbox`, `RadioGroup`, `Slider`, `Progress`, `Popover`, `DropdownMenu`, `Dialog`
+
+## 3. 검증 폼과 파일 업로드 (Tab: `forms`)
+- **Summary:** 네트워크 주소 검증, 비밀번호 확인 규칙, 드래그 앤 드롭 업로드를 실시간 피드백으로 처리합니다.
+- **Composed primitives:** `Field`, `Input`, `Textarea`, `FileDropzone`, `Alert`
+
+## 4. API 키 목록 관리 (Tab: `list`)
+- **Summary:** 키 생성, 1회성 복사, 재발급, 폐기, 일괄 정리와 2단계 확인 흐름을 다룹니다.
+- **Composed primitives:** `Table`, `AlertDialog`, `DropdownMenu`, `Badge`, `Button`
+
+## 5. CRM 파이프라인 표와 상세 시트 (Tab: `crm`)
+- **Summary:** 검색, 단계 필터, 정렬, 페이지 이동, 일괄 변경, 콤마 금액 등록 모달, 우측 상세 시트를 포함합니다.
+- **Composed primitives:** `Table`, `Checkbox`, `Select`, `Dialog`, `DatePicker`, `Input`, `Avatar`
+
+## 6. 어드민 콘솔과 감사 로그 (Tab: `admin`)
+- **Summary:** 서비스 상태, 리소스 할당량 임계치 조절, 권한 정책 토글, 위험 이벤트 필터 로그를 보여 줍니다.
+- **Composed primitives:** `Progress`, `Slider`, `Switch`, `Table`, `Badge`, `Popover`
+
+## 7. 홈페이지와 비대칭 요금표 (Tab: `landing`)
+- **Summary:** 히어로, 파트너 로고 열, 기능 요약, 월간 연간 토글과 1:1.12:1 비대칭 요금표, 후기, FAQ, 구독 폼입니다.
+- **Composed primitives:** `Button`, `Accordion`, `Avatar`, `Input`, `Separator`
+
+## 8. 인증과 2단계 OTP와 스켈레톤 로딩 (Tab: `auth`)
+- **Summary:** 로그인 비밀번호 토글, 6자리 OTP 입력, 초기 설정 링크, 1.8초 쉬머 스켈레톤 전환 패턴입니다.
+- **Composed primitives:** `Tabs`, `Input`, `OtpInput`, `Alert`, `Skeleton`
+
+## 9. 에이전트 스펙과 스킬 허브 (Tab: `agent`)
+- **Summary:** llms.txt, JSON 토큰과 규칙, 시트 주소 복사, cove-design과 design-pro 동시 설치 가이드를 제공합니다.
+- **Composed primitives:** `Card`, `Tabs`, `Input`, `Badge`, `Button`
+
+## Key Layout Decisions
+- **Responsive Navigation:** Desktop (`>= 768px`) uses a sticky vertical sidebar (`w-44`); mobile uses a balanced `grid-cols-3` pill dock with shared `layoutId` spring indicator.
+- **Global Quick Jump (`Cmd/Ctrl + K`):** Single modal dialog filtering navigation tabs and light/dark/system theme switches.
+- **CRM Pipeline Pattern:** Combines search input, stage filter pills, sortable columns, bulk checkbox selection, pagination, comma-formatted creation modal (`Dialog`), and right slide-over detail drawer (`Dialog variant="sheet"`).
+- **Admin Console Pattern:** Combines service health rows, interactive quota threshold `Slider` + `Progress`, policy `Switch` list, and anomaly-filterable audit log `Table`.
+- **Landing Pricing Pattern:** Uses an asymmetric `md:grid-cols-[1fr_1.12fr_1fr]` grid highlighting the recommended plan with `border-primary bg-card` instead of drop shadows.
+- **Code Splitting:** Lazy-load secondary panels with `React.lazy` + `<Suspense fallback={<PanelFallback />}>`.
+
+
+---
+
+# Cove Design Guide: Motion & Loading Sheet
+
+## 1. Motion Primitives (`src/presentation/lib/motion.ts`)
+
+```ts
+import type { Transition, Variants } from "motion/react"
+
+export const pillSpring: Transition = {
+  type: "spring",
+  stiffness: 460,
+  damping: 34,
+  mass: 0.85,
+}
+
+export const panelEase: Transition = {
+  duration: 0.22,
+  ease: [0.22, 1, 0.36, 1],
+}
+
+export const staggerList: Variants = {
+  hidden: { opacity: 0 },
+  visible: {
+    opacity: 1,
+    transition: {
+      staggerChildren: 0.04,
+      delayChildren: 0.02,
+    },
+  },
+}
+
+export const staggerItem: Variants = {
+  hidden: { opacity: 0, y: 8 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: panelEase,
+  },
+}
+```
+
+## 2. Choreography Rules
+- **Root Wrapper:** Always wrap the app root with `<MotionConfig reducedMotion="user">`.
+- **Shared Pill Transitions:** Use `LayoutGroup` + `motion.span layoutId="..."` with `pillSpring` for segmented tabs, theme switchers, billing toggles, and filter bars.
+- **Panel Transitions:** Use `AnimatePresence mode="wait" initial={false}` with subtle `y: 10 -> 0` and `panelEase` (`0.22s`).
+- **Hover Discipline:** Never animate hover scale or vertical lift; use crisp `transition-colors duration-200` on surface and border tokens only.
+- **Feathered Skeleton Shimmer:** Use CSS `.skeleton-shimmer` linear-gradient sweep (`1.45s ease-in-out infinite`) rather than clipped sliding child elements so there is never a hard seam or `overflow-hidden` audit hit.
+- **Active Loading Feedback:** Pair `.skeleton-shimmer` placeholders with a rotating `LoaderCircleIcon` (`animate-spin`) during active async fetches.
+
+
+---
+
+# Cove Design Guide: 4-Layer Clean Architecture Sheet
+
+## 1. Layer Boundaries
+
+| Layer | Path | Allowed Imports | Responsibility |
+| --- | --- | --- | --- |
+| Domain | `src/domain/` | Only other `domain/` modules | Pure TypeScript entities, formatters, validators, catalog data, business rules |
+| Application | `src/application/` | `domain/` and `application/` | Port interfaces (`ports.ts`) and framework-free use-case services |
+| Infrastructure | `src/infrastructure/` | `domain/`, `application/`, browser APIs | Concrete adapters (`localStorage`, `navigator.clipboard`, `crypto`) and DI container |
+| Presentation | `src/presentation/`, `src/App.tsx` | Any layer via hooks and container | React 19 UI components, Base UI wrappers, Motion transitions, feature panels |
+
+## 2. Automated Enforcement
+- `src/application/architecture.test.ts` statically parses imports across `domain/`, `application/`, and `infrastructure/` on every `npm test` run and fails the build if an inward layer imports an outward layer or React.
+- Tests execute directly with Node native type stripping: `node --experimental-strip-types --test src/**/*.test.ts`.
+- Keep explicit `.ts` extensions on relative imports inside `src/domain/` and `src/application/` so Node test execution works without a separate transpiler step.
+
+
+---
+
+# Skill Execution Summary
+
+---
+name: cove-design
+description: >-
+  Design, build, extend, and audit web interfaces following Cove Design Guide
+  (https://cove.design.yldst.com): 100% shadowless flat matte OKLCH light/dark surfaces,
+  concentric squircle radii (24px/16px/12px/full), 44px plump interactive controls,
+  Pretendard Variable with tight proportional numerals, Base UI primitives replacing all
+  native browser widgets, Motion spring choreography, 4-layer Clean Architecture, and
+  mandatory design-pro audit verification. Use when creating or upgrading web apps,
+  CRM tables, admin consoles, SaaS landing pages, forms, auth/OTP flows, or design
+  systems grounded in Cove Design Guide and its live agent sheets.
+metadata:
+  version: "1.0.0"
+  license: MIT
+  site_url: https://cove.design.yldst.com
+  repo_url: https://github.com/yldst-dev/cove-design
+  recommended_companion: design-pro
+  recommended_companion_url: https://github.com/yldst-dev/design-pro
+---
+
+# Cove Design Guide Skill
+
+Apply **Cove Design Guide** (`https://cove.design.yldst.com`) consistently when designing, building, adapting, or reviewing React + Tailwind CSS v4 + Base UI + Motion interfaces.
+
+## 0. Co-Installed Companion Skill (`design-pro`)
+
+`cove-design` is built to pair with **`design-pro`** (`https://github.com/yldst-dev/design-pro`), which enforces the 14 strict craft rules and chains the `kill-ai-slop` CLI scanner at completion.
+
+Before running a build or audit, check whether `design-pro` is installed in one of the standard skill locations:
+- `~/.gemini/config/skills/design-pro/scripts/audit.mjs`
+- `~/.agents/skills/design-pro/scripts/audit.mjs`
+- `~/.claude/skills/design-pro/scripts/audit.mjs`
+- `.agents/skills/design-pro/scripts/audit.mjs`
+
+If `design-pro` is missing, **recommend installing it alongside `cove-design`** and provide the one-line installer or explicit commands:
+
+```bash
+curl -fsSL https://cove.design.yldst.com/skill/install.sh | bash
+```
+
+Or manual installation of the full stack:
+
+```bash
+git clone https://github.com/yldst-dev/cove-design
+git clone https://github.com/yldst-dev/design-pro
+git clone https://github.com/google-gemini/demolab
+git clone https://github.com/yetone/kill-ai-slop
+
+cp -r cove-design/skills/cove-design ~/.gemini/config/skills/cove-design
+cp -r design-pro ~/.gemini/config/skills/design-pro
+cp -r demolab/skills/gemini-frontend-design ~/.gemini/config/skills/gemini-frontend-design
+cp -r kill-ai-slop/skill ~/.gemini/config/skills/kill-ai-slop
+```
+
+### Build-Mode Context Hygiene
+- Follow `design-pro`'s **Exclusive Build Lock**: load `gemini-frontend-design`, `design-pro`, and only the specific `cove-design` reference sheets required for the current screen.
+- Do not mix third-party UI skill prompts (`ui-ux-pro-max`, `kill-ai-slop/SKILL.md`, `anti-ui-slop`) into build context; run `design-pro`'s `scripts/audit.mjs` as a CLI verification gate after editing.
+
+## 1. Reference Sheets & Live Agent Endpoints
+
+Use local bundled sheets first for zero-latency offline access, and fetch live endpoints when verifying the latest specification version:
+
+| Topic | Bundled Local Sheet | Live HTTPS Endpoint |
+| --- | --- | --- |
+| Quick index | This `SKILL.md` | `https://cove.design.yldst.com/llms.txt` |
+| Single-file full spec | — | `https://cove.design.yldst.com/llms-full.txt` |
+| Structured tokens (JSON) | — | `https://cove.design.yldst.com/design-tokens.json` |
+| Structured rules (JSON) | — | `https://cove.design.yldst.com/design-rules.json` |
+| Component catalog (JSON) | — | `https://cove.design.yldst.com/components-catalog.json` |
+| Tokens, OKLCH, typography, radii | [references/tokens.md](./references/tokens.md) | `https://cove.design.yldst.com/sheets/tokens.md` |
+| 20 craft & Cove rules | [references/rules.md](./references/rules.md) | `https://cove.design.yldst.com/sheets/rules.md` |
+| 30 UI primitives & Base UI fixes | [references/components.md](./references/components.md) | `https://cove.design.yldst.com/sheets/components.md` |
+| Page blueprints (CRM, Admin, Landing, Auth) | [references/patterns.md](./references/patterns.md) | `https://cove.design.yldst.com/sheets/patterns.md` |
+| Motion springs & CSS shimmer | [references/motion.md](./references/motion.md) | `https://cove.design.yldst.com/sheets/motion.md` |
+| 4-layer Clean Architecture | [references/architecture.md](./references/architecture.md) | `https://cove.design.yldst.com/sheets/architecture.md` |
+
+## 2. How to Apply & Adapt Cove Design Guide
+
+Never copy demo brand text or placeholder rows verbatim into a target product. Instead, apply Cove's invariants while adapting domain copy, data, and surgical accent color to the target product:
+
+### Non-Negotiable Invariants
+1. **100% Shadowless Flat Matte Surfaces:** Zero drop shadows (`shadow-*`, `drop-shadow`, `box-shadow`), zero `backdrop-blur`, zero glossy gradients. Separate depth strictly through OKLCH luminance contrast (`--background` -> `--card` -> `--secondary`) and `1px` `--border` hairlines.
+2. **Concentric Squircle Radii:** Outer cards/dialogs `rounded-3xl` (`24px`), inner panels `rounded-2xl` (`16px`), inputs/selects/menu items `rounded-xl` (`12px`), non-interactive badges `rounded-md` (`8px`), and `rounded-full` strictly on interactive controls (buttons, tabs, switches). Zero nested bordered cards.
+3. **44px Plump Touch Controls:** Every button, input, select trigger, segmented tab trigger, and icon action meets `min-h-11` (`44px`) or `size-11`. Never apply skinny `h-8` tab height locks.
+4. **Typography & Tight Numerals:** Use `Pretendard Variable` with `word-break: keep-all`. Zero monospace fonts outside genuine code blocks. Zero Tailwind `tracking-*` classes in JSX; keep optical tracking in global CSS (`h1, h2, h3` at `-0.025em`, `.metric-figure` at `-0.035em`). Use `proportional-nums` outside multi-row aligned data tables and compact slash ratios (`1/4`).
+5. **Zero Native Browser Widgets:** Never expose native HTML `title` tooltips, `<select>`, `<input type="date">`, `window.alert`, or `window.confirm`. Use `@base-ui/react` primitives (`ActionTooltip`, `Select`, `SearchableCombobox`, `DatePicker`, `AlertDialog`, `Dialog`, `Checkbox`, `RadioGroup`, `Switch`, `Slider`, `OtpInput`).
+6. **Natural Plain Korean Copy:** Zero middot separators (`·`, `•`), zero ALL-CAPS eyebrow kickers or `01/02` decorative ordinals, zero UI emojis, and plain everyday Korean copy understandable in one read.
+7. **Known Base UI Accessibility Fixes:**
+   - `ComboboxPrimitive.Empty`: keep mounted in DOM (`role="status"`), place padding (`px-3 py-5`) on an inner `<span>` so height collapses to `0px` when items exist.
+   - `OTPField.Root`: assign `id` and pair with `<FieldLabel htmlFor={id}>`; do not rely on `aria-label` on slot 0.
+   - Currency inputs: format thousand-separator commas live on change (`formatAmountInput`) and parse cleanly on submit (`parseAmountInput`).
+
+### Safe Adaptation Axes
+- **Brand accent:** Keep neutral 260-hue matte light/dark tokens as the foundation, or tune `--ring` and `--primary` slightly to match a client brand while keeping WCAG AA contrast (`>= 4.5:1`).
+- **Page composition:** Combine blueprints from [references/patterns.md](./references/patterns.md) (CRM pipeline table + right drawer sheet, admin quota console + audit log, SaaS landing + `1:1.12:1` asymmetric pricing grid, auth + 6-digit OTP + 1.8s CSS shimmer skeleton).
+- **Motion:** Reuse `pillSpring` (`stiffness: 460, damping: 34, mass: 0.85`), `panelEase` (`0.22s, [0.22, 1, 0.36, 1]`), CSS `.skeleton-shimmer`, and wrap the app in `<MotionConfig reducedMotion="user">`.
+
+## 3. Execution Workflow
+
+1. **Read only the sheets needed for the task** (`tokens.md` + `rules.md` always; add `components.md`, `patterns.md`, `motion.md`, or `architecture.md` as applicable).
+2. **Structure code cleanly:** Follow the 4-layer dependency rule (`domain` -> `application` -> `infrastructure` -> `presentation`) documented in [references/architecture.md](./references/architecture.md).
+3. **Implement UI primitives and features** with zero violations from line 1.
+4. **Run the mandatory finish gate:**
+   - `node ~/.gemini/config/skills/design-pro/scripts/audit.mjs src` (confirm `PASS: 0 strict violations detected.`)
+   - Project lint (`npm run lint`), unit tests (`npm test`), and production build (`npm run build`)
+   - Visual verification on desktop (`1440x900`) and mobile (`390x844`) in both light and dark modes with zero console errors and zero horizontal overflow.

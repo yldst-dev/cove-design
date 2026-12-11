@@ -1,0 +1,203 @@
+# Cove Design Guide: Tokens & Surface Sheet
+
+Live JSON: https://cove.design.yldst.com/design-tokens.json
+
+## 1. Visual Philosophy
+- **100% Shadowless Flat Matte:** Separate layers exclusively with OKLCH surface lightness contrast and 1px `--border` hairlines. Never add drop shadows or `backdrop-blur`.
+- **Single Neutral Hue (260):** Both light and dark themes share cool neutral hue `260` with one restrained blue focus ring (`--ring`) and one red danger token (`--destructive`).
+- **Typography:** Single sans family `Pretendard Variable` with `word-break: keep-all`, proportional numerals globally, and optical kerning strictly inside CSS (`h1, h2, h3` and `.metric-figure`).
+
+## 2. OKLCH Semantic Palette (18 Variables)
+
+| Token | Role | Light | Dark |
+| --- | --- | --- | --- |
+| `--background` | 전체 페이지 바탕 | `oklch(0.976 0.004 260)` | `oklch(0.155 0.008 260)` |
+| `--foreground` | 기본 본문과 제목 글자 | `oklch(0.165 0.012 260)` | `oklch(0.965 0.004 260)` |
+| `--card` | 기본 카드와 주요 패널 표면 | `oklch(1 0 0)` | `oklch(0.205 0.009 260)` |
+| `--card-foreground` | 카드 내부 글자 | `oklch(0.165 0.012 260)` | `oklch(0.965 0.004 260)` |
+| `--popover` | 드롭다운과 팝오버와 다이얼로그 표면 | `oklch(1 0 0)` | `oklch(0.205 0.009 260)` |
+| `--popover-foreground` | 오버레이 내부 글자 | `oklch(0.165 0.012 260)` | `oklch(0.965 0.004 260)` |
+| `--primary` | 핵심 실행 버튼과 활성 강조 | `oklch(0.195 0.014 260)` | `oklch(0.945 0.005 260)` |
+| `--primary-foreground` | 핵심 버튼 위 글자 | `oklch(0.985 0.002 260)` | `oklch(0.165 0.012 260)` |
+| `--secondary` | 보조 영역과 탭 트랙 배경 | `oklch(0.946 0.006 260)` | `oklch(0.26 0.01 260)` |
+| `--secondary-foreground` | 보조 영역 위 글자 | `oklch(0.205 0.012 260)` | `oklch(0.965 0.004 260)` |
+| `--muted` | 비활성 상태와 완충 배경 | `oklch(0.946 0.006 260)` | `oklch(0.26 0.01 260)` |
+| `--muted-foreground` | 보조 설명과 아이콘 글자 | `oklch(0.49 0.014 260)` | `oklch(0.735 0.01 260)` |
+| `--accent` | 호버와 선택 강조 배경 | `oklch(0.946 0.006 260)` | `oklch(0.26 0.01 260)` |
+| `--accent-foreground` | 선택 강조 글자 | `oklch(0.195 0.014 260)` | `oklch(0.965 0.004 260)` |
+| `--destructive` | 삭제와 폐기 같은 위험 동작 | `oklch(0.555 0.22 27)` | `oklch(0.704 0.191 22)` |
+| `--border` | 1px 표면 경계선과 구분선 | `oklch(0.898 0.007 260)` | `oklch(0.305 0.01 260)` |
+| `--input` | 입력 필드 외곽선 | `oklch(0.875 0.008 260)` | `oklch(0.34 0.012 260)` |
+| `--ring` | 키보드 포커스 링 강조색 | `oklch(0.54 0.16 258)` | `oklch(0.66 0.15 258)` |
+
+## 3. Concentric Radius Scale
+
+| Token | Value | Usage |
+| --- | --- | --- |
+| `--radius-sm` | 6px (0.375rem) | 체크박스와 작은 내부 칩 |
+| `--radius-md` | 8px (0.5rem) | 배지와 인라인 코드 조각 |
+| `--radius-lg` | 10px (0.625rem) | 소형 항목과 보조 박스 |
+| `--radius-xl` | 12px (0.75rem) | 입력창, 셀렉트, 드롭다운 메뉴 항목 |
+| `--radius-2xl` | 16px (1rem) | 카드 내부 블록, 팝오버, 툴팁 |
+| `--radius-3xl` | 24px (1.5rem) | 최상위 카드, 다이얼로그, 모달 |
+| `--radius-4xl` | 32px (2rem) | 대형 랜딩 쇼케이스 스테이지 |
+| `rounded-full` | 9999px (9999px) | 버튼, 탭, 스위치 등 클릭 가능한 컨트롤 전용 |
+
+## 4. Typography & Touch Targets
+- Page title (`h1`): `30px` (`text-3xl`), `font-semibold`, `letter-spacing: -0.025em`
+- Section title (`h2` / `CardTitle`): `20px` (`text-xl`), `font-semibold`, `letter-spacing: -0.025em`
+- Body copy: `14px` (`text-sm`), `font-normal`
+- Secondary metadata: `13px` (`text-[13px]`), `text-muted-foreground`
+- Display figures (`.metric-figure`): `proportional-nums`, `"pnum" on, "kern" on`, `letter-spacing: -0.035em`
+- Minimum interactive target height: `44px` (`min-h-11` / `h-11`)
+
+## 5. Production CSS Source (`src/index.css`)
+
+```css
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-heading: var(--font-sans);
+  --font-sans: "Pretendard Variable", "Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-foreground: var(--foreground);
+  --color-background: var(--background);
+  --radius-sm: 0.375rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.625rem;
+  --radius-xl: 0.75rem;
+  --radius-2xl: 1rem;
+  --radius-3xl: 1.5rem;
+  --radius-4xl: 2rem;
+}
+
+:root {
+  --background: oklch(0.976 0.004 260);
+  --foreground: oklch(0.165 0.012 260);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.165 0.012 260);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.165 0.012 260);
+  --primary: oklch(0.195 0.014 260);
+  --primary-foreground: oklch(0.985 0.002 260);
+  --secondary: oklch(0.946 0.006 260);
+  --secondary-foreground: oklch(0.205 0.012 260);
+  --muted: oklch(0.946 0.006 260);
+  --muted-foreground: oklch(0.49 0.014 260);
+  --accent: oklch(0.946 0.006 260);
+  --accent-foreground: oklch(0.195 0.014 260);
+  --destructive: oklch(0.555 0.22 27);
+  --border: oklch(0.898 0.007 260);
+  --input: oklch(0.875 0.008 260);
+  --ring: oklch(0.54 0.16 258);
+  --radius: 0.75rem;
+}
+
+.dark {
+  --background: oklch(0.155 0.008 260);
+  --foreground: oklch(0.965 0.004 260);
+  --card: oklch(0.205 0.009 260);
+  --card-foreground: oklch(0.965 0.004 260);
+  --popover: oklch(0.205 0.009 260);
+  --popover-foreground: oklch(0.965 0.004 260);
+  --primary: oklch(0.945 0.005 260);
+  --primary-foreground: oklch(0.165 0.012 260);
+  --secondary: oklch(0.26 0.01 260);
+  --secondary-foreground: oklch(0.965 0.004 260);
+  --muted: oklch(0.26 0.01 260);
+  --muted-foreground: oklch(0.735 0.01 260);
+  --accent: oklch(0.26 0.01 260);
+  --accent-foreground: oklch(0.965 0.004 260);
+  --destructive: oklch(0.704 0.191 22);
+  --border: oklch(0.305 0.01 260);
+  --input: oklch(0.34 0.012 260);
+  --ring: oklch(0.66 0.15 258);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-variant-numeric: proportional-nums;
+    font-feature-settings: "pnum" on, "kern" on;
+    word-break: keep-all;
+  }
+  h1,
+  h2,
+  h3 {
+    letter-spacing: -0.025em;
+  }
+  html {
+    @apply font-sans;
+  }
+}
+
+.metric-figure {
+  font-variant-numeric: proportional-nums;
+  font-feature-settings: "pnum" on, "kern" on;
+  letter-spacing: -0.035em;
+}
+
+@keyframes skeleton-shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+.skeleton-shimmer {
+  background-color: color-mix(in oklch, var(--foreground) 9%, transparent);
+  background-image: linear-gradient(
+    90deg,
+    transparent 0%,
+    color-mix(in oklch, var(--foreground) 14%, transparent) 50%,
+    transparent 100%
+  );
+  background-size: 200% 100%;
+  animation: skeleton-shimmer 1.45s ease-in-out infinite;
+}
+
+.dark .skeleton-shimmer {
+  background-color: color-mix(in oklch, var(--foreground) 11%, transparent);
+  background-image: linear-gradient(
+    90deg,
+    transparent 0%,
+    color-mix(in oklch, var(--foreground) 18%, transparent) 50%,
+    transparent 100%
+  );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+```

@@ -1,0 +1,237 @@
+{
+  "$schema": "https://cove.design.yldst.com/design-tokens.json",
+  "name": "Cove Design Guide",
+  "version": "1.0.0",
+  "siteUrl": "https://cove.design.yldst.com",
+  "repository": "https://github.com/yldst-dev/cove-design",
+  "colorSpace": "oklch",
+  "neutralHue": 260,
+  "typography": {
+    "fontFamily": "\"Pretendard Variable\", \"Pretendard\", \"Apple SD Gothic Neo\", \"Noto Sans KR\", \"Malgun Gothic\", sans-serif",
+    "wordBreak": "keep-all",
+    "numerals": {
+      "default": "proportional-nums",
+      "fontFeatureSettings": "\"pnum\" on, \"kern\" on",
+      "metricFigureLetterSpacing": "-0.035em",
+      "headingLetterSpacing": "-0.025em"
+    },
+    "scale": [
+      {
+        "role": "pageTitle",
+        "px": 30,
+        "rem": "1.875rem",
+        "weight": 600
+      },
+      {
+        "role": "sectionTitle",
+        "px": 20,
+        "rem": "1.25rem",
+        "weight": 600
+      },
+      {
+        "role": "body",
+        "px": 14,
+        "rem": "0.875rem",
+        "weight": 400
+      },
+      {
+        "role": "metadata",
+        "px": 13,
+        "rem": "0.8125rem",
+        "weight": 400
+      }
+    ]
+  },
+  "touchTargetMinPx": 44,
+  "elevation": {
+    "shadowsAllowed": false,
+    "backdropBlurAllowed": false,
+    "borderWidthPx": 1
+  },
+  "colors": [
+    {
+      "token": "--background",
+      "role": "전체 페이지 바탕",
+      "light": "oklch(0.976 0.004 260)",
+      "dark": "oklch(0.155 0.008 260)"
+    },
+    {
+      "token": "--foreground",
+      "role": "기본 본문과 제목 글자",
+      "light": "oklch(0.165 0.012 260)",
+      "dark": "oklch(0.965 0.004 260)"
+    },
+    {
+      "token": "--card",
+      "role": "기본 카드와 주요 패널 표면",
+      "light": "oklch(1 0 0)",
+      "dark": "oklch(0.205 0.009 260)"
+    },
+    {
+      "token": "--card-foreground",
+      "role": "카드 내부 글자",
+      "light": "oklch(0.165 0.012 260)",
+      "dark": "oklch(0.965 0.004 260)"
+    },
+    {
+      "token": "--popover",
+      "role": "드롭다운과 팝오버와 다이얼로그 표면",
+      "light": "oklch(1 0 0)",
+      "dark": "oklch(0.205 0.009 260)"
+    },
+    {
+      "token": "--popover-foreground",
+      "role": "오버레이 내부 글자",
+      "light": "oklch(0.165 0.012 260)",
+      "dark": "oklch(0.965 0.004 260)"
+    },
+    {
+      "token": "--primary",
+      "role": "핵심 실행 버튼과 활성 강조",
+      "light": "oklch(0.195 0.014 260)",
+      "dark": "oklch(0.945 0.005 260)"
+    },
+    {
+      "token": "--primary-foreground",
+      "role": "핵심 버튼 위 글자",
+      "light": "oklch(0.985 0.002 260)",
+      "dark": "oklch(0.165 0.012 260)"
+    },
+    {
+      "token": "--secondary",
+      "role": "보조 영역과 탭 트랙 배경",
+      "light": "oklch(0.946 0.006 260)",
+      "dark": "oklch(0.26 0.01 260)"
+    },
+    {
+      "token": "--secondary-foreground",
+      "role": "보조 영역 위 글자",
+      "light": "oklch(0.205 0.012 260)",
+      "dark": "oklch(0.965 0.004 260)"
+    },
+    {
+      "token": "--muted",
+      "role": "비활성 상태와 완충 배경",
+      "light": "oklch(0.946 0.006 260)",
+      "dark": "oklch(0.26 0.01 260)"
+    },
+    {
+      "token": "--muted-foreground",
+      "role": "보조 설명과 아이콘 글자",
+      "light": "oklch(0.49 0.014 260)",
+      "dark": "oklch(0.735 0.01 260)"
+    },
+    {
+      "token": "--accent",
+      "role": "호버와 선택 강조 배경",
+      "light": "oklch(0.946 0.006 260)",
+      "dark": "oklch(0.26 0.01 260)"
+    },
+    {
+      "token": "--accent-foreground",
+      "role": "선택 강조 글자",
+      "light": "oklch(0.195 0.014 260)",
+      "dark": "oklch(0.965 0.004 260)"
+    },
+    {
+      "token": "--destructive",
+      "role": "삭제와 폐기 같은 위험 동작",
+      "light": "oklch(0.555 0.22 27)",
+      "dark": "oklch(0.704 0.191 22)"
+    },
+    {
+      "token": "--border",
+      "role": "1px 표면 경계선과 구분선",
+      "light": "oklch(0.898 0.007 260)",
+      "dark": "oklch(0.305 0.01 260)"
+    },
+    {
+      "token": "--input",
+      "role": "입력 필드 외곽선",
+      "light": "oklch(0.875 0.008 260)",
+      "dark": "oklch(0.34 0.012 260)"
+    },
+    {
+      "token": "--ring",
+      "role": "키보드 포커스 링 강조색",
+      "light": "oklch(0.54 0.16 258)",
+      "dark": "oklch(0.66 0.15 258)"
+    }
+  ],
+  "radii": [
+    {
+      "token": "--radius-sm",
+      "px": "6px",
+      "rem": "0.375rem",
+      "usage": "체크박스와 작은 내부 칩"
+    },
+    {
+      "token": "--radius-md",
+      "px": "8px",
+      "rem": "0.5rem",
+      "usage": "배지와 인라인 코드 조각"
+    },
+    {
+      "token": "--radius-lg",
+      "px": "10px",
+      "rem": "0.625rem",
+      "usage": "소형 항목과 보조 박스"
+    },
+    {
+      "token": "--radius-xl",
+      "px": "12px",
+      "rem": "0.75rem",
+      "usage": "입력창, 셀렉트, 드롭다운 메뉴 항목"
+    },
+    {
+      "token": "--radius-2xl",
+      "px": "16px",
+      "rem": "1rem",
+      "usage": "카드 내부 블록, 팝오버, 툴팁"
+    },
+    {
+      "token": "--radius-3xl",
+      "px": "24px",
+      "rem": "1.5rem",
+      "usage": "최상위 카드, 다이얼로그, 모달"
+    },
+    {
+      "token": "--radius-4xl",
+      "px": "32px",
+      "rem": "2rem",
+      "usage": "대형 랜딩 쇼케이스 스테이지"
+    },
+    {
+      "token": "rounded-full",
+      "px": "9999px",
+      "rem": "9999px",
+      "usage": "버튼, 탭, 스위치 등 클릭 가능한 컨트롤 전용"
+    }
+  ],
+  "motion": {
+    "reducedMotionPolicy": "user",
+    "pillSpring": {
+      "type": "spring",
+      "stiffness": 460,
+      "damping": 34,
+      "mass": 0.85
+    },
+    "panelEase": {
+      "duration": 0.22,
+      "ease": [
+        0.22,
+        1,
+        0.36,
+        1
+      ]
+    },
+    "stagger": {
+      "staggerChildren": 0.04,
+      "delayChildren": 0.02
+    },
+    "skeletonShimmer": {
+      "durationSeconds": 1.45,
+      "easing": "ease-in-out"
+    }
+  }
+}
