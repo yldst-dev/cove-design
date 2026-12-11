@@ -97,7 +97,7 @@ export const AGENT_ENDPOINTS: readonly AgentEndpoint[] = [
     path: "/llms-full.txt",
     title: "단일 파일 전체 스펙",
     format: "Markdown",
-    summary: "토큰, 21개 규칙, 30개 컴포넌트, 페이지 패턴, 클린 아키텍처를 한 번에 읽습니다.",
+    summary: "토큰, 22개 규칙, 30개 컴포넌트, 페이지 패턴, 클린 아키텍처를 한 번에 읽습니다.",
   },
   {
     id: "tokens-json",
@@ -111,7 +111,7 @@ export const AGENT_ENDPOINTS: readonly AgentEndpoint[] = [
     path: "/design-rules.json",
     title: "디자인 규칙 JSON",
     format: "JSON",
-    summary: "design-pro 14개 엄격 규칙과 Cove 시스템 기준 7개를 자동 검사 항목과 함께 제공합니다.",
+    summary: "design-pro 14개 엄격 규칙과 Cove 시스템 기준 8개를 자동 검사 항목과 함께 제공합니다.",
   },
   {
     id: "components-json",
@@ -324,6 +324,15 @@ export const COVE_DESIGN_RULES: readonly CoveDesignRule[] = [
     title: "우측 시트 부드러운 슬라이드 개폐",
     require: "우측 시트 Dialog는 translate-x-0 기준에서 translate-x-[calc(100%+1.5rem)]로 transition-[translate] 300ms 슬라이드하고, 닫힘 전환 중에도 마지막 콘텐츠를 유지한 뒤 onOpenChangeComplete에서 비웁니다.",
     avoid: "Tailwind v4에서 translate나 scale을 transition-[opacity,transform]으로 묶어 슬라이드가 끊기게 두거나 닫힘 즉시 내용을 비워 빈 패널이 사라지게 하지 않습니다.",
+  },
+  {
+    id: "chart-bar-motion",
+    category: "motion",
+    source: "cove",
+    severity: "recommended",
+    title: "막대 그래프 스프링 진입과 기간 전환 모핑",
+    require: "막대 그래프는 인덱스 기준 안정 키를 유지해 기간 전환 시 높이가 chartBarSpring으로 이어지게 하고, 고정 높이 트랙에서 0%부터 순차 상승하며 호버와 포커스 시 이웃 막대를 부드럽게 낮춰 강조합니다.",
+    avoid: "기간마다 라벨 문자열 키로 막대를 재마운트하거나 initial false로 진입 상승을 생략하고, scaleY로 둥근 모서리를 찌그러뜨리지 않습니다.",
   },
   {
     id: "combobox-empty-zero-height",

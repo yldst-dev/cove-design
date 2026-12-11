@@ -24,7 +24,7 @@ import {
   type LucideIcon,
 } from "lucide-react"
 import { AnimatePresence, LayoutGroup, motion } from "motion/react"
-import { useMemo, useState } from "react"
+import { useEffect, useMemo, useState } from "react"
 import { toast } from "sonner"
 
 import {
@@ -56,7 +56,7 @@ import { Progress } from "@/presentation/components/ui/progress"
 import { Separator } from "@/presentation/components/ui/separator"
 import { Slider } from "@/presentation/components/ui/slider"
 import { ActionTooltip } from "@/presentation/components/ui/tooltip"
-import { panelEase, pillSpring } from "@/presentation/lib/motion"
+import { chartBarSpring, panelEase, pillSpring } from "@/presentation/lib/motion"
 import { cn } from "@/presentation/lib/utils"
 
 type AdminPanelProps = {
@@ -100,8 +100,16 @@ export function AdminPanel({ onNavigate }: AdminPanelProps) {
   ])
   const [onlyDangerLogs, setOnlyDangerLogs] = useState(false)
   const [showIncident, setShowIncident] = useState(true)
+  const [chartReady, setChartReady] = useState(false)
+  const [activeBarIndex, setActiveBarIndex] = useState<number | null>(null)
+
+  useEffect(() => {
+    const frame = window.requestAnimationFrame(() => setChartReady(true))
+    return () => window.cancelAnimationFrame(frame)
+  }, [])
 
   const snapshot = ADMIN_SNAPSHOTS[period]
+  const activePoint = activeBarIndex !== null ? snapshot.series[activeBarIndex] : null
   const unreadCount = notifications.filter((item) => !item.read).length
   const visibleLogs = useMemo(
     () => filterAuditLogs(INITIAL_AUDIT_LOGS, onlyDangerLogs),
@@ -162,7 +170,10 @@ export function AdminPanel({ onNavigate }: AdminPanelProps) {
                     <button
                       key={option.id}
                       type="button"
-                      onClick={() => setPeriod(option.id)}
+                      onClick={() => {
+                        setPeriod(option.id)
+                        setActiveBarIndex(null)
+                      }}
                       aria-pressed={active}
                       className={cn(
                         "metric-figure relative min-h-9 rounded-full px-3.5 text-sm font-medium transition-colors duration-200 outline-none focus-visible:ring-3 focus-visible:ring-ring/50",
@@ -375,31 +386,86 @@ export function AdminPanel({ onNavigate }: AdminPanelProps) {
         </div>
 
         <div className="flex flex-col gap-3 rounded-2xl bg-secondary/35 p-4">
-          <div className="flex items-center justify-between">
+          <div className="flex items-center justify-between gap-2">
             <h3 className="flex items-center gap-2 text-sm font-semibold text-foreground">
               <BarChart3Icon className="size-4 text-muted-foreground" />
               <span>트래픽 추이</span>
             </h3>
-            <span className="metric-figure text-[13px] text-muted-foreground">상대 지수 0~100</span>
+            <AnimatePresence mode="wait" initial={false}>
+              <motion.span
+                key={activePoint ? `${period}-${activePoint.label}` : "range"}
+                initial={{ opacity: 0, y: 4 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -4 }}
+                transition={{ duration: 0.14 }}
+                className={cn(
+                  "metric-figure text-[13px]",
+                  activePoint ? "font-medium text-foreground" : "text-muted-foreground",
+                )}
+              >
+                {activePoint ? `${activePoint.label} ${activePoint.value}%` : "상대 지수 0~100"}
+              </motion.span>
+            </AnimatePresence>
           </div>
-          <div className="grid h-36 grid-cols-7 items-end gap-2.5 pt-2">
-            {snapshot.series.map((point) => (
-              <div key={point.label} className="flex h-full flex-col items-center justify-end gap-2">
-                <ActionTooltip content={`${point.label} ${point.value}%`}>
-                  <div className="flex h-full w-full items-end justify-center">
-                    <motion.div
-                      initial={false}
-                      animate={{ height: `${point.value}%` }}
-                      transition={panelEase}
-                      className="w-full max-w-11 rounded-xl bg-primary/85 transition-colors duration-150 hover:bg-primary"
-                    />
-                  </div>
-                </ActionTooltip>
-                <span className="metric-figure text-[13px] text-muted-foreground">
-                  {point.label}
-                </span>
-              </div>
-            ))}
+          <div
+            role="list"
+            aria-label="기간별 트래픽 막대 그래프"
+            className="grid grid-cols-7 items-end gap-2.5 pt-2"
+          >
+            {snapshot.series.map((point, index) => {
+              const dimmed = activeBarIndex !== null && activeBarIndex !== index
+              const highlighted = activeBarIndex === index
+              return (
+                <div key={index} role="listitem" className="flex flex-col items-center gap-2">
+                  <ActionTooltip content={`${point.label} ${point.value}%`}>
+                    <button
+                      type="button"
+                      aria-label={`${point.label} 트래픽 지수 ${point.value}%`}
+                      onMouseEnter={() => setActiveBarIndex(index)}
+                      onMouseLeave={() => setActiveBarIndex(null)}
+                      onFocus={() => setActiveBarIndex(index)}
+                      onBlur={() => setActiveBarIndex(null)}
+                      className="flex h-32 w-full items-end justify-center rounded-xl outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
+                    >
+                      <motion.span
+                        initial={{ height: "0%", opacity: 0.2 }}
+                        animate={{
+                          height: chartReady ? `${point.value}%` : "0%",
+                          opacity: chartReady ? 1 : 0.2,
+                        }}
+                        transition={{
+                          height: { ...chartBarSpring, delay: index * 0.045 },
+                          opacity: { duration: 0.2, delay: index * 0.045 },
+                        }}
+                        className={cn(
+                          "block w-full max-w-11 rounded-xl transition-colors duration-150",
+                          highlighted
+                            ? "bg-primary"
+                            : dimmed
+                              ? "bg-primary/40"
+                              : "bg-primary/85",
+                        )}
+                      />
+                    </button>
+                  </ActionTooltip>
+                  <AnimatePresence mode="wait" initial={false}>
+                    <motion.span
+                      key={`${period}-${point.label}`}
+                      initial={{ opacity: 0, y: 4 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, y: -4 }}
+                      transition={{ duration: 0.16, delay: index * 0.02 }}
+                      className={cn(
+                        "metric-figure text-[13px] transition-colors duration-150",
+                        highlighted ? "font-medium text-foreground" : "text-muted-foreground",
+                      )}
+                    >
+                      {point.label}
+                    </motion.span>
+                  </AnimatePresence>
+                </div>
+              )
+            })}
           </div>
         </div>
 

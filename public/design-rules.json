@@ -1,12 +1,12 @@
 {
   "name": "Cove Design Guide",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "companionSkill": {
     "name": "design-pro",
     "repository": "https://github.com/yldst-dev/design-pro",
     "auditCommand": "node ~/.gemini/config/skills/design-pro/scripts/audit.mjs src"
   },
-  "ruleCount": 21,
+  "ruleCount": 22,
   "rules": [
     {
       "id": "shadowless",
@@ -342,6 +342,26 @@
         "translate-x-0 transition-[translate] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]",
         "data-starting-style:translate-x-[calc(100%+1.5rem)] data-ending-style:translate-x-[calc(100%+1.5rem)]",
         "retain rendered content until Dialog onOpenChangeComplete(false)"
+      ]
+    },
+    {
+      "id": "chart-bar-motion",
+      "category": "motion",
+      "source": "cove",
+      "severity": "recommended",
+      "title": "막대 그래프 스프링 진입과 기간 전환 모핑",
+      "require": "막대 그래프는 인덱스 기준 안정 키를 유지해 기간 전환 시 높이가 chartBarSpring으로 이어지게 하고, 고정 높이 트랙에서 0%부터 순차 상승하며 호버와 포커스 시 이웃 막대를 부드럽게 낮춰 강조합니다.",
+      "avoid": "기간마다 라벨 문자열 키로 막대를 재마운트하거나 initial false로 진입 상승을 생략하고, scaleY로 둥근 모서리를 찌그러뜨리지 않습니다.",
+      "auditRuleId": "playwright-motion-check",
+      "forbidTokens": [
+        "key={point.label} remounting chart bars on period change",
+        "initial={false} skipping mount rise on bar charts",
+        "scaleY distortion on rounded-xl chart bars"
+      ],
+      "requireTokens": [
+        "stable index keys on bar slots for smooth height morphing across periods",
+        "requestAnimationFrame mount gate + chartBarSpring staggered delay (index * 0.045s)",
+        "fixed-height flex-end track (h-32) preserving rounded-xl corners"
       ]
     },
     {

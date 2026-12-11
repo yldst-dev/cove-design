@@ -131,6 +131,19 @@ const RULE_AUTOMATION_DETAILS = {
       "retain rendered content until Dialog onOpenChangeComplete(false)",
     ],
   },
+  "chart-bar-motion": {
+    auditRuleId: "playwright-motion-check",
+    forbidTokens: [
+      "key={point.label} remounting chart bars on period change",
+      "initial={false} skipping mount rise on bar charts",
+      "scaleY distortion on rounded-xl chart bars",
+    ],
+    requireTokens: [
+      "stable index keys on bar slots for smooth height morphing across periods",
+      "requestAnimationFrame mount gate + chartBarSpring staggered delay (index * 0.045s)",
+      "fixed-height flex-end track (h-32) preserving rounded-xl corners",
+    ],
+  },
   "combobox-empty-zero-height": {
     auditRuleId: "playwright-visual-check",
     forbidTokens: ["padding directly on ComboboxPrimitive.Empty", "display: none on role=status"],
@@ -296,6 +309,7 @@ ${motionSource}
 - **Shared Pill Transitions:** Use \`LayoutGroup\` + \`motion.span layoutId="..."\` with \`pillSpring\` for segmented tabs, theme switchers, billing toggles, and filter bars.
 - **Panel Transitions:** Use \`AnimatePresence mode="wait" initial={false}\` with subtle \`y: 10 -> 0\` and \`panelEase\` (\`0.22s\`).
 - **Right Slide-Over Sheet:** Slide from completely past the right viewport edge (\`translate-x-[calc(100%+1.5rem)]\` to \`translate-x-0\`) using \`transition-[translate] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]\` (\`sheetEase\`) with a synchronized 300ms backdrop fade, and keep sheet content mounted until \`onOpenChangeComplete(false)\`.
+- **Animated Bar Charts:** Keep stable slot keys (\`key={index}\`) across period switches so bars morph height cleanly with \`chartBarSpring\` (\`stiffness: 260, damping: 26, mass: 0.9\`) and \`index * 0.045s\` left-to-right stagger. Trigger mount rise from \`0%\` via \`requestAnimationFrame\` inside a fixed-height (\`h-32\`) bottom-aligned track so \`rounded-xl\` corners never distort and parent \`<AnimatePresence initial={false}>\` never suppresses entrance. Dim non-hovered sibling bars with \`bg-primary/40\` and cross-fade x-axis labels cleanly.
 - **Tailwind v4 Overlay Transitions:** Always transition standalone CSS \`translate\` / \`scale\` properties (\`transition-[translate]\`, \`transition-[opacity,scale]\` with \`translate-x-0\` / \`scale-100\` base) instead of \`transition-[opacity,transform]\`.
 - **Hover Discipline:** Never animate hover scale or vertical lift; use crisp \`transition-colors duration-200\` on surface and border tokens only.
 - **Feathered Skeleton Shimmer:** Use CSS \`.skeleton-shimmer\` linear-gradient sweep (\`1.45s ease-in-out infinite\`) rather than clipped sliding child elements so there is never a hard seam or \`overflow-hidden\` audit hit.
@@ -430,6 +444,13 @@ const designTokensJson = {
       ease: [0.22, 1, 0.36, 1],
       offscreenTranslateX: "calc(100% + 1.5rem)",
       transitionProperty: "translate",
+    },
+    chartBarSpring: {
+      type: "spring",
+      stiffness: 260,
+      damping: 26,
+      mass: 0.9,
+      staggerSeconds: 0.045,
     },
     stagger: { staggerChildren: 0.04, delayChildren: 0.02 },
     skeletonShimmer: { durationSeconds: 1.45, easing: "ease-in-out" },

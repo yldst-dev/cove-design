@@ -17,6 +17,13 @@ export const sheetEase: Transition = {
   ease: [0.22, 1, 0.36, 1],
 }
 
+export const chartBarSpring: Transition = {
+  type: "spring",
+  stiffness: 260,
+  damping: 26,
+  mass: 0.9,
+}
+
 export const staggerList: Variants = {
   hidden: { opacity: 0 },
   visible: {

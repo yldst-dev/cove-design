@@ -3,7 +3,7 @@
 Live JSON: https://cove.design.yldst.com/design-rules.json
 Companion Gate: https://github.com/yldst-dev/design-pro
 
-## 1. Automated & Structural Rules (21 Rules)
+## 1. Automated & Structural Rules (22 Rules)
 
 ### 1. 100% 무그림자 무광 표면 (`shadowless`)
 - **Source:** `design-pro` | **Severity:** `error` | **Category:** `surface`
@@ -124,28 +124,35 @@ Companion Gate: https://github.com/yldst-dev/design-pro
 - **Forbid patterns:** `transition-[opacity,transform] with Tailwind v4 translate-x-* or scale-*`, `clearing sheet children immediately on close before transitionend`
 - **Preferred patterns:** `translate-x-0 transition-[translate] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]`, `data-starting-style:translate-x-[calc(100%+1.5rem)] data-ending-style:translate-x-[calc(100%+1.5rem)]`, `retain rendered content until Dialog onOpenChangeComplete(false)`
 
-### 18. Combobox 빈 상태 0px 유지 (`combobox-empty-zero-height`)
+### 18. 막대 그래프 스프링 진입과 기간 전환 모핑 (`chart-bar-motion`)
+- **Source:** `cove` | **Severity:** `recommended` | **Category:** `motion`
+- **Require:** 막대 그래프는 인덱스 기준 안정 키를 유지해 기간 전환 시 높이가 chartBarSpring으로 이어지게 하고, 고정 높이 트랙에서 0%부터 순차 상승하며 호버와 포커스 시 이웃 막대를 부드럽게 낮춰 강조합니다.
+- **Avoid:** 기간마다 라벨 문자열 키로 막대를 재마운트하거나 initial false로 진입 상승을 생략하고, scaleY로 둥근 모서리를 찌그러뜨리지 않습니다.
+- **Forbid patterns:** `key={point.label} remounting chart bars on period change`, `initial={false} skipping mount rise on bar charts`, `scaleY distortion on rounded-xl chart bars`
+- **Preferred patterns:** `stable index keys on bar slots for smooth height morphing across periods`, `requestAnimationFrame mount gate + chartBarSpring staggered delay (index * 0.045s)`, `fixed-height flex-end track (h-32) preserving rounded-xl corners`
+
+### 19. Combobox 빈 상태 0px 유지 (`combobox-empty-zero-height`)
 - **Source:** `cove` | **Severity:** `error` | **Category:** `accessibility`
 - **Require:** ComboboxPrimitive.Empty의 role status 요소는 DOM에 유지하되 여백은 안쪽 span에만 주어 항목이 있을 때 상단 빈칸을 없앱니다.
 - **Avoid:** Empty 루트에 직접 패딩을 주거나 display none으로 스크린 리더 알림 영역을 숨기지 않습니다.
 - **Forbid patterns:** `padding directly on ComboboxPrimitive.Empty`, `display: none on role=status`
 - **Preferred patterns:** `inner <span className="block px-3 py-5 ..."> inside ComboboxPrimitive.Empty`
 
-### 19. OTP와 폼 라벨 명시적 연결 (`otp-label-binding`)
+### 20. OTP와 폼 라벨 명시적 연결 (`otp-label-binding`)
 - **Source:** `cove` | **Severity:** `error` | **Category:** `accessibility`
 - **Require:** OTPField.Root와 모든 입력 필드에 id와 label htmlFor를 연결해 키보드와 스크린 리더 접근성을 보장합니다.
 - **Avoid:** 첫 번째 OTP 슬롯에 aria-label만 붙이거나 라벨 없는 입력칸을 두지 않습니다.
 - **Forbid patterns:** `aria-label on OTPFieldInput slot 0 without htmlFor`
 - **Preferred patterns:** `FieldLabel htmlFor={id} + OTPField.Root id={id}`
 
-### 20. 4계층 클린 아키텍처 준수 (`clean-architecture-layers`)
+### 21. 4계층 클린 아키텍처 준수 (`clean-architecture-layers`)
 - **Source:** `cove` | **Severity:** `error` | **Category:** `architecture`
 - **Require:** domain은 프레임워크 독립 순수 로직, application은 포트와 유스케이스, infrastructure는 브라우저 어댑터, presentation은 React UI로 분리합니다.
 - **Avoid:** domain이나 application 계층에서 React나 브라우저 API를 직접 참조하지 않습니다.
 - **Forbid patterns:** `domain importing react/application/infrastructure/presentation`
 - **Preferred patterns:** `domain -> application -> infrastructure -> presentation`
 
-### 21. 자동 감사와 빌드 및 시각 검수 게이트 (`mandatory-finish-gate`)
+### 22. 자동 감사와 빌드 및 시각 검수 게이트 (`mandatory-finish-gate`)
 - **Source:** `design-pro` | **Severity:** `error` | **Category:** `architecture`
 - **Require:** 작업 완료 전 design-pro audit.mjs 위반 0건, 린트, 단위 테스트, 프로덕션 빌드, 데스크톱과 모바일 화면 점검을 모두 통과합니다.
 - **Avoid:** 검증 없이 완료로 마감하거나 콘솔 오류와 가로 스크롤을 방치하지 않습니다.
