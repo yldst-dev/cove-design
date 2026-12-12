@@ -43,8 +43,8 @@ const radiusSpecimens = [
 const typeSpecimens = [
   { role: "페이지 제목", size: "30px", sample: "Cove Design Guide", textClass: "text-3xl font-semibold" },
   { role: "섹션 제목", size: "20px", sample: "토큰과 표면 기준", textClass: "text-xl font-semibold" },
-  { role: "본문", size: "14px", sample: "그림자 없는 무광 표면과 1px 테두리", textClass: "text-sm font-normal" },
-  { role: "보조 정보", size: "13px", sample: "2026.12.12 13:50", textClass: "metric-figure text-[13px] text-muted-foreground" },
+  { role: "Q&A 질문", size: "16px", sample: "별도 CSS 프레임워크 설정이 필요한가요?", textClass: "text-base font-semibold" },
+  { role: "본문과 설명", size: "15px", sample: "그림자 없는 무광 표면과 1px 테두리", textClass: "text-[15px] font-normal" },
 ] as const
 
 export function TokensPanel() {

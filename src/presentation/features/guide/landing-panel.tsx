@@ -104,13 +104,13 @@ export function LandingPanel() {
             </Button>
           </div>
 
-          <div className="mx-auto flex max-w-xl flex-col items-center gap-4 py-6 text-center">
-            <h3 className="font-heading text-2xl leading-tight font-semibold text-foreground md:text-3xl">
+          <div className="mx-auto flex max-w-2xl flex-col items-center gap-5 py-7 text-center">
+            <h3 className="font-heading text-3xl leading-tight font-semibold text-foreground md:text-4xl">
               그림자 없이 선명한
               <br />
               제품 인터페이스를 만듭니다
             </h3>
-            <p className="max-w-[44ch] text-sm leading-relaxed text-muted-foreground">
+            <p className="max-w-[46ch] text-base leading-relaxed text-muted-foreground">
               하나의 무광 OKLCH 토큰으로 홈페이지부터 CRM 표와 어드민 콘솔까지 일관되게 확장합니다.
             </p>
             <Button size="lg" onClick={() => toast.success("무료 체험을 시작했습니다.")}>
@@ -130,15 +130,15 @@ export function LandingPanel() {
           {LANDING_FEATURES.map((feature) => (
             <div
               key={feature.id}
-              className="flex flex-col justify-between gap-4 rounded-2xl bg-secondary/45 p-5"
+              className="flex flex-col justify-between gap-4 rounded-2xl bg-secondary/45 p-6"
             >
               <div className="flex items-baseline justify-between gap-3">
-                <h3 className="text-base font-semibold text-foreground">{feature.title}</h3>
-                <span className="metric-figure text-[13px] font-medium text-muted-foreground">
+                <h3 className="text-lg font-semibold text-foreground">{feature.title}</h3>
+                <span className="metric-figure text-sm font-medium text-muted-foreground">
                   {feature.metric}
                 </span>
               </div>
-              <p className="text-sm leading-relaxed text-muted-foreground">
+              <p className="text-[15px] leading-relaxed text-muted-foreground">
                 {feature.description}
               </p>
             </div>
@@ -149,7 +149,7 @@ export function LandingPanel() {
 
         <div className="flex flex-col gap-5">
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <h3 className="flex items-center gap-2 text-base font-semibold text-foreground">
+            <h3 className="flex items-center gap-2 text-lg font-semibold text-foreground">
               <SparklesIcon className="size-4 text-muted-foreground" />
               <span>요금제</span>
             </h3>
@@ -208,7 +208,7 @@ export function LandingPanel() {
                     </span>
                     <span className="text-[13px] text-muted-foreground">/월</span>
                   </div>
-                  <ul className="flex flex-col gap-2 pt-1 text-sm text-foreground">
+                  <ul className="flex flex-col gap-2.5 pt-1 text-[15px] text-foreground">
                     {tier.features.map((feature) => (
                       <li key={feature} className="flex items-center gap-2">
                         <CheckIcon className="size-4 shrink-0 text-muted-foreground" />
@@ -231,23 +231,23 @@ export function LandingPanel() {
 
         <blockquote className="flex flex-col gap-4 rounded-2xl border border-border bg-card p-6">
           <QuoteIcon className="size-5 text-muted-foreground" />
-          <p className="max-w-[58ch] text-base leading-relaxed font-medium text-foreground">
+          <p className="max-w-[54ch] text-lg leading-relaxed font-medium text-foreground">
             {LANDING_TESTIMONIAL.quote}
           </p>
           <footer className="flex items-center gap-3">
             <Avatar initials={LANDING_TESTIMONIAL.initials} size="sm" />
             <div className="flex flex-col">
-              <span className="text-sm font-semibold text-foreground">
+              <span className="text-[15px] font-semibold text-foreground">
                 {LANDING_TESTIMONIAL.author}
               </span>
-              <span className="text-[13px] text-muted-foreground">{LANDING_TESTIMONIAL.role}</span>
+              <span className="text-sm text-muted-foreground">{LANDING_TESTIMONIAL.role}</span>
             </div>
           </footer>
         </blockquote>
 
-        <div className="flex flex-col gap-3">
-          <h3 className="flex items-center gap-2 text-base font-semibold text-foreground">
-            <HelpCircleIcon className="size-4 text-muted-foreground" />
+        <div className="flex flex-col gap-3.5">
+          <h3 className="flex items-center gap-2 text-lg font-semibold text-foreground">
+            <HelpCircleIcon className="size-5 text-muted-foreground" />
             <span>자주 묻는 질문</span>
           </h3>
           <Accordion defaultValue={["faq-1"]}>
@@ -260,10 +260,10 @@ export function LandingPanel() {
           </Accordion>
         </div>
 
-        <div className="flex flex-col justify-between gap-4 rounded-2xl bg-secondary/45 p-5 sm:flex-row sm:items-center">
-          <div className="flex flex-col gap-1">
-            <p className="text-base font-semibold text-foreground">업데이트 소식 받기</p>
-            <p className="text-sm text-muted-foreground">새 컴포넌트와 토큰 변경 내역을 월 1회 보내드립니다.</p>
+        <div className="flex flex-col justify-between gap-4 rounded-2xl bg-secondary/45 p-6 sm:flex-row sm:items-center">
+          <div className="flex flex-col gap-1.5">
+            <p className="text-lg font-semibold text-foreground">업데이트 소식 받기</p>
+            <p className="text-[15px] leading-relaxed text-muted-foreground">새 컴포넌트와 토큰 변경 내역을 월 1회 보내드립니다.</p>
           </div>
           <AnimatePresence mode="wait" initial={false}>
             {subscribed ? (

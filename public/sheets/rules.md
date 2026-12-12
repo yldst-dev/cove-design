@@ -3,7 +3,7 @@
 Live JSON: https://cove.design.yldst.com/design-rules.json
 Companion Gate: https://github.com/yldst-dev/design-pro
 
-## 1. Automated & Structural Rules (23 Rules)
+## 1. Automated & Structural Rules (24 Rules)
 
 ### 1. 100% 무그림자 무광 표면 (`shadowless`)
 - **Source:** `design-pro` | **Severity:** `error` | **Category:** `surface`
@@ -89,77 +89,84 @@ Companion Gate: https://github.com/yldst-dev/design-pro
 - **Forbid patterns:** `translationese`, `stiff jargon`, `UI emojis`
 - **Preferred patterns:** `concise everyday Korean labels`
 
-### 13. 44px 이상 도톰한 인터랙티브 컨트롤 (`plump-touch-controls`)
+### 13. 설명 문장 15px 이상과 한눈에 2~3개 항목 제한 (`readable-prose-density`)
+- **Source:** `cove` | **Severity:** `recommended` | **Category:** `typography`
+- **Require:** Q&A 질문은 16px, 답변과 설명 문장은 15px 이상으로 키우고, 텍스트 비중이 큰 목록은 첫 화면에 2~3개만 보여 준 뒤 펼치기 버튼으로 확장합니다.
+- **Avoid:** 설명 문장을 13px 이하로 작게 나열하거나 긴 규칙과 Q&A 항목을 한 화면에 6개 이상 한꺼번에 펼치지 않습니다.
+- **Forbid patterns:** `13px prose paragraphs in Q&A, Alert, Dialog, or Card descriptions`, `rendering 6+ text-heavy rule, endpoint, or preset cards expanded at once without a toggle`
+- **Preferred patterns:** `16px (text-base) AccordionTrigger Q&A questions and 15px (text-[15px] leading-7/leading-relaxed) explanatory prose`, `DEFAULT_VISIBLE_TEXT_ITEMS = 3 via sliceVisibleItems with expand/collapse button and auto-expand during search`
+
+### 14. 44px 이상 도톰한 인터랙티브 컨트롤 (`plump-touch-controls`)
 - **Source:** `design-pro` | **Severity:** `error` | **Category:** `control`
 - **Require:** 버튼, 입력창, 탭, 토글 높이를 최소 44px로 맞추고 클릭 가능한 컨트롤에만 알약형 rounded-full을 씁니다.
 - **Avoid:** 높이가 눌린 얇은 탭이나 클릭되지 않는 상태 문구에 알약 테두리를 두르지 않습니다.
 - **Forbid patterns:** `group-data-horizontal/tabs:h-8`, `h-[calc(100%-1px)]`, `rounded-full on static badges`
 - **Preferred patterns:** `min-h-11`, `rounded-full on buttons/tabs/switches`
 
-### 14. 브라우저 기본 위젯 전면 대체 (`zero-native-browser-ui`)
+### 15. 브라우저 기본 위젯 전면 대체 (`zero-native-browser-ui`)
 - **Source:** `cove` | **Severity:** `error` | **Category:** `control`
 - **Require:** 툴팁, 셀렉트, 콤보박스, 날짜 선택기, 확인 모달, 체크박스를 모두 Base UI 기반 React 컴포넌트로 구현합니다.
 - **Avoid:** HTML 기본 title 속성 툴팁이나 브라우저 기본 select, alert, confirm을 노출하지 않습니다.
 - **Forbid patterns:** `HTML title attribute tooltips`, `native <select>`, `native <input type="date">`, `window.confirm`
 - **Preferred patterns:** `ActionTooltip`, `Select`, `SearchableCombobox`, `DatePicker`, `AlertDialog`
 
-### 15. 금액 입력과 표시 콤마 포맷 (`comma-formatted-currency`)
+### 16. 금액 입력과 표시 콤마 포맷 (`comma-formatted-currency`)
 - **Source:** `cove` | **Severity:** `recommended` | **Category:** `control`
 - **Require:** 금액 입력칸은 입력 중 실시간으로 천 단위 콤마를 보여 주고 제출 시 숫자로 안전하게 파싱합니다.
 - **Avoid:** 12000000처럼 자릿수 구분 없는 긴 숫자를 그대로 노출하지 않습니다.
 - **Forbid patterns:** `unformatted 12000000 input strings`
 - **Preferred patterns:** `formatAmountInput`, `parseAmountInput`, `Intl.NumberFormat("ko-KR")`
 
-### 16. 차분한 호버와 스프링 레이아웃 전환 (`no-springy-hover`)
+### 17. 차분한 호버와 스프링 레이아웃 전환 (`no-springy-hover`)
 - **Source:** `design-pro` | **Severity:** `error` | **Category:** `motion`
 - **Require:** 호버는 배경과 테두리 색 변화로만 처리하고, 탭과 토글 전환은 Motion layoutId 스프링과 AnimatePresence를 사용합니다.
 - **Avoid:** 호버 시 카드가 튀어 오르거나 커지는 효과와 포괄적 전체 전환 속성을 쓰지 않습니다.
 - **Forbid patterns:** `hover:-translate-y-*`, `hover:scale-*`, `transition-all`
 - **Preferred patterns:** `transition-colors duration-200`, `pillSpring`, `panelEase`
 
-### 17. 장식 펄스 금지와 부드러운 쉬머 로딩 (`no-pulsing-dot`)
+### 18. 장식 펄스 금지와 부드러운 쉬머 로딩 (`no-pulsing-dot`)
 - **Source:** `design-pro` | **Severity:** `error` | **Category:** `motion`
 - **Require:** 로딩 중에는 .skeleton-shimmer 부드러운 그라데이션 파동과 회전 스피너를 쓰고 저모션 설정을 존중합니다.
 - **Avoid:** 정적 상태 문구 옆에 깜빡이는 장식 점을 두지 않습니다.
 - **Forbid patterns:** `animate-pulse`
 - **Preferred patterns:** `.skeleton-shimmer`, `LoaderCircleIcon animate-spin`
 
-### 18. 우측 시트 부드러운 슬라이드 개폐 (`sheet-slide-transition`)
+### 19. 우측 시트 부드러운 슬라이드 개폐 (`sheet-slide-transition`)
 - **Source:** `cove` | **Severity:** `error` | **Category:** `motion`
 - **Require:** 우측 시트 Dialog는 translate-x-0 기준에서 translate-x-[calc(100%+1.5rem)]로 transition-[translate] 300ms 슬라이드하고, 닫힘 전환 중에도 마지막 콘텐츠를 유지한 뒤 onOpenChangeComplete에서 비웁니다.
 - **Avoid:** Tailwind v4에서 translate나 scale을 transition-[opacity,transform]으로 묶어 슬라이드가 끊기게 두거나 닫힘 즉시 내용을 비워 빈 패널이 사라지게 하지 않습니다.
 - **Forbid patterns:** `transition-[opacity,transform] with Tailwind v4 translate-x-* or scale-*`, `clearing sheet children immediately on close before transitionend`
 - **Preferred patterns:** `translate-x-0 transition-[translate] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]`, `data-starting-style:translate-x-[calc(100%+1.5rem)] data-ending-style:translate-x-[calc(100%+1.5rem)]`, `retain rendered content until Dialog onOpenChangeComplete(false)`
 
-### 19. 막대 그래프 스프링 진입과 기간 전환 모핑 (`chart-bar-motion`)
+### 20. 그래프 스프링 진입과 기간 전환 모핑 (`chart-bar-motion`)
 - **Source:** `cove` | **Severity:** `recommended` | **Category:** `motion`
-- **Require:** 막대 그래프는 인덱스 기준 안정 키를 유지해 기간 전환 시 높이가 chartBarSpring으로 이어지게 하고, 고정 높이 트랙에서 0%부터 순차 상승하며 호버와 포커스 시 이웃 막대를 부드럽게 낮춰 강조합니다.
-- **Avoid:** 기간마다 라벨 문자열 키로 막대를 재마운트하거나 initial false로 진입 상승을 생략하고, scaleY로 둥근 모서리를 찌그러뜨리지 않습니다.
-- **Forbid patterns:** `key={point.label} remounting chart bars on period change`, `initial={false} skipping mount rise on bar charts`, `scaleY distortion on rounded-xl chart bars`
-- **Preferred patterns:** `stable index keys on bar slots for smooth height morphing across periods`, `requestAnimationFrame mount gate + chartBarSpring staggered delay (index * 0.045s)`, `fixed-height flex-end track (h-32) preserving rounded-xl corners`
+- **Require:** 막대, 곡선, 다각형, 도넛, 가로 막대, 누적 막대 그래프는 무광 OKLCH --chart-1~4 토큰과 requestAnimationFrame 진입 게이트, chartBarSpring 모핑을 사용해 기간 전환 시 부드럽게 변하고 호버와 포커스 시 수치를 즉시 표시합니다.
+- **Avoid:** 기간마다 키를 바꿔 요소를 재마운트하거나 그라데이션 광택과 그림자를 넣고, 곡선 그래프에서 데이터 범위를 벗어나는 과도한 보간을 허용하지 않습니다.
+- **Forbid patterns:** `key={point.label} remounting chart bars on period change`, `initial={false} skipping mount rise on charts`, `SVG linearGradient glow or drop-shadow filters on charts`, `overshooting Catmull-Rom curves outside 0..max bounds`
+- **Preferred patterns:** `OKLCH matte --chart-1 through --chart-4 tokens with flat fillOpacity`, `Fritsch-Carlson monotone cubic spline (buildSmoothCurvePath), polar polygon vertices (computeRadarVertices), and donut arc geometry (computeDonutSegments)`, `requestAnimationFrame mount gate + chartBarSpring morphing across period switches`, `keyboard-focusable buttons with ActionTooltip and live header readout`
 
-### 20. Combobox 빈 상태 0px 유지 (`combobox-empty-zero-height`)
+### 21. Combobox 빈 상태 0px 유지 (`combobox-empty-zero-height`)
 - **Source:** `cove` | **Severity:** `error` | **Category:** `accessibility`
 - **Require:** ComboboxPrimitive.Empty의 role status 요소는 DOM에 유지하되 여백은 안쪽 span에만 주어 항목이 있을 때 상단 빈칸을 없앱니다.
 - **Avoid:** Empty 루트에 직접 패딩을 주거나 display none으로 스크린 리더 알림 영역을 숨기지 않습니다.
 - **Forbid patterns:** `padding directly on ComboboxPrimitive.Empty`, `display: none on role=status`
 - **Preferred patterns:** `inner <span className="block px-3 py-5 ..."> inside ComboboxPrimitive.Empty`
 
-### 21. OTP와 폼 라벨 명시적 연결 (`otp-label-binding`)
+### 22. OTP와 폼 라벨 명시적 연결 (`otp-label-binding`)
 - **Source:** `cove` | **Severity:** `error` | **Category:** `accessibility`
 - **Require:** OTPField.Root와 모든 입력 필드에 id와 label htmlFor를 연결해 키보드와 스크린 리더 접근성을 보장합니다.
 - **Avoid:** 첫 번째 OTP 슬롯에 aria-label만 붙이거나 라벨 없는 입력칸을 두지 않습니다.
 - **Forbid patterns:** `aria-label on OTPFieldInput slot 0 without htmlFor`
 - **Preferred patterns:** `FieldLabel htmlFor={id} + OTPField.Root id={id}`
 
-### 22. 4계층 클린 아키텍처 준수 (`clean-architecture-layers`)
+### 23. 4계층 클린 아키텍처 준수 (`clean-architecture-layers`)
 - **Source:** `cove` | **Severity:** `error` | **Category:** `architecture`
 - **Require:** domain은 프레임워크 독립 순수 로직, application은 포트와 유스케이스, infrastructure는 브라우저 어댑터, presentation은 React UI로 분리합니다.
 - **Avoid:** domain이나 application 계층에서 React나 브라우저 API를 직접 참조하지 않습니다.
 - **Forbid patterns:** `domain importing react/application/infrastructure/presentation`
 - **Preferred patterns:** `domain -> application -> infrastructure -> presentation`
 
-### 23. 자동 감사와 빌드 및 시각 검수 게이트 (`mandatory-finish-gate`)
+### 24. 자동 감사와 빌드 및 시각 검수 게이트 (`mandatory-finish-gate`)
 - **Source:** `design-pro` | **Severity:** `error` | **Category:** `architecture`
 - **Require:** 작업 완료 전 design-pro audit.mjs 위반 0건, 린트, 단위 테스트, 프로덕션 빌드, 데스크톱과 모바일 화면 점검을 모두 통과합니다.
 - **Avoid:** 검증 없이 완료로 마감하거나 콘솔 오류와 가로 스크롤을 방치하지 않습니다.

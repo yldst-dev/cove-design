@@ -1,12 +1,12 @@
 {
   "name": "Cove Design Guide",
-  "version": "1.3.0",
+  "version": "1.4.0",
   "companionSkill": {
     "name": "design-pro",
     "repository": "https://github.com/yldst-dev/design-pro",
     "auditCommand": "node ~/.gemini/config/skills/design-pro/scripts/audit.mjs src"
   },
-  "ruleCount": 23,
+  "ruleCount": 24,
   "rules": [
     {
       "id": "shadowless",
@@ -248,6 +248,24 @@
       ]
     },
     {
+      "id": "readable-prose-density",
+      "category": "typography",
+      "source": "cove",
+      "severity": "recommended",
+      "title": "설명 문장 15px 이상과 한눈에 2~3개 항목 제한",
+      "require": "Q&A 질문은 16px, 답변과 설명 문장은 15px 이상으로 키우고, 텍스트 비중이 큰 목록은 첫 화면에 2~3개만 보여 준 뒤 펼치기 버튼으로 확장합니다.",
+      "avoid": "설명 문장을 13px 이하로 작게 나열하거나 긴 규칙과 Q&A 항목을 한 화면에 6개 이상 한꺼번에 펼치지 않습니다.",
+      "auditRuleId": "playwright-visual-check",
+      "forbidTokens": [
+        "13px prose paragraphs in Q&A, Alert, Dialog, or Card descriptions",
+        "rendering 6+ text-heavy rule, endpoint, or preset cards expanded at once without a toggle"
+      ],
+      "requireTokens": [
+        "16px (text-base) AccordionTrigger Q&A questions and 15px (text-[15px] leading-7/leading-relaxed) explanatory prose",
+        "DEFAULT_VISIBLE_TEXT_ITEMS = 3 via sliceVisibleItems with expand/collapse button and auto-expand during search"
+      ]
+    },
+    {
       "id": "plump-touch-controls",
       "category": "control",
       "source": "design-pro",
@@ -368,19 +386,21 @@
       "category": "motion",
       "source": "cove",
       "severity": "recommended",
-      "title": "막대 그래프 스프링 진입과 기간 전환 모핑",
-      "require": "막대 그래프는 인덱스 기준 안정 키를 유지해 기간 전환 시 높이가 chartBarSpring으로 이어지게 하고, 고정 높이 트랙에서 0%부터 순차 상승하며 호버와 포커스 시 이웃 막대를 부드럽게 낮춰 강조합니다.",
-      "avoid": "기간마다 라벨 문자열 키로 막대를 재마운트하거나 initial false로 진입 상승을 생략하고, scaleY로 둥근 모서리를 찌그러뜨리지 않습니다.",
+      "title": "그래프 스프링 진입과 기간 전환 모핑",
+      "require": "막대, 곡선, 다각형, 도넛, 가로 막대, 누적 막대 그래프는 무광 OKLCH --chart-1~4 토큰과 requestAnimationFrame 진입 게이트, chartBarSpring 모핑을 사용해 기간 전환 시 부드럽게 변하고 호버와 포커스 시 수치를 즉시 표시합니다.",
+      "avoid": "기간마다 키를 바꿔 요소를 재마운트하거나 그라데이션 광택과 그림자를 넣고, 곡선 그래프에서 데이터 범위를 벗어나는 과도한 보간을 허용하지 않습니다.",
       "auditRuleId": "playwright-motion-check",
       "forbidTokens": [
         "key={point.label} remounting chart bars on period change",
-        "initial={false} skipping mount rise on bar charts",
-        "scaleY distortion on rounded-xl chart bars"
+        "initial={false} skipping mount rise on charts",
+        "SVG linearGradient glow or drop-shadow filters on charts",
+        "overshooting Catmull-Rom curves outside 0..max bounds"
       ],
       "requireTokens": [
-        "stable index keys on bar slots for smooth height morphing across periods",
-        "requestAnimationFrame mount gate + chartBarSpring staggered delay (index * 0.045s)",
-        "fixed-height flex-end track (h-32) preserving rounded-xl corners"
+        "OKLCH matte --chart-1 through --chart-4 tokens with flat fillOpacity",
+        "Fritsch-Carlson monotone cubic spline (buildSmoothCurvePath), polar polygon vertices (computeRadarVertices), and donut arc geometry (computeDonutSegments)",
+        "requestAnimationFrame mount gate + chartBarSpring morphing across period switches",
+        "keyboard-focusable buttons with ActionTooltip and live header readout"
       ]
     },
     {

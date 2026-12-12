@@ -83,25 +83,26 @@ export const NOTICE_PRESETS: readonly NoticePreset[] = [
     description: "다음 요청부터 새 환경 값이 적용됩니다.",
   },
   {
-    id: "info-sync",
-    tone: "info",
-    title: "최신 디자인 토큰을 불러왔습니다",
-  },
-  {
     id: "warning-quota",
     tone: "warning",
     title: "API 월간 한도 80%에 도달했습니다",
     description: "임계값을 넘기 전에 요금제나 속도 제한을 점검해 주세요.",
   },
   {
-    id: "warning-unsaved",
-    tone: "warning",
-    title: "저장하지 않은 변경 사항이 남아 있습니다",
-  },
-  {
     id: "danger-action",
     tone: "danger",
     title: "위험 동작",
+    description: "되돌릴 수 없는 삭제나 권한 변경 작업이 실행되었습니다.",
+  },
+  {
+    id: "info-sync",
+    tone: "info",
+    title: "최신 디자인 토큰을 불러왔습니다",
+  },
+  {
+    id: "warning-unsaved",
+    tone: "warning",
+    title: "저장하지 않은 변경 사항이 남아 있습니다",
   },
   {
     id: "danger-auth",

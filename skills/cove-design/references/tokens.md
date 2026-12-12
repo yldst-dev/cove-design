@@ -7,7 +7,7 @@ Live JSON: https://cove.design.yldst.com/design-tokens.json
 - **Single Neutral Hue (260):** Both light and dark themes share cool neutral hue `260` with one restrained blue focus ring (`--ring`) and one red danger token (`--destructive`).
 - **Typography:** Single sans family `Pretendard Variable` with `word-break: keep-all`, proportional numerals globally, and optical kerning strictly inside CSS (`h1, h2, h3` and `.metric-figure`).
 
-## 2. OKLCH Semantic Palette (24 Variables)
+## 2. OKLCH Semantic Palette (28 Variables)
 
 | Token | Role | Light | Dark |
 | --- | --- | --- | --- |
@@ -32,6 +32,10 @@ Live JSON: https://cove.design.yldst.com/design-tokens.json
 | `--danger-surface` | 위험성 팝업과 알림 배너 배경 (빨간색 계열) | `oklch(0.962 0.028 22)` | `oklch(0.245 0.055 24)` |
 | `--danger-foreground` | 위험성 팝업과 알림 배너 글자 및 아이콘 | `oklch(0.465 0.185 25)` | `oklch(0.82 0.135 22)` |
 | `--danger-stroke` | 위험성 팝업과 알림 배너 1px 경계선 | `oklch(0.855 0.075 23)` | `oklch(0.41 0.105 24)` |
+| `--chart-1` | 그래프 주 지표 시리즈 (무광 슬레이트) | `oklch(0.24 0.018 260)` | `oklch(0.92 0.008 260)` |
+| `--chart-2` | 그래프 비교 지표 시리즈 (절제된 블루) | `oklch(0.54 0.14 252)` | `oklch(0.68 0.14 250)` |
+| `--chart-3` | 그래프 보조 구성 시리즈 (무광 틸) | `oklch(0.56 0.095 178)` | `oklch(0.71 0.105 175)` |
+| `--chart-4` | 그래프 강조 항목 시리즈 (무광 앰버) | `oklch(0.66 0.125 76)` | `oklch(0.78 0.12 82)` |
 | `--border` | 1px 표면 경계선과 구분선 | `oklch(0.898 0.007 260)` | `oklch(0.305 0.01 260)` |
 | `--input` | 입력 필드 외곽선 | `oklch(0.875 0.008 260)` | `oklch(0.34 0.012 260)` |
 | `--ring` | 키보드 포커스 링 강조색 | `oklch(0.54 0.16 258)` | `oklch(0.66 0.15 258)` |
@@ -52,10 +56,12 @@ Live JSON: https://cove.design.yldst.com/design-tokens.json
 ## 4. Typography & Touch Targets
 - Page title (`h1`): `30px` (`text-3xl`), `font-semibold`, `letter-spacing: -0.025em`
 - Section title (`h2` / `CardTitle`): `20px` (`text-xl`), `font-semibold`, `letter-spacing: -0.025em`
-- Body copy: `14px` (`text-sm`), `font-normal`
-- Secondary metadata: `13px` (`text-[13px]`), `text-muted-foreground`
+- Q&A question & card item heading (`AccordionTrigger`): `16px` (`text-base`), `font-semibold`
+- Body & explanatory prose (`AccordionContent`, `Alert`, `CardDescription`, `DialogDescription`, `AlertDialogDescription`, `FieldDescription`, `Toaster`): `15px` (`text-[15px]`), `leading-relaxed` / `leading-7`
+- Secondary metadata & compact table cells: `13px` (`text-[13px]`), `text-muted-foreground`
 - Display figures (`.metric-figure`): `proportional-nums`, `"pnum" on, "kern" on`, `letter-spacing: -0.035em`
 - Minimum interactive target height: `44px` (`min-h-11` / `h-11`)
+- Text-heavy list density cap: default `2~3` visible items (`DEFAULT_VISIBLE_TEXT_ITEMS = 3`) with an expand/collapse button and auto-expansion during search
 
 ## 5. Production CSS Source (`src/index.css`)
 
@@ -79,6 +85,10 @@ Live JSON: https://cove.design.yldst.com/design-tokens.json
   --color-danger-surface: var(--danger-surface);
   --color-danger-foreground: var(--danger-foreground);
   --color-danger-stroke: var(--danger-stroke);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
   --color-accent-foreground: var(--accent-foreground);
   --color-accent: var(--accent);
   --color-muted-foreground: var(--muted-foreground);
@@ -124,6 +134,10 @@ Live JSON: https://cove.design.yldst.com/design-tokens.json
   --danger-surface: oklch(0.962 0.028 22);
   --danger-foreground: oklch(0.465 0.185 25);
   --danger-stroke: oklch(0.855 0.075 23);
+  --chart-1: oklch(0.24 0.018 260);
+  --chart-2: oklch(0.54 0.14 252);
+  --chart-3: oklch(0.56 0.095 178);
+  --chart-4: oklch(0.66 0.125 76);
   --border: oklch(0.898 0.007 260);
   --input: oklch(0.875 0.008 260);
   --ring: oklch(0.54 0.16 258);
@@ -152,6 +166,10 @@ Live JSON: https://cove.design.yldst.com/design-tokens.json
   --danger-surface: oklch(0.245 0.055 24);
   --danger-foreground: oklch(0.82 0.135 22);
   --danger-stroke: oklch(0.41 0.105 24);
+  --chart-1: oklch(0.92 0.008 260);
+  --chart-2: oklch(0.68 0.14 250);
+  --chart-3: oklch(0.71 0.105 175);
+  --chart-4: oklch(0.78 0.12 82);
   --border: oklch(0.305 0.01 260);
   --input: oklch(0.34 0.012 260);
   --ring: oklch(0.66 0.15 258);

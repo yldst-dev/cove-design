@@ -6,9 +6,12 @@ import {
   AGENT_ENDPOINTS,
   COVE_COMPONENT_CATALOG,
   COVE_DESIGN_RULES,
+  COVE_PATTERN_BLUEPRINTS,
+  DEFAULT_VISIBLE_TEXT_ITEMS,
   buildEndpointUrl,
   filterDesignRules,
   searchComponents,
+  sliceVisibleItems,
 } from "./agent-spec.ts"
 import {
   INITIAL_API_KEYS,
@@ -19,7 +22,28 @@ import {
   revokeApiKeyEntry,
   rotateApiKeyEntry,
 } from "./api-key.ts"
-import { buildMonthGrid, formatKoreanDate, parseIsoDate, shiftMonth } from "./calendar.ts"
+import {
+  buildMonthGrid,
+  buildPresetDateRange,
+  formatKoreanDate,
+  formatKoreanDateRange,
+  isDateInRange,
+  normalizeDateRange,
+  parseIsoDate,
+  selectRangeDate,
+  shiftMonth,
+} from "./calendar.ts"
+import {
+  CHART_SNAPSHOTS,
+  buildClosedPolygonPath,
+  buildRadarRingPaths,
+  buildSmoothAreaPath,
+  buildSmoothCurvePath,
+  computeDonutSegments,
+  computeRadarVertices,
+  computeStackedColumns,
+  mapSeriesToPoints,
+} from "./charts.ts"
 import { evaluatePasswordChange, validateLoginPassword } from "./credentials.ts"
 import {
   INITIAL_CRM_ACCOUNTS,
@@ -46,6 +70,13 @@ import {
   parseListenAddress,
 } from "./network-address.ts"
 import { nextColorSchemeMode, parseColorSchemeMode, resolveColorScheme } from "./theme.ts"
+import {
+  buildPaginationRange,
+  clampSplitRatio,
+  filterCommandGroups,
+  stepCarouselIndex,
+  toggleSelection,
+} from "./ui-kit.ts"
 
 test("network address parsing handles IPv4, IPv6, bracketed IPv6, and hostnames", () => {
   assert.deepEqual(parseListenAddress("127.0.0.1:8080"), { host: "127.0.0.1", port: "8080" })
@@ -107,6 +138,10 @@ test("guide tab parser falls back to tokens on unknown values", () => {
   assert.equal(parseGuideTabId("admin"), "admin")
   assert.equal(parseGuideTabId("landing"), "landing")
   assert.equal(parseGuideTabId("notices"), "notices")
+  assert.equal(parseGuideTabId("charts"), "charts")
+  assert.equal(parseGuideTabId("layout"), "layout")
+  assert.equal(parseGuideTabId("navigation"), "navigation")
+  assert.equal(parseGuideTabId("settings"), "settings")
   assert.equal(parseGuideTabId("agent"), "agent")
   assert.equal(parseGuideTabId("unknown"), "tokens")
   assert.equal(parseGuideTabId(null), "tokens")
@@ -247,11 +282,24 @@ test("api key domain operations create, rotate, revoke, remove, and purge immuta
 test("agent spec catalog, rule filtering, and component search return accurate results", () => {
   assert.equal(AGENT_ENDPOINTS.length, 12)
   assert.equal(buildEndpointUrl("/llms.txt"), "https://cove.design.yldst.com/llms.txt")
-  assert.equal(COVE_DESIGN_RULES.length, 23)
+  assert.equal(COVE_DESIGN_RULES.length, 24)
   assert.ok(COVE_DESIGN_RULES.some((r) => r.id === "sheet-slide-transition"))
   assert.ok(COVE_DESIGN_RULES.some((r) => r.id === "chart-bar-motion"))
   assert.ok(COVE_DESIGN_RULES.some((r) => r.id === "semantic-notice-tones"))
-  assert.equal(COVE_COMPONENT_CATALOG.length, 30)
+  assert.ok(COVE_DESIGN_RULES.some((r) => r.id === "readable-prose-density"))
+  assert.equal(COVE_COMPONENT_CATALOG.length, 62)
+  assert.equal(COVE_PATTERN_BLUEPRINTS.length, 14)
+  assert.ok(COVE_COMPONENT_CATALOG.some((c) => c.name === "CurveChart"))
+  assert.ok(COVE_COMPONENT_CATALOG.some((c) => c.name === "PolygonChart"))
+  assert.ok(COVE_COMPONENT_CATALOG.some((c) => c.name === "DonutChart"))
+  assert.ok(COVE_COMPONENT_CATALOG.some((c) => c.name === "DateRangePicker"))
+  assert.ok(COVE_COMPONENT_CATALOG.some((c) => c.name === "Drawer"))
+  assert.ok(COVE_COMPONENT_CATALOG.some((c) => c.name === "CommandPalette"))
+
+  assert.equal(DEFAULT_VISIBLE_TEXT_ITEMS, 3)
+  assert.equal(sliceVisibleItems(AGENT_ENDPOINTS, false).length, 3)
+  assert.equal(sliceVisibleItems(AGENT_ENDPOINTS, true).length, AGENT_ENDPOINTS.length)
+  assert.deepEqual(sliceVisibleItems(["a", "b"], false), ["a", "b"])
 
   assert.equal(filterDesignRules(COVE_DESIGN_RULES, "all").length, COVE_DESIGN_RULES.length)
   assert.ok(filterDesignRules(COVE_DESIGN_RULES, "surface").every((r) => r.category === "surface"))
@@ -270,4 +318,108 @@ test("notice specimens and presets cover info, warning, and danger tones accurat
   assert.equal(filterNoticeSpecimens(NOTICE_SPECIMENS, "info")[0].tokens.surface, "--popover")
   assert.equal(NOTICE_PRESETS.filter((p) => p.tone === "warning").length, 2)
   assert.equal(NOTICE_PRESETS.filter((p) => p.tone === "danger").length, 2)
+})
+
+test("chart geometry helpers compute monotone curves, radar polygons, donuts, and stacked bars", () => {
+  const points = mapSeriesToPoints([0, 50, 100, 120], 100, {
+    left: 0,
+    right: 300,
+    top: 10,
+    bottom: 110,
+  })
+  assert.deepEqual(points, [
+    { x: 0, y: 110 },
+    { x: 100, y: 60 },
+    { x: 200, y: 10 },
+    { x: 300, y: 10 },
+  ])
+
+  const curvePath = buildSmoothCurvePath(points)
+  assert.ok(curvePath.startsWith("M 0 110 C "))
+  assert.equal(curvePath.split(" C ").length, 4)
+  assert.equal(curvePath.includes("NaN"), false)
+
+  const areaPath = buildSmoothAreaPath(points, 110)
+  assert.ok(areaPath.endsWith("L 300 110 L 0 110 Z"))
+
+  const radarVertices = computeRadarVertices([100, 50, 50, 100, 50, 50], 100, {
+    cx: 160,
+    cy: 130,
+    radius: 80,
+  })
+  assert.equal(radarVertices.length, 6)
+  assert.equal(radarVertices[0].x, 160)
+  assert.equal(radarVertices[0].y, 50)
+  assert.equal(radarVertices[3].x, 160)
+  assert.equal(radarVertices[3].y, 210)
+  assert.ok(buildClosedPolygonPath(radarVertices).endsWith(" Z"))
+  assert.equal(buildRadarRingPaths(6, [25, 50, 75, 100], { cx: 160, cy: 130, radius: 80 }).length, 4)
+
+  const donut = computeDonutSegments(CHART_SNAPSHOTS["7d"].donut.items, 64)
+  assert.equal(donut.total, 100)
+  assert.equal(donut.segments.length, 4)
+  assert.equal(donut.segments.reduce((sum, s) => sum + s.percent, 0), 100)
+  assert.ok(donut.segments.every((s) => s.dashLength > 0))
+
+  const stacked = computeStackedColumns(CHART_SNAPSHOTS["7d"].stacked.columns)
+  assert.equal(stacked.columns.length, 6)
+  assert.equal(stacked.maxTotal, 96)
+  const friday = stacked.columns[4]
+  assert.equal(friday.total, 96)
+  const fridayHeightSum = friday.segments.reduce((sum, seg) => sum + seg.heightPercent, 0)
+  assert.ok(Math.abs(fridayHeightSum - 100) < 0.05)
+
+  assert.equal(CHART_SNAPSHOTS["30d"].curve.series[0].values.length, 7)
+  assert.equal(CHART_SNAPSHOTS["90d"].polygon.axes.length, 6)
+})
+
+test("date range, pagination, split ratio, multi-select, carousel, and command helpers work cleanly", () => {
+  assert.deepEqual(normalizeDateRange({ from: "2026-12-20", to: "2026-12-10" }), {
+    from: "2026-12-10",
+    to: "2026-12-20",
+  })
+  const firstClick = selectRangeDate({ from: "", to: "" }, "2026-12-10")
+  assert.deepEqual(firstClick, { from: "2026-12-10", to: "" })
+  const secondClick = selectRangeDate(firstClick, "2026-12-05")
+  assert.deepEqual(secondClick, { from: "2026-12-05", to: "2026-12-10" })
+  assert.equal(isDateInRange("2026-12-07", secondClick), true)
+  assert.equal(isDateInRange("2026-12-12", secondClick), false)
+  assert.equal(formatKoreanDateRange(secondClick), "2026. 12. 5. ~ 2026. 12. 10.")
+  assert.deepEqual(buildPresetDateRange("2026-12-12", "7d"), {
+    from: "2026-12-06",
+    to: "2026-12-12",
+  })
+  assert.deepEqual(buildPresetDateRange("2026-12-12", "month"), {
+    from: "2026-12-01",
+    to: "2026-12-12",
+  })
+
+  assert.deepEqual(buildPaginationRange(1, 5), [1, 2, 3, 4, 5])
+  assert.deepEqual(buildPaginationRange(6, 12), [1, "ellipsis", 5, 6, 7, "ellipsis", 12])
+  assert.deepEqual(buildPaginationRange(1, 12), [1, 2, "ellipsis", 12])
+
+  assert.equal(clampSplitRatio(10), 25)
+  assert.equal(clampSplitRatio(90), 75)
+  assert.equal(clampSplitRatio(48.24), 48.2)
+
+  assert.deepEqual(toggleSelection(["a", "b"], "c"), ["a", "b", "c"])
+  assert.deepEqual(toggleSelection(["a", "b"], "a"), ["b"])
+
+  assert.equal(stepCarouselIndex(0, -1, 3), 2)
+  assert.equal(stepCarouselIndex(2, 1, 3), 0)
+
+  const groups = [
+    {
+      heading: "작업",
+      items: [
+        { id: "1", label: "새 API 키 발급", hint: "프로덕션" },
+        { id: "2", label: "다크 모드 전환" },
+      ],
+    },
+  ]
+  const filtered = filterCommandGroups(groups, "프로덕션")
+  assert.equal(filtered.length, 1)
+  assert.equal(filtered[0].items.length, 1)
+  assert.equal(filtered[0].items[0].id, "1")
+  assert.equal(filterCommandGroups(groups, "없는검색어").length, 0)
 })

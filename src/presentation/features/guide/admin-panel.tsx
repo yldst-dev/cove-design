@@ -295,7 +295,7 @@ export function AdminPanel({ onNavigate }: AdminPanelProps) {
                       if (typeof value === "number") setAlertThreshold(value)
                     }}
                   />
-                  <p className="text-[13px] text-muted-foreground">
+                  <p className="text-[15px] leading-relaxed text-muted-foreground">
                     사용량이 설정치를 넘으면 리소스 막대가 경고색으로 바뀝니다.
                   </p>
                 </div>

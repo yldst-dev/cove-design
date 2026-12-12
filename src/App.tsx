@@ -1,7 +1,10 @@
 import {
+  BarChart3Icon,
   BellRingIcon,
   BotIcon,
+  Columns2Icon,
   CommandIcon,
+  CompassIcon,
   GlobeIcon,
   KeyRoundIcon,
   LayersIcon,
@@ -9,7 +12,7 @@ import {
   LockKeyholeIcon,
   MonitorIcon,
   MoonIcon,
-  SearchIcon,
+  SettingsIcon,
   SlidersHorizontalIcon,
   SunIcon,
   TextCursorInputIcon,
@@ -22,14 +25,7 @@ import { Suspense, lazy, useEffect, useMemo, useState } from "react"
 import type { GuideTabId } from "@/domain/guide"
 import type { ColorSchemeMode } from "@/domain/theme"
 import { Button } from "@/presentation/components/ui/button"
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogHeader,
-  DialogTitle,
-} from "@/presentation/components/ui/dialog"
-import { Input } from "@/presentation/components/ui/input"
+import { CommandDialog, type CommandActionGroup } from "@/presentation/components/ui/command"
 import { Skeleton } from "@/presentation/components/ui/skeleton"
 import { Toaster } from "@/presentation/components/ui/sonner"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/presentation/components/ui/tabs"
@@ -47,9 +43,24 @@ const ControlsPanel = lazy(() =>
     default: mod.ControlsPanel,
   })),
 )
+const LayoutPanel = lazy(() =>
+  import("@/presentation/features/guide/layout-panel").then((mod) => ({
+    default: mod.LayoutPanel,
+  })),
+)
+const NavigationPanel = lazy(() =>
+  import("@/presentation/features/guide/navigation-panel").then((mod) => ({
+    default: mod.NavigationPanel,
+  })),
+)
 const NoticesPanel = lazy(() =>
   import("@/presentation/features/guide/notices-panel").then((mod) => ({
     default: mod.NoticesPanel,
+  })),
+)
+const ChartsPanel = lazy(() =>
+  import("@/presentation/features/guide/charts-panel").then((mod) => ({
+    default: mod.ChartsPanel,
   })),
 )
 const FormsPanel = lazy(() =>
@@ -70,6 +81,11 @@ const CrmPanel = lazy(() =>
 const AdminPanel = lazy(() =>
   import("@/presentation/features/guide/admin-panel").then((mod) => ({
     default: mod.AdminPanel,
+  })),
+)
+const SettingsPanel = lazy(() =>
+  import("@/presentation/features/guide/settings-panel").then((mod) => ({
+    default: mod.SettingsPanel,
   })),
 )
 const LandingPanel = lazy(() =>
@@ -110,7 +126,6 @@ export default function App() {
   const apiKeys = useApiKeys()
   const wide = useMediaQuery("(min-width: 768px)")
   const [paletteOpen, setPaletteOpen] = useState(false)
-  const [paletteQuery, setPaletteQuery] = useState("")
 
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
@@ -126,43 +141,62 @@ export default function App() {
   const tabs: { id: GuideTabId; label: string; icon: LucideIcon; count?: number }[] = [
     { id: "tokens", label: "토큰", icon: LayersIcon },
     { id: "controls", label: "컨트롤", icon: SlidersHorizontalIcon },
+    { id: "layout", label: "레이아웃", icon: Columns2Icon },
+    { id: "navigation", label: "탐색", icon: CompassIcon },
     { id: "notices", label: "알림", icon: BellRingIcon },
+    { id: "charts", label: "차트", icon: BarChart3Icon },
     { id: "forms", label: "폼", icon: TextCursorInputIcon },
     { id: "list", label: "목록", icon: KeyRoundIcon, count: apiKeys.active.length },
     { id: "crm", label: "CRM", icon: UsersIcon },
     { id: "admin", label: "어드민", icon: LayoutDashboardIcon },
+    { id: "settings", label: "설정", icon: SettingsIcon },
     { id: "landing", label: "홈", icon: GlobeIcon },
     { id: "auth", label: "인증", icon: LockKeyholeIcon },
     { id: "agent", label: "에이전트", icon: BotIcon },
   ]
 
-  const paletteEntries = useMemo(() => {
-    const keyword = paletteQuery.trim().toLowerCase()
-    const navItems = tabs.map((item) => ({
-      id: `tab-${item.id}`,
-      label: `${item.label} 화면으로 이동`,
-      icon: item.icon,
-      run: () => selectTab(item.id),
-    }))
-    const themeItems = themeOptions.map((item) => ({
-      id: `theme-${item.id}`,
-      label: `${item.label} 전환`,
-      icon: item.icon,
-      run: () => setMode(item.id),
-    }))
-    const all = [...navItems, ...themeItems]
-    if (!keyword) return all
-    return all.filter((entry) => entry.label.toLowerCase().includes(keyword))
-  }, [paletteQuery, apiKeys.active.length])
+  const commandGroups: CommandActionGroup[] = useMemo(
+    () => [
+      {
+        heading: "화면 이동",
+        items: tabs.map((item) => ({
+          id: `tab-${item.id}`,
+          label: `${item.label} 화면으로 이동`,
+          icon: item.icon,
+          onSelect: () => {
+            selectTab(item.id)
+            setPaletteOpen(false)
+          },
+        })),
+      },
+      {
+        heading: "화면 테마",
+        items: themeOptions.map((item) => ({
+          id: `theme-${item.id}`,
+          label: `${item.label} 전환`,
+          icon: item.icon,
+          onSelect: () => {
+            setMode(item.id)
+            setPaletteOpen(false)
+          },
+        })),
+      },
+    ],
+    [apiKeys.active.length],
+  )
 
   const renderPanel = (current: GuideTabId) => {
     if (current === "tokens") return <TokensPanel />
     if (current === "controls") return <ControlsPanel />
+    if (current === "layout") return <LayoutPanel />
+    if (current === "navigation") return <NavigationPanel />
     if (current === "notices") return <NoticesPanel />
+    if (current === "charts") return <ChartsPanel />
     if (current === "forms") return <FormsPanel />
     if (current === "list") return <ListPanel controller={apiKeys} />
     if (current === "crm") return <CrmPanel />
     if (current === "admin") return <AdminPanel onNavigate={selectTab} />
+    if (current === "settings") return <SettingsPanel />
     if (current === "landing") return <LandingPanel />
     if (current === "auth") return <AuthPreviewPanel />
     return <AgentPanel />
@@ -266,7 +300,7 @@ export default function App() {
                         className={cn(
                           "data-active:border-transparent data-active:bg-transparent group-data-[variant=line]/tabs-list:data-active:border-transparent group-data-[variant=line]/tabs-list:data-active:bg-transparent group-data-[variant=default]/tabs-list:data-active:border-transparent group-data-[variant=default]/tabs-list:data-active:bg-transparent",
                           wide ? "px-4" : "gap-1.5 px-2 text-[13px]",
-                          !wide && id === "agent" && "col-span-3",
+                          !wide && id === "agent" && "col-span-2",
                         )}
                       >
                         {active && (
@@ -308,52 +342,12 @@ export default function App() {
           </div>
         </main>
 
-        <Dialog open={paletteOpen} onOpenChange={setPaletteOpen}>
-          <DialogContent>
-            <DialogHeader>
-              <DialogTitle>빠른 이동</DialogTitle>
-              <DialogDescription>화면 탭과 테마를 바로 전환합니다.</DialogDescription>
-            </DialogHeader>
-            <div className="relative">
-              <SearchIcon
-                aria-hidden
-                className="pointer-events-none absolute top-1/2 left-3.5 size-4 -translate-y-1/2 text-muted-foreground"
-              />
-              <Input
-                aria-label="전체 화면 검색"
-                className="pl-10"
-                placeholder="화면 또는 테마 검색"
-                value={paletteQuery}
-                onChange={(event) => setPaletteQuery(event.target.value)}
-              />
-            </div>
-            <div className="flex max-h-72 flex-col gap-1 overflow-y-auto">
-              {paletteEntries.map((entry) => {
-                const Icon = entry.icon
-                return (
-                  <button
-                    key={entry.id}
-                    type="button"
-                    onClick={() => {
-                      entry.run()
-                      setPaletteOpen(false)
-                      setPaletteQuery("")
-                    }}
-                    className="flex min-h-11 items-center gap-3 rounded-xl px-3.5 py-2 text-left text-sm font-medium text-foreground transition-colors duration-150 hover:bg-secondary outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
-                  >
-                    <Icon className="size-4 text-muted-foreground" />
-                    <span>{entry.label}</span>
-                  </button>
-                )
-              })}
-              {paletteEntries.length === 0 && (
-                <p className="py-6 text-center text-sm text-muted-foreground">
-                  일치하는 항목이 없습니다.
-                </p>
-              )}
-            </div>
-          </DialogContent>
-        </Dialog>
+        <CommandDialog
+          open={paletteOpen}
+          onOpenChange={setPaletteOpen}
+          groups={commandGroups}
+          placeholder="화면 또는 테마 검색"
+        />
 
         <Toaster theme={resolved} position="bottom-right" />
       </TooltipProvider>

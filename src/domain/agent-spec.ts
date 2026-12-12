@@ -74,6 +74,10 @@ export const COVE_SEMANTIC_TOKENS: readonly SemanticTokenSpec[] = [
   { token: "--danger-surface", role: "위험성 팝업과 알림 배너 배경 (빨간색 계열)", light: "oklch(0.962 0.028 22)", dark: "oklch(0.245 0.055 24)" },
   { token: "--danger-foreground", role: "위험성 팝업과 알림 배너 글자 및 아이콘", light: "oklch(0.465 0.185 25)", dark: "oklch(0.82 0.135 22)" },
   { token: "--danger-stroke", role: "위험성 팝업과 알림 배너 1px 경계선", light: "oklch(0.855 0.075 23)", dark: "oklch(0.41 0.105 24)" },
+  { token: "--chart-1", role: "그래프 주 지표 시리즈 (무광 슬레이트)", light: "oklch(0.24 0.018 260)", dark: "oklch(0.92 0.008 260)" },
+  { token: "--chart-2", role: "그래프 비교 지표 시리즈 (절제된 블루)", light: "oklch(0.54 0.14 252)", dark: "oklch(0.68 0.14 250)" },
+  { token: "--chart-3", role: "그래프 보조 구성 시리즈 (무광 틸)", light: "oklch(0.56 0.095 178)", dark: "oklch(0.71 0.105 175)" },
+  { token: "--chart-4", role: "그래프 강조 항목 시리즈 (무광 앰버)", light: "oklch(0.66 0.125 76)", dark: "oklch(0.78 0.12 82)" },
   { token: "--border", role: "1px 표면 경계선과 구분선", light: "oklch(0.898 0.007 260)", dark: "oklch(0.305 0.01 260)" },
   { token: "--input", role: "입력 필드 외곽선", light: "oklch(0.875 0.008 260)", dark: "oklch(0.34 0.012 260)" },
   { token: "--ring", role: "키보드 포커스 링 강조색", light: "oklch(0.54 0.16 258)", dark: "oklch(0.66 0.15 258)" },
@@ -103,28 +107,28 @@ export const AGENT_ENDPOINTS: readonly AgentEndpoint[] = [
     path: "/llms-full.txt",
     title: "단일 파일 전체 스펙",
     format: "Markdown",
-    summary: "토큰, 23개 규칙, 30개 컴포넌트, 페이지 패턴, 클린 아키텍처를 한 번에 읽습니다.",
+    summary: "토큰, 24개 규칙, 62개 컴포넌트, 14개 페이지 패턴, 클린 아키텍처를 한 번에 읽습니다.",
   },
   {
     id: "tokens-json",
     path: "/design-tokens.json",
     title: "디자인 토큰 JSON",
     format: "JSON",
-    summary: "라이트와 다크 OKLCH 24개 변수, 곡률 8단계, 타이포, 모션 수치를 구조화했습니다.",
+    summary: "라이트와 다크 OKLCH 28개 변수, 곡률 8단계, 타이포, 모션 수치를 구조화했습니다.",
   },
   {
     id: "rules-json",
     path: "/design-rules.json",
     title: "디자인 규칙 JSON",
     format: "JSON",
-    summary: "design-pro 14개 엄격 규칙과 Cove 시스템 기준 9개를 자동 검사 항목과 함께 제공합니다.",
+    summary: "design-pro 14개 엄격 규칙과 Cove 시스템 기준 10개를 자동 검사 항목과 함께 제공합니다.",
   },
   {
     id: "components-json",
     path: "/components-catalog.json",
     title: "컴포넌트 카탈로그 JSON",
     format: "JSON",
-    summary: "30개 UI 프리미티브와 10개 화면 패턴의 파일 위치와 접근성 주의사항을 담았습니다.",
+    summary: "62개 UI 프리미티브와 14개 화면 패턴의 파일 위치와 접근성 주의사항을 담았습니다.",
   },
   {
     id: "sheet-tokens",
@@ -287,6 +291,15 @@ export const COVE_DESIGN_RULES: readonly CoveDesignRule[] = [
     avoid: "딱딱한 전문 용어, 번역투, 불필요한 영문 음차, UI 이모지를 넣지 않습니다.",
   },
   {
+    id: "readable-prose-density",
+    category: "typography",
+    source: "cove",
+    severity: "recommended",
+    title: "설명 문장 15px 이상과 한눈에 2~3개 항목 제한",
+    require: "Q&A 질문은 16px, 답변과 설명 문장은 15px 이상으로 키우고, 텍스트 비중이 큰 목록은 첫 화면에 2~3개만 보여 준 뒤 펼치기 버튼으로 확장합니다.",
+    avoid: "설명 문장을 13px 이하로 작게 나열하거나 긴 규칙과 Q&A 항목을 한 화면에 6개 이상 한꺼번에 펼치지 않습니다.",
+  },
+  {
     id: "plump-touch-controls",
     category: "control",
     source: "design-pro",
@@ -345,9 +358,9 @@ export const COVE_DESIGN_RULES: readonly CoveDesignRule[] = [
     category: "motion",
     source: "cove",
     severity: "recommended",
-    title: "막대 그래프 스프링 진입과 기간 전환 모핑",
-    require: "막대 그래프는 인덱스 기준 안정 키를 유지해 기간 전환 시 높이가 chartBarSpring으로 이어지게 하고, 고정 높이 트랙에서 0%부터 순차 상승하며 호버와 포커스 시 이웃 막대를 부드럽게 낮춰 강조합니다.",
-    avoid: "기간마다 라벨 문자열 키로 막대를 재마운트하거나 initial false로 진입 상승을 생략하고, scaleY로 둥근 모서리를 찌그러뜨리지 않습니다.",
+    title: "그래프 스프링 진입과 기간 전환 모핑",
+    require: "막대, 곡선, 다각형, 도넛, 가로 막대, 누적 막대 그래프는 무광 OKLCH --chart-1~4 토큰과 requestAnimationFrame 진입 게이트, chartBarSpring 모핑을 사용해 기간 전환 시 부드럽게 변하고 호버와 포커스 시 수치를 즉시 표시합니다.",
+    avoid: "기간마다 키를 바꿔 요소를 재마운트하거나 그라데이션 광택과 그림자를 넣고, 곡선 그래프에서 데이터 범위를 벗어나는 과도한 보간을 허용하지 않습니다.",
   },
   {
     id: "combobox-empty-zero-height",
@@ -418,6 +431,38 @@ export const COVE_COMPONENT_CATALOG: readonly CoveComponentSpec[] = [
   { name: "Tabs", file: "src/presentation/components/ui/tabs.tsx", engine: "Base UI", category: "layout", summary: "가로 세로 전환과 Motion 공유 알약 탭", a11yNote: "높이 고정 없이 min-h-11 이상 유지" },
   { name: "Textarea", file: "src/presentation/components/ui/textarea.tsx", engine: "Cove", category: "input", summary: "여러 줄 메모와 설명 입력창", a11yNote: "12px 곡률과 포커스 링 일관 적용" },
   { name: "ActionTooltip", file: "src/presentation/components/ui/tooltip.tsx", engine: "Base UI", category: "overlay", summary: "브라우저 기본 title을 대체하는 React 툴팁", a11yNote: "호버와 키보드 포커스 모두에서 표시" },
+  { name: "BarChart", file: "src/presentation/components/ui/charts.tsx", engine: "Motion", category: "data", summary: "기간별 수치 증감을 비교하는 무광 세로 막대 그래프", a11yNote: "막대별 버튼 포커스 링과 ActionTooltip 수치 안내 제공" },
+  { name: "CurveChart", file: "src/presentation/components/ui/charts.tsx", engine: "Motion", category: "data", summary: "단조 큐빅 베지어 곡선과 단색 면 채움 추이 그래프", a11yNote: "세로 기준선, 열별 키보드 탐색 버튼, 범례 포함" },
+  { name: "PolygonChart", file: "src/presentation/components/ui/charts.tsx", engine: "Motion", category: "data", summary: "6축 방사형 동심 다각형 비교 그래프", a11yNote: "SVG role img와 축별 점수 선택 버튼 제공" },
+  { name: "DonutChart", file: "src/presentation/components/ui/charts.tsx", engine: "Motion", category: "data", summary: "원형 고리 스윕과 중앙 비율 요약 도넛 그래프", a11yNote: "항목별 44px 범례 버튼 포커스 시 해당 조각 강조" },
+  { name: "HorizontalBarChart", file: "src/presentation/components/ui/charts.tsx", engine: "Motion", category: "data", summary: "긴 한국어 라벨 순위와 점유율용 가로 막대 그래프", a11yNote: "행 전체 44px 포커스 버튼과 비례 숫자 표시" },
+  { name: "StackedBarChart", file: "src/presentation/components/ui/charts.tsx", engine: "Motion", category: "data", summary: "총량과 세부 구성 비율을 동시에 비교하는 누적 막대 그래프", a11yNote: "열별 총합 및 세부 구성 ActionTooltip과 범례 제공" },
+  { name: "AspectRatio", file: "src/presentation/components/ui/aspect-ratio.tsx", engine: "Cove", category: "layout", summary: "16:9, 4:3, 1:1 고정 비율 미디어 및 카드 프레임", a11yNote: "CSS aspect-ratio 기반으로 레이아웃 밀림 방지" },
+  { name: "Breadcrumb", file: "src/presentation/components/ui/breadcrumb.tsx", engine: "Cove", category: "layout", summary: "계층 경로 표시와 중간 축약 드롭다운 탐색", a11yNote: "nav aria-label과 현재 페이지 aria-current page 지원" },
+  { name: "ButtonGroup", file: "src/presentation/components/ui/button-group.tsx", engine: "Cove", category: "input", summary: "연관 작업을 1px 구분선으로 묶는 분할 버튼 그룹", a11yNote: "role group과 버튼별 44px 터치 높이 유지" },
+  { name: "Calendar", file: "src/presentation/components/ui/calendar.tsx", engine: "Cove", category: "input", summary: "단일 날짜와 기간 범위를 선택하는 인라인 한국어 달력", a11yNote: "42일 고정 그리드와 aria-pressed 선택 표시" },
+  { name: "DateRangePicker", file: "src/presentation/components/ui/calendar.tsx", engine: "Base UI", category: "input", summary: "최근 7일, 30일, 이번 달 프리셋을 포함한 기간 선택기", a11yNote: "Popover 기반 키보드 포커스와 범위 자동 정규화" },
+  { name: "Carousel", file: "src/presentation/components/ui/carousel.tsx", engine: "Motion", category: "layout", summary: "좌우 슬라이드 전환과 진행 인디케이터 캐러셀", a11yNote: "aria-roledescription carousel과 44px 이전 다음 버튼" },
+  { name: "CodePreview", file: "src/presentation/components/code-preview.tsx", engine: "Motion", category: "layout", summary: "미리보기와 복붙용 코드를 전환하는 가이드 블록", a11yNote: "공유 알약 전환과 원클릭 코드 복사 버튼 제공" },
+  { name: "Collapsible", file: "src/presentation/components/ui/collapsible.tsx", engine: "Base UI", category: "layout", summary: "고급 옵션과 부가 설명을 단독으로 접고 펼치는 패널", a11yNote: "aria-expanded 자동 관리와 부드러운 높이 전환" },
+  { name: "CommandPalette", file: "src/presentation/components/ui/command.tsx", engine: "Base UI", category: "overlay", summary: "그룹 검색과 화살표 키 실행을 지원하는 커맨드 팔레트", a11yNote: "ArrowUp, ArrowDown, Enter 탐색과 Kbd 단축키 표기" },
+  { name: "ContextMenu", file: "src/presentation/components/ui/context-menu.tsx", engine: "Base UI", category: "overlay", summary: "표 행과 카드에서 마우스 오른쪽 클릭으로 여는 메뉴", a11yNote: "무그림자 1px 경계와 위험 항목 전용 색상 분리" },
+  { name: "Drawer", file: "src/presentation/components/ui/drawer.tsx", engine: "Base UI", category: "overlay", summary: "모바일과 데스크톱 친화 하단 바텀시트 오버레이", a11yNote: "translate-y 300ms 슬라이드와 포커스 트랩, 드래그 핸들" },
+  { name: "EmptyState", file: "src/presentation/components/ui/empty.tsx", engine: "Cove", category: "feedback", summary: "데이터 없음, 권한 없음 403, 404, 연결 오류 표준 블록", a11yNote: "15px 안내 문장과 복구 행동 버튼 1~2개 제공" },
+  { name: "HoverCard", file: "src/presentation/components/ui/hover-card.tsx", engine: "Base UI", category: "overlay", summary: "호버와 포커스 시 사용자와 항목 요약을 띄우는 미리보기", a11yNote: "PreviewCard 기반으로 키보드 포커스에서도 동일 표시" },
+  { name: "InputGroup", file: "src/presentation/components/ui/input-group.tsx", engine: "Cove", category: "input", summary: "접두 기호와 접미 단위를 결합하는 44px 입력 그룹", a11yNote: "focus-within 단일 포커스 링으로 일체감 유지" },
+  { name: "Kbd", file: "src/presentation/components/ui/kbd.tsx", engine: "Cove", category: "data", summary: "Pretendard 비례 숫자로 표기하는 단축키 키캡", a11yNote: "고정폭 글꼴 없이 시맨틱 kbd 요소 사용" },
+  { name: "Menubar", file: "src/presentation/components/ui/menubar.tsx", engine: "Base UI", category: "overlay", summary: "파일, 편집, 보기 같은 데스크톱 상단 앱 메뉴바", a11yNote: "화살표 좌우 이동과 단축키 Kbd 조합 지원" },
+  { name: "MultiSelect", file: "src/presentation/components/ui/multi-select.tsx", engine: "Base UI", category: "input", summary: "실시간 검색과 선택 칩 삭제가 가능한 복수 선택기", a11yNote: "role option aria-selected와 칩별 해제 라벨 제공" },
+  { name: "NavigationMenu", file: "src/presentation/components/ui/navigation-menu.tsx", engine: "Base UI", category: "overlay", summary: "사이트 상단 메가 메뉴와 설명 링크 드롭다운", a11yNote: "Base UI NavigationMenu 포지셔너와 키보드 이동" },
+  { name: "NumberField", file: "src/presentation/components/ui/number-field.tsx", engine: "Base UI", category: "input", summary: "좌석 수와 수량을 증감하는 버튼 결합 숫자 입력기", a11yNote: "최소 최대 범위 제어와 증감 버튼 개별 aria-label" },
+  { name: "Pagination", file: "src/presentation/components/ui/pagination.tsx", engine: "Cove", category: "layout", summary: "생략 기호 자동 계산을 지원하는 표준 페이지 이동 바", a11yNote: "aria-current page와 44px 원형 페이지 버튼" },
+  { name: "ResizableSplit", file: "src/presentation/components/ui/resizable.tsx", engine: "Cove", category: "layout", summary: "드래그와 키보드 방향키로 비율을 조절하는 2단 분할", a11yNote: "role separator와 aria-valuenow 및 좌우 화살표 조절" },
+  { name: "ScrollArea", file: "src/presentation/components/ui/scroll-area.tsx", engine: "Base UI", category: "layout", summary: "OS 기본 스크롤바를 대체하는 무광 커스텀 스크롤 영역", a11yNote: "키보드 포커스 스크롤과 overscroll-contain 유지" },
+  { name: "Spinner", file: "src/presentation/components/ui/spinner.tsx", engine: "Cove", category: "feedback", summary: "소형, 기본, 대형 크기와 버튼 내장용 회전 스피너", a11yNote: "role status와 sr-only 불러오는 중 안내 제공" },
+  { name: "Stepper", file: "src/presentation/components/ui/stepper.tsx", engine: "Cove", category: "layout", summary: "온보딩과 결제 절차를 안내하는 다단계 진행 표시기", a11yNote: "aria-current step과 완료 단계 체크 아이콘 제공" },
+  { name: "Timeline", file: "src/presentation/components/ui/timeline.tsx", engine: "Cove", category: "data", summary: "배포와 보안 이벤트를 시간순으로 쌓는 활동 타임라인", a11yNote: "정보, 경고, 위험 의미 색상 노드와 15px 설명 문장" },
+  { name: "ToggleGroup", file: "src/presentation/components/ui/toggle-group.tsx", engine: "Base UI", category: "input", summary: "단일 보기 전환과 다중 서식 선택용 토글 버튼 그룹", a11yNote: "data-pressed 상태와 단일 다중 모드 모두 지원" },
 ]
 
 export const COVE_PATTERN_BLUEPRINTS: readonly CovePatternSpec[] = [
@@ -436,11 +481,32 @@ export const COVE_PATTERN_BLUEPRINTS: readonly CovePatternSpec[] = [
     summary: "네이티브 위젯 없이 Base UI와 Motion으로 구성한 모든 인터랙티브 컨트롤 패턴입니다.",
   },
   {
+    id: "layout",
+    title: "확장 입력과 레이아웃",
+    routeTab: "layout",
+    components: ["DateRangePicker", "Calendar", "InputGroup", "NumberField", "MultiSelect", "ToggleGroup", "ButtonGroup", "Drawer", "ContextMenu", "HoverCard", "Collapsible", "ScrollArea", "Carousel", "AspectRatio", "ResizableSplit", "CodePreview"],
+    summary: "기간 달력, 결합 입력, 바텀시트, 우클릭 메뉴, 호버 카드, 캐러셀, 분할 패널과 미리보기 코드 전환을 제공합니다.",
+  },
+  {
+    id: "navigation",
+    title: "탐색, 흐름, 상태 블록",
+    routeTab: "navigation",
+    components: ["Breadcrumb", "Pagination", "NavigationMenu", "Menubar", "CommandPalette", "Kbd", "Stepper", "Timeline", "EmptyState", "Spinner", "CodePreview"],
+    summary: "경로 탐색, 페이지 이동, 메가 메뉴, 앱 메뉴바, 커맨드 팔레트, 단계 진행, 타임라인, 빈 상태와 오류 화면 패턴입니다.",
+  },
+  {
     id: "notices",
     title: "팝업과 알림 디자인 목록",
     routeTab: "notices",
     components: ["Toaster", "Alert", "Badge", "Button"],
     summary: "정보(기본), 경고(노란색 계열), 위험(빨간색 계열) 팝업 메시지와 인라인 알림 배너 시뮬레이터입니다.",
+  },
+  {
+    id: "charts",
+    title: "차트와 데이터 시각화 6종",
+    routeTab: "charts",
+    components: ["BarChart", "CurveChart", "PolygonChart", "DonutChart", "HorizontalBarChart", "StackedBarChart"],
+    summary: "막대, 곡선, 다각형, 도넛, 가로 막대, 누적 막대 그래프를 7일, 30일, 90일 모션 전환과 무광 OKLCH 토큰으로 제공합니다.",
   },
   {
     id: "forms",
@@ -469,6 +535,13 @@ export const COVE_PATTERN_BLUEPRINTS: readonly CovePatternSpec[] = [
     routeTab: "admin",
     components: ["Progress", "Slider", "Switch", "Table", "Badge", "Popover"],
     summary: "서비스 상태, 리소스 할당량 임계치 조절, 권한 정책 토글, 위험 이벤트 필터 로그를 보여 줍니다.",
+  },
+  {
+    id: "settings",
+    title: "워크스페이스 설정 템플릿",
+    routeTab: "settings",
+    components: ["Breadcrumb", "InputGroup", "MultiSelect", "NumberField", "HoverCard", "ContextMenu", "DateRangePicker", "Drawer", "Pagination", "Collapsible", "EmptyState", "Spinner"],
+    summary: "프로필, 팀원 초대와 권한, 결제 수단 변경과 청구 내역, 알림 웹훅과 위험 구역을 4개 하위 탭으로 묶은 SaaS 설정 화면입니다.",
   },
   {
     id: "landing",
@@ -510,6 +583,17 @@ export const COVE_CLI_INSTALL_SNIPPET = [
   `cp -r cove-design/skills/cove-design ~/.gemini/config/skills/cove-design`,
   `cp -r design-pro ~/.gemini/config/skills/design-pro`,
 ].join("\n")
+
+export const DEFAULT_VISIBLE_TEXT_ITEMS = 3
+
+export function sliceVisibleItems<T>(
+  items: readonly T[],
+  expanded: boolean,
+  limit = DEFAULT_VISIBLE_TEXT_ITEMS,
+): T[] {
+  if (expanded || items.length <= limit) return [...items]
+  return items.slice(0, limit)
+}
 
 export function buildEndpointUrl(path: string): string {
   return `${COVE_SITE_URL}${path}`

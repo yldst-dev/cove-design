@@ -15,9 +15,9 @@
 | --- | --- | --- |
 | `/llms.txt` | Markdown | 전체 인덱스, 설치 명령, 빠른 실행 순서 |
 | `/llms-full.txt` | Markdown | 토큰·규칙·컴포넌트·패턴·아키텍처 단일 통합 문서 |
-| `/design-tokens.json` | JSON | 라이트·다크 OKLCH 24개 변수, 곡률 8단계, 타이포, 모션 수치 |
-| `/design-rules.json` | JSON | `design-pro` 14개 엄격 규칙과 Cove 시스템 기준 9개 |
-| `/components-catalog.json` | JSON | 30종 UI 프리미티브와 10개 페이지 패턴 카탈로그 |
+| `/design-tokens.json` | JSON | 라이트·다크 OKLCH 28개 변수, 곡률 8단계, 타이포, 모션 수치 |
+| `/design-rules.json` | JSON | `design-pro` 14개 엄격 규칙과 Cove 시스템 기준 10개 |
+| `/components-catalog.json` | JSON | 62종 UI 프리미티브와 14개 페이지 패턴 카탈로그 |
 | `/sheets/tokens.md` | Markdown | OKLCH 팔레트와 CSS 변수 시트 |
 | `/sheets/rules.md` | Markdown | 크래프트 규칙과 완료 게이트 시트 |
 | `/sheets/components.md` | Markdown | Base UI 래퍼와 접근성 주의사항 시트 |
@@ -61,7 +61,7 @@ src/
   domain/          순수 타입·검증·포맷·에이전트 스펙 정의
   application/     포트 인터페이스, 유스케이스 서비스, 아키텍처 의존성 테스트
   infrastructure/  브라우저 저장소·클립보드·Web Crypto 어댑터
-  presentation/    30종 Base UI 프리미티브, Motion 유틸, 10개 가이드 패널
+  presentation/    62종 Base UI·Motion 프리미티브, Motion 유틸, 14개 가이드 패널
 scripts/
   generate-agent-specs.mjs   단일 소스에서 public/ 스펙과 스킬 시트 생성
 skills/

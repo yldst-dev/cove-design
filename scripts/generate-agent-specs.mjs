@@ -106,6 +106,17 @@ const RULE_AUTOMATION_DETAILS = {
     forbidTokens: ["translationese", "stiff jargon", "UI emojis"],
     requireTokens: ["concise everyday Korean labels"],
   },
+  "readable-prose-density": {
+    auditRuleId: "playwright-visual-check",
+    forbidTokens: [
+      "13px prose paragraphs in Q&A, Alert, Dialog, or Card descriptions",
+      "rendering 6+ text-heavy rule, endpoint, or preset cards expanded at once without a toggle",
+    ],
+    requireTokens: [
+      "16px (text-base) AccordionTrigger Q&A questions and 15px (text-[15px] leading-7/leading-relaxed) explanatory prose",
+      "DEFAULT_VISIBLE_TEXT_ITEMS = 3 via sliceVisibleItems with expand/collapse button and auto-expand during search",
+    ],
+  },
   "plump-touch-controls": {
     auditRuleId: "no-skinny-tabs",
     forbidTokens: ["group-data-horizontal/tabs:h-8", "h-[calc(100%-1px)]", "rounded-full on static badges"],
@@ -147,13 +158,15 @@ const RULE_AUTOMATION_DETAILS = {
     auditRuleId: "playwright-motion-check",
     forbidTokens: [
       "key={point.label} remounting chart bars on period change",
-      "initial={false} skipping mount rise on bar charts",
-      "scaleY distortion on rounded-xl chart bars",
+      "initial={false} skipping mount rise on charts",
+      "SVG linearGradient glow or drop-shadow filters on charts",
+      "overshooting Catmull-Rom curves outside 0..max bounds",
     ],
     requireTokens: [
-      "stable index keys on bar slots for smooth height morphing across periods",
-      "requestAnimationFrame mount gate + chartBarSpring staggered delay (index * 0.045s)",
-      "fixed-height flex-end track (h-32) preserving rounded-xl corners",
+      "OKLCH matte --chart-1 through --chart-4 tokens with flat fillOpacity",
+      "Fritsch-Carlson monotone cubic spline (buildSmoothCurvePath), polar polygon vertices (computeRadarVertices), and donut arc geometry (computeDonutSegments)",
+      "requestAnimationFrame mount gate + chartBarSpring morphing across period switches",
+      "keyboard-focusable buttons with ActionTooltip and live header readout",
     ],
   },
   "combobox-empty-zero-height": {
@@ -202,10 +215,12 @@ ${COVE_RADIUS_SCALE.map((r) => `| \`${r.token}\` | ${r.px} (${r.rem}) | ${r.usag
 ## 4. Typography & Touch Targets
 - Page title (\`h1\`): \`30px\` (\`text-3xl\`), \`font-semibold\`, \`letter-spacing: -0.025em\`
 - Section title (\`h2\` / \`CardTitle\`): \`20px\` (\`text-xl\`), \`font-semibold\`, \`letter-spacing: -0.025em\`
-- Body copy: \`14px\` (\`text-sm\`), \`font-normal\`
-- Secondary metadata: \`13px\` (\`text-[13px]\`), \`text-muted-foreground\`
+- Q&A question & card item heading (\`AccordionTrigger\`): \`16px\` (\`text-base\`), \`font-semibold\`
+- Body & explanatory prose (\`AccordionContent\`, \`Alert\`, \`CardDescription\`, \`DialogDescription\`, \`AlertDialogDescription\`, \`FieldDescription\`, \`Toaster\`): \`15px\` (\`text-[15px]\`), \`leading-relaxed\` / \`leading-7\`
+- Secondary metadata & compact table cells: \`13px\` (\`text-[13px]\`), \`text-muted-foreground\`
 - Display figures (\`.metric-figure\`): \`proportional-nums\`, \`"pnum" on, "kern" on\`, \`letter-spacing: -0.035em\`
 - Minimum interactive target height: \`44px\` (\`min-h-11\` / \`h-11\`)
+- Text-heavy list density cap: default \`2~3\` visible items (\`DEFAULT_VISIBLE_TEXT_ITEMS = 3\`) with an expand/collapse button and auto-expansion during search
 
 ## 5. Production CSS Source (\`src/index.css\`)
 
@@ -321,7 +336,7 @@ ${motionSource}
 - **Shared Pill Transitions:** Use \`LayoutGroup\` + \`motion.span layoutId="..."\` with \`pillSpring\` for segmented tabs, theme switchers, billing toggles, and filter bars.
 - **Panel Transitions:** Use \`AnimatePresence mode="wait" initial={false}\` with subtle \`y: 10 -> 0\` and \`panelEase\` (\`0.22s\`).
 - **Right Slide-Over Sheet:** Slide from completely past the right viewport edge (\`translate-x-[calc(100%+1.5rem)]\` to \`translate-x-0\`) using \`transition-[translate] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]\` (\`sheetEase\`) with a synchronized 300ms backdrop fade, and keep sheet content mounted until \`onOpenChangeComplete(false)\`.
-- **Animated Bar Charts:** Keep stable slot keys (\`key={index}\`) across period switches so bars morph height cleanly with \`chartBarSpring\` (\`stiffness: 260, damping: 26, mass: 0.9\`) and \`index * 0.045s\` left-to-right stagger. Trigger mount rise from \`0%\` via \`requestAnimationFrame\` inside a fixed-height (\`h-32\`) bottom-aligned track so \`rounded-xl\` corners never distort and parent \`<AnimatePresence initial={false}>\` never suppresses entrance. Dim non-hovered sibling bars with \`bg-primary/40\` and cross-fade x-axis labels cleanly.
+- **Animated Charts (6 Primitives):** \`BarChart\`, \`CurveChart\`, \`PolygonChart\`, \`DonutChart\`, \`HorizontalBarChart\`, and \`StackedBarChart\` share matte OKLCH \`--chart-1\`..\`--chart-4\` tokens, pure domain geometry (\`src/domain/charts.ts\`), \`requestAnimationFrame\` mount gates, and \`chartBarSpring\` (\`stiffness: 260, damping: 26, mass: 0.9\`) morphing across \`7d\`/\`30d\`/\`90d\` switches. Never add SVG \`<linearGradient>\` glows or drop shadows; dim inactive siblings cleanly on hover/focus.
 - **Tailwind v4 Overlay Transitions:** Always transition standalone CSS \`translate\` / \`scale\` properties (\`transition-[translate]\`, \`transition-[opacity,scale]\` with \`translate-x-0\` / \`scale-100\` base) instead of \`transition-[opacity,transform]\`.
 - **Hover Discipline:** Never animate hover scale or vertical lift; use crisp \`transition-colors duration-200\` on surface and border tokens only.
 - **Feathered Skeleton Shimmer:** Use CSS \`.skeleton-shimmer\` linear-gradient sweep (\`1.45s ease-in-out infinite\`) rather than clipped sliding child elements so there is never a hard seam or \`overflow-hidden\` audit hit.
@@ -347,7 +362,7 @@ const architectureSheet = `# Cove Design Guide: 4-Layer Clean Architecture Sheet
 
 const llmsTxt = `# ${COVE_BRAND_NAME}
 
-> Shadowless flat matte OKLCH design system with concentric radii (24/16/12/full), 44px plump touch controls, Pretendard Variable typography, 30 Base UI primitives, Motion spring choreography, and 4-layer Clean Architecture.
+> Shadowless flat matte OKLCH design system with concentric radii (24/16/12/full), 44px plump touch controls, Pretendard Variable typography, ${COVE_COMPONENT_CATALOG.length} Base UI and Motion primitives, Motion spring choreography, and 4-layer Clean Architecture.
 
 Version: ${COVE_VERSION}
 Live Site: ${COVE_SITE_URL}
@@ -435,7 +450,8 @@ const designTokensJson = {
     scale: [
       { role: "pageTitle", px: 30, rem: "1.875rem", weight: 600 },
       { role: "sectionTitle", px: 20, rem: "1.25rem", weight: 600 },
-      { role: "body", px: 14, rem: "0.875rem", weight: 400 },
+      { role: "qaQuestion", px: 16, rem: "1rem", weight: 600 },
+      { role: "body", px: 15, rem: "0.9375rem", weight: 400 },
       { role: "metadata", px: 13, rem: "0.8125rem", weight: 400 },
     ],
   },

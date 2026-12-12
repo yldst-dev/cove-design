@@ -1,5 +1,7 @@
 import {
   BellRingIcon,
+  ChevronDownIcon,
+  ChevronUpIcon,
   InfoIcon,
   LayersIcon,
   MegaphoneIcon,
@@ -12,6 +14,7 @@ import { LayoutGroup, motion } from "motion/react"
 import { useEffect, useMemo, useRef, useState } from "react"
 import { toast } from "sonner"
 
+import { DEFAULT_VISIBLE_TEXT_ITEMS, sliceVisibleItems } from "@/domain/agent-spec"
 import {
   NOTICE_PRESETS,
   NOTICE_SPECIMENS,
@@ -60,6 +63,7 @@ function dispatchNoticeToast(tone: NoticeTone, title: string, description?: stri
 
 export function NoticesPanel() {
   const [toneFilter, setToneFilter] = useState<NoticeTone | "all">("all")
+  const [showAllPresets, setShowAllPresets] = useState(false)
   const sequenceTimersRef = useRef<number[]>([])
 
   useEffect(() => {
@@ -75,12 +79,17 @@ export function NoticesPanel() {
     [toneFilter],
   )
 
-  const visiblePresets = useMemo(
+  const filteredPresets = useMemo(
     () =>
       toneFilter === "all"
         ? NOTICE_PRESETS
         : NOTICE_PRESETS.filter((item) => item.tone === toneFilter),
     [toneFilter],
+  )
+
+  const visiblePresets = useMemo(
+    () => sliceVisibleItems(filteredPresets, showAllPresets, DEFAULT_VISIBLE_TEXT_ITEMS),
+    [filteredPresets, showAllPresets],
   )
 
   const triggerAllTones = () => {
@@ -116,7 +125,10 @@ export function NoticesPanel() {
                     <button
                       key={option.id}
                       type="button"
-                      onClick={() => setToneFilter(option.id)}
+                      onClick={() => {
+                        setToneFilter(option.id)
+                        setShowAllPresets(false)
+                      }}
                       aria-pressed={active}
                       className={cn(
                         "relative min-h-10 rounded-full px-3.5 text-sm font-medium transition-colors duration-200 outline-none focus-visible:ring-3 focus-visible:ring-ring/50",
@@ -145,28 +157,28 @@ export function NoticesPanel() {
         </div>
       </CardHeader>
 
-      <CardContent className="flex flex-col gap-6">
-        <div className="flex flex-col gap-3.5">
-          <h3 className="flex items-center gap-2 text-sm font-semibold text-foreground">
-            <BellRingIcon className="size-4 text-muted-foreground" />
+      <CardContent className="flex flex-col gap-7">
+        <div className="flex flex-col gap-4">
+          <h3 className="flex items-center gap-2 text-lg font-semibold text-foreground">
+            <BellRingIcon className="size-5 text-muted-foreground" />
             <span>팝업 메시지 스타일 목록</span>
           </h3>
 
-          <div className="flex flex-col gap-3.5">
+          <div className="flex flex-col gap-4">
             {visibleSpecimens.map((item) => {
               const Icon = toneIcons[item.tone]
               return (
                 <div
                   key={item.tone}
-                  className="flex flex-col gap-3.5 rounded-2xl bg-secondary/45 p-4"
+                  className="flex flex-col gap-4 rounded-2xl bg-secondary/45 p-5"
                 >
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className="text-sm font-semibold text-foreground">{item.label}</span>
+                      <span className="text-base font-semibold text-foreground">{item.label}</span>
                       <Badge variant={item.tone === "danger" ? "destructive" : "outline"}>
                         {item.paletteLabel}
                       </Badge>
-                      <span className="rounded-md border border-border bg-card px-2 py-0.5 text-[13px] text-muted-foreground">
+                      <span className="rounded-md border border-border bg-card px-2 py-0.5 text-sm text-muted-foreground">
                         {item.methodLabel}
                       </span>
                     </div>
@@ -185,29 +197,31 @@ export function NoticesPanel() {
                   <div
                     role="status"
                     className={cn(
-                      "flex items-start gap-3 rounded-2xl border px-4 py-3.5 text-sm",
+                      "flex items-start gap-3 rounded-2xl border px-5 py-4 text-[15px]",
                       tonePreviewClasses[item.tone],
                     )}
                   >
                     <Icon className="mt-0.5 size-4 shrink-0" />
-                    <div className="flex min-w-0 flex-col gap-0.5">
-                      <span className="font-medium">{item.title}</span>
-                      <span className="text-[13px] leading-relaxed opacity-85">
+                    <div className="flex min-w-0 flex-col gap-1">
+                      <span className="font-semibold">{item.title}</span>
+                      <span className="text-[15px] leading-relaxed opacity-85">
                         {item.description}
                       </span>
                     </div>
                   </div>
 
-                  <div className="flex flex-wrap items-center justify-between gap-2 text-[13px]">
-                    <p className="text-muted-foreground">{item.whenToUse}</p>
-                    <div className="flex flex-wrap items-center gap-1.5">
-                      <span className="rounded-md border border-border bg-card px-2 py-0.5 text-foreground">
+                  <div className="flex flex-wrap items-center justify-between gap-3">
+                    <p className="text-[15px] leading-relaxed text-muted-foreground">
+                      {item.whenToUse}
+                    </p>
+                    <div className="flex flex-wrap items-center gap-1.5 text-sm">
+                      <span className="rounded-md border border-border bg-card px-2.5 py-0.5 text-foreground">
                         {item.tokens.surface}
                       </span>
-                      <span className="rounded-md border border-border bg-card px-2 py-0.5 text-foreground">
+                      <span className="rounded-md border border-border bg-card px-2.5 py-0.5 text-foreground">
                         {item.tokens.foreground}
                       </span>
-                      <span className="rounded-md border border-border bg-card px-2 py-0.5 text-foreground">
+                      <span className="rounded-md border border-border bg-card px-2.5 py-0.5 text-foreground">
                         {item.tokens.border}
                       </span>
                     </div>
@@ -220,13 +234,39 @@ export function NoticesPanel() {
 
         <Separator />
 
-        <div className="flex flex-col gap-3.5">
-          <h3 className="flex items-center gap-2 text-sm font-semibold text-foreground">
-            <MegaphoneIcon className="size-4 text-muted-foreground" />
-            <span>상황별 팝업 미리보기</span>
-          </h3>
+        <div className="flex flex-col gap-4">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <h3 className="flex items-center gap-2 text-lg font-semibold text-foreground">
+              <MegaphoneIcon className="size-5 text-muted-foreground" />
+              <span>상황별 팝업 미리보기</span>
+              <span className="metric-figure text-sm font-medium text-muted-foreground">
+                {visiblePresets.length}/{filteredPresets.length}
+              </span>
+            </h3>
 
-          <div className="grid gap-2.5 sm:grid-cols-2">
+            {filteredPresets.length > DEFAULT_VISIBLE_TEXT_ITEMS && (
+              <Button
+                type="button"
+                variant="outline"
+                size="sm"
+                onClick={() => setShowAllPresets((prev) => !prev)}
+              >
+                {showAllPresets ? (
+                  <>
+                    <ChevronUpIcon />
+                    <span>3개만 보기</span>
+                  </>
+                ) : (
+                  <>
+                    <ChevronDownIcon />
+                    <span>전체 {filteredPresets.length}개 보기</span>
+                  </>
+                )}
+              </Button>
+            )}
+          </div>
+
+          <div className="flex flex-col gap-3">
             {visiblePresets.map((preset) => {
               const Icon = toneIcons[preset.tone]
               return (
@@ -235,15 +275,17 @@ export function NoticesPanel() {
                   type="button"
                   onClick={() => dispatchNoticeToast(preset.tone, preset.title, preset.description)}
                   className={cn(
-                    "flex min-h-14 items-start gap-3 rounded-2xl border px-4 py-3 text-left text-sm transition-colors duration-150 outline-none focus-visible:ring-3 focus-visible:ring-ring/50",
+                    "flex min-h-14 items-start gap-3 rounded-2xl border px-5 py-4 text-left text-[15px] transition-colors duration-150 outline-none focus-visible:ring-3 focus-visible:ring-ring/50",
                     tonePreviewClasses[preset.tone],
                   )}
                 >
                   <Icon className="mt-0.5 size-4 shrink-0" />
-                  <span className="flex min-w-0 flex-1 flex-col gap-0.5">
-                    <span className="font-medium">{preset.title}</span>
+                  <span className="flex min-w-0 flex-1 flex-col gap-1">
+                    <span className="text-base font-semibold">{preset.title}</span>
                     {preset.description && (
-                      <span className="text-[13px] opacity-85">{preset.description}</span>
+                      <span className="text-[15px] leading-relaxed opacity-85">
+                        {preset.description}
+                      </span>
                     )}
                   </span>
                 </button>
@@ -254,13 +296,13 @@ export function NoticesPanel() {
 
         <Separator />
 
-        <div className="flex flex-col gap-3.5">
-          <h3 className="flex items-center gap-2 text-sm font-semibold text-foreground">
-            <LayersIcon className="size-4 text-muted-foreground" />
+        <div className="flex flex-col gap-4">
+          <h3 className="flex items-center gap-2 text-lg font-semibold text-foreground">
+            <LayersIcon className="size-5 text-muted-foreground" />
             <span>인라인 알림 배너</span>
           </h3>
 
-          <div className="flex flex-col gap-3">
+          <div className="flex flex-col gap-3.5">
             {visibleSpecimens.map((item) => {
               const Icon = toneIcons[item.tone]
               const variant =

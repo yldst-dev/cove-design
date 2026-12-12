@@ -2,6 +2,8 @@ import {
   BookOpenIcon,
   BotIcon,
   CheckCircle2Icon,
+  ChevronDownIcon,
+  ChevronUpIcon,
   ExternalLinkIcon,
   FileCode2Icon,
   LayersIcon,
@@ -18,13 +20,16 @@ import {
   COVE_CLI_INSTALL_SNIPPET,
   COVE_COMPONENT_CATALOG,
   COVE_DESIGN_RULES,
+  DEFAULT_VISIBLE_TEXT_ITEMS,
   buildEndpointUrl,
   filterDesignRules,
   searchComponents,
+  sliceVisibleItems,
   type DesignRuleCategory,
 } from "@/domain/agent-spec"
 import { CopyButton } from "@/presentation/components/copy-button"
 import { Badge } from "@/presentation/components/ui/badge"
+import { Button } from "@/presentation/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/presentation/components/ui/card"
 import { Input } from "@/presentation/components/ui/input"
 import { Separator } from "@/presentation/components/ui/separator"
@@ -55,15 +60,39 @@ export function AgentPanel() {
   const [installTab, setInstallTab] = useState<InstallTab>("prompt")
   const [ruleCategory, setRuleCategory] = useState<DesignRuleCategory | "all">("all")
   const [componentQuery, setComponentQuery] = useState("")
+  const [showAllEndpoints, setShowAllEndpoints] = useState(false)
+  const [showAllRules, setShowAllRules] = useState(false)
+  const [showAllComponents, setShowAllComponents] = useState(false)
 
-  const visibleRules = useMemo(
+  const filteredRules = useMemo(
     () => filterDesignRules(COVE_DESIGN_RULES, ruleCategory),
     [ruleCategory],
   )
 
-  const visibleComponents = useMemo(
+  const filteredComponents = useMemo(
     () => searchComponents(COVE_COMPONENT_CATALOG, componentQuery),
     [componentQuery],
+  )
+
+  const visibleEndpoints = useMemo(
+    () => sliceVisibleItems(AGENT_ENDPOINTS, showAllEndpoints, DEFAULT_VISIBLE_TEXT_ITEMS),
+    [showAllEndpoints],
+  )
+
+  const visibleRules = useMemo(
+    () => sliceVisibleItems(filteredRules, showAllRules, DEFAULT_VISIBLE_TEXT_ITEMS),
+    [filteredRules, showAllRules],
+  )
+
+  const hasComponentSearch = componentQuery.trim().length > 0
+  const visibleComponents = useMemo(
+    () =>
+      sliceVisibleItems(
+        filteredComponents,
+        showAllComponents || hasComponentSearch,
+        DEFAULT_VISIBLE_TEXT_ITEMS,
+      ),
+    [filteredComponents, showAllComponents, hasComponentSearch],
   )
 
   const activeInstallText =
@@ -85,19 +114,19 @@ export function AgentPanel() {
               key={metric.label}
               className="flex flex-col gap-1.5 rounded-2xl bg-secondary/55 px-4 py-3.5"
             >
-              <span className="text-[13px] text-muted-foreground">{metric.label}</span>
-              <span className="metric-figure text-xl font-semibold text-foreground">
+              <span className="text-sm text-muted-foreground">{metric.label}</span>
+              <span className="metric-figure text-2xl font-semibold text-foreground">
                 {metric.value}
               </span>
-              <span className="text-[13px] text-muted-foreground">{metric.detail}</span>
+              <span className="text-sm text-muted-foreground">{metric.detail}</span>
             </div>
           ))}
         </div>
 
         <div className="flex flex-col gap-3.5">
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <h3 className="flex items-center gap-2 text-base font-semibold text-foreground">
-              <TerminalIcon className="size-4 text-muted-foreground" />
+            <h3 className="flex items-center gap-2 text-lg font-semibold text-foreground">
+              <TerminalIcon className="size-5 text-muted-foreground" />
               <span>cove-design과 design-pro 함께 설치</span>
             </h3>
 
@@ -140,14 +169,14 @@ export function AgentPanel() {
             </LayoutGroup>
           </div>
 
-          <div className="flex flex-col gap-3 rounded-2xl bg-secondary/45 p-4">
+          <div className="flex flex-col gap-3 rounded-2xl bg-secondary/45 p-5">
             <div className="flex items-center justify-between gap-3">
-              <span className="text-[13px] text-muted-foreground">
+              <p className="text-[15px] leading-relaxed text-muted-foreground">
                 cove-design 스킬과 design-pro 자동 검수 게이트를 함께 설치해 동일한 품질을 유지합니다.
-              </span>
+              </p>
               <CopyButton value={activeInstallText} label="설치 명령 복사" iconOnly />
             </div>
-            <pre className="overflow-x-auto whitespace-pre-wrap rounded-xl border border-border bg-card px-4 py-3 text-[13px] leading-relaxed text-foreground">
+            <pre className="overflow-x-auto whitespace-pre-wrap rounded-xl border border-border bg-card px-4 py-3.5 text-sm leading-relaxed text-foreground">
               <code>{activeInstallText}</code>
             </pre>
           </div>
@@ -155,29 +184,53 @@ export function AgentPanel() {
 
         <Separator />
 
-        <div className="flex flex-col gap-3.5">
-          <h3 className="flex items-center gap-2 text-base font-semibold text-foreground">
-            <FileCode2Icon className="size-4 text-muted-foreground" />
-            <span>에이전트 직접 접근 주소</span>
-          </h3>
+        <div className="flex flex-col gap-4">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <h3 className="flex items-center gap-2 text-lg font-semibold text-foreground">
+              <FileCode2Icon className="size-5 text-muted-foreground" />
+              <span>에이전트 직접 접근 주소</span>
+              <span className="metric-figure text-sm font-medium text-muted-foreground">
+                {visibleEndpoints.length}/{AGENT_ENDPOINTS.length}
+              </span>
+            </h3>
 
-          <div className="grid gap-2.5 md:grid-cols-2">
-            {AGENT_ENDPOINTS.map((endpoint) => {
+            <Button
+              type="button"
+              variant="outline"
+              size="sm"
+              onClick={() => setShowAllEndpoints((prev) => !prev)}
+            >
+              {showAllEndpoints ? (
+                <>
+                  <ChevronUpIcon />
+                  <span>3개만 보기</span>
+                </>
+              ) : (
+                <>
+                  <ChevronDownIcon />
+                  <span>전체 {AGENT_ENDPOINTS.length}개 보기</span>
+                </>
+              )}
+            </Button>
+          </div>
+
+          <div className="flex flex-col gap-3">
+            {visibleEndpoints.map((endpoint) => {
               const fullUrl = buildEndpointUrl(endpoint.path)
               return (
                 <div
                   key={endpoint.id}
-                  className="flex flex-col justify-between gap-2.5 rounded-2xl bg-secondary/45 px-4 py-3.5"
+                  className="flex flex-col justify-between gap-2.5 rounded-2xl bg-secondary/45 px-5 py-4"
                 >
-                  <div className="flex items-start justify-between gap-2">
+                  <div className="flex items-start justify-between gap-3">
                     <div className="min-w-0">
-                      <div className="flex items-center gap-2">
-                        <span className="text-sm font-semibold text-foreground">
+                      <div className="flex flex-wrap items-center gap-2">
+                        <span className="text-base font-semibold text-foreground">
                           {endpoint.title}
                         </span>
                         <Badge variant="outline">{endpoint.format}</Badge>
                       </div>
-                      <code className="mt-1 block truncate text-[13px] text-muted-foreground">
+                      <code className="mt-1 block truncate text-sm text-muted-foreground">
                         {endpoint.path}
                       </code>
                     </div>
@@ -190,14 +243,14 @@ export function AgentPanel() {
                           target="_blank"
                           rel="noreferrer"
                           aria-label={`${endpoint.title} 새 탭으로 열기`}
-                          className="inline-flex size-9 items-center justify-center rounded-full border border-border bg-card text-foreground transition-colors duration-200 hover:bg-secondary outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
+                          className="inline-flex size-10 items-center justify-center rounded-full border border-border bg-card text-foreground transition-colors duration-200 hover:bg-secondary outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
                         >
                           <ExternalLinkIcon className="size-4" />
                         </a>
                       </ActionTooltip>
                     </div>
                   </div>
-                  <p className="text-[13px] leading-relaxed text-muted-foreground">
+                  <p className="text-[15px] leading-relaxed text-muted-foreground">
                     {endpoint.summary}
                   </p>
                 </div>
@@ -210,11 +263,11 @@ export function AgentPanel() {
 
         <div className="flex flex-col gap-4">
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <h3 className="flex items-center gap-2 text-base font-semibold text-foreground">
-              <ShieldCheckIcon className="size-4 text-muted-foreground" />
+            <h3 className="flex items-center gap-2 text-lg font-semibold text-foreground">
+              <ShieldCheckIcon className="size-5 text-muted-foreground" />
               <span>디자인 규칙 시트</span>
-              <span className="metric-figure text-[13px] font-medium text-muted-foreground">
-                {visibleRules.length}건
+              <span className="metric-figure text-sm font-medium text-muted-foreground">
+                {visibleRules.length}/{filteredRules.length}
               </span>
             </h3>
 
@@ -230,10 +283,13 @@ export function AgentPanel() {
                     <button
                       key={category.id}
                       type="button"
-                      onClick={() => setRuleCategory(category.id)}
+                      onClick={() => {
+                        setRuleCategory(category.id)
+                        setShowAllRules(false)
+                      }}
                       aria-pressed={active}
                       className={cn(
-                        "relative min-h-10 rounded-full px-3.5 text-[13px] font-medium transition-colors duration-200 outline-none focus-visible:ring-3 focus-visible:ring-ring/50",
+                        "relative min-h-10 rounded-full px-3.5 text-sm font-medium transition-colors duration-200 outline-none focus-visible:ring-3 focus-visible:ring-ring/50",
                         active ? "text-foreground" : "text-muted-foreground hover:text-foreground",
                       )}
                     >
@@ -252,37 +308,60 @@ export function AgentPanel() {
             </LayoutGroup>
           </div>
 
-          <div className="grid gap-2.5 md:grid-cols-2">
+          <div className="flex flex-col gap-3">
             {visibleRules.map((rule) => (
               <div
                 key={rule.id}
-                className="flex flex-col gap-2 rounded-2xl bg-secondary/45 px-4 py-3.5"
+                className="flex flex-col gap-2.5 rounded-2xl bg-secondary/45 px-5 py-4"
               >
                 <div className="flex items-center justify-between gap-2">
-                  <span className="text-sm font-semibold text-foreground">{rule.title}</span>
+                  <span className="text-base font-semibold text-foreground">{rule.title}</span>
                   <Badge variant={rule.severity === "error" ? "secondary" : "outline"}>
                     {rule.source === "design-pro" ? "design-pro" : "Cove"}
                   </Badge>
                 </div>
-                <p className="flex items-start gap-2 text-[13px] leading-relaxed text-foreground">
-                  <CheckCircle2Icon className="mt-0.5 size-4 shrink-0 text-muted-foreground" />
+                <p className="flex items-start gap-2.5 text-[15px] leading-relaxed text-foreground">
+                  <CheckCircle2Icon className="mt-1 size-4 shrink-0 text-muted-foreground" />
                   <span>{rule.require}</span>
                 </p>
-                <p className="text-[13px] leading-relaxed text-muted-foreground">{rule.avoid}</p>
+                <p className="text-[15px] leading-relaxed text-muted-foreground">{rule.avoid}</p>
               </div>
             ))}
           </div>
+
+          {filteredRules.length > DEFAULT_VISIBLE_TEXT_ITEMS && (
+            <div className="flex justify-start">
+              <Button
+                type="button"
+                variant="outline"
+                size="sm"
+                onClick={() => setShowAllRules((prev) => !prev)}
+              >
+                {showAllRules ? (
+                  <>
+                    <ChevronUpIcon />
+                    <span>3개만 보기</span>
+                  </>
+                ) : (
+                  <>
+                    <ChevronDownIcon />
+                    <span>전체 {filteredRules.length}건 보기</span>
+                  </>
+                )}
+              </Button>
+            </div>
+          )}
         </div>
 
         <Separator />
 
         <div className="flex flex-col gap-4">
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <h3 className="flex items-center gap-2 text-base font-semibold text-foreground">
-              <LayersIcon className="size-4 text-muted-foreground" />
+            <h3 className="flex items-center gap-2 text-lg font-semibold text-foreground">
+              <LayersIcon className="size-5 text-muted-foreground" />
               <span>컴포넌트 카탈로그</span>
-              <span className="metric-figure text-[13px] font-medium text-muted-foreground">
-                {visibleComponents.length}/{COVE_COMPONENT_CATALOG.length}
+              <span className="metric-figure text-sm font-medium text-muted-foreground">
+                {visibleComponents.length}/{filteredComponents.length}
               </span>
             </h3>
 
@@ -301,29 +380,52 @@ export function AgentPanel() {
             </div>
           </div>
 
-          <div className="grid gap-2.5 sm:grid-cols-2">
+          <div className="flex flex-col gap-3">
             {visibleComponents.map((item) => (
               <div
                 key={item.name}
-                className="flex flex-col gap-1.5 rounded-2xl bg-secondary/45 px-4 py-3"
+                className="flex flex-col gap-2 rounded-2xl bg-secondary/45 px-5 py-4"
               >
                 <div className="flex items-center justify-between gap-2">
-                  <span className="text-sm font-semibold text-foreground">{item.name}</span>
+                  <span className="text-base font-semibold text-foreground">{item.name}</span>
                   <Badge variant="outline">{item.engine}</Badge>
                 </div>
-                <p className="text-[13px] text-foreground">{item.summary}</p>
-                <p className="flex items-center gap-1.5 text-[13px] text-muted-foreground">
-                  <BookOpenIcon className="size-3.5 shrink-0" />
+                <p className="text-[15px] leading-relaxed text-foreground">{item.summary}</p>
+                <p className="flex items-center gap-2 text-[15px] leading-relaxed text-muted-foreground">
+                  <BookOpenIcon className="size-4 shrink-0" />
                   <span>{item.a11yNote}</span>
                 </p>
               </div>
             ))}
             {visibleComponents.length === 0 && (
-              <p className="col-span-full py-6 text-center text-sm text-muted-foreground">
+              <p className="py-6 text-center text-[15px] text-muted-foreground">
                 조건에 맞는 컴포넌트가 없습니다.
               </p>
             )}
           </div>
+
+          {!hasComponentSearch && filteredComponents.length > DEFAULT_VISIBLE_TEXT_ITEMS && (
+            <div className="flex justify-start">
+              <Button
+                type="button"
+                variant="outline"
+                size="sm"
+                onClick={() => setShowAllComponents((prev) => !prev)}
+              >
+                {showAllComponents ? (
+                  <>
+                    <ChevronUpIcon />
+                    <span>3종만 보기</span>
+                  </>
+                ) : (
+                  <>
+                    <ChevronDownIcon />
+                    <span>전체 {filteredComponents.length}종 보기</span>
+                  </>
+                )}
+              </Button>
+            </div>
+          )}
         </div>
       </CardContent>
     </Card>

@@ -84,3 +84,54 @@ export function formatKoreanDate(iso?: string): string {
   if (!parsed) return iso
   return `${parsed.year}. ${parsed.monthIndex + 1}. ${parsed.day}.`
 }
+
+export type DateRange = {
+  from: string
+  to: string
+}
+
+export function normalizeDateRange(range: DateRange): DateRange {
+  if (!range.from || !range.to) return range
+  return range.from <= range.to ? range : { from: range.to, to: range.from }
+}
+
+export function selectRangeDate(current: DateRange, clickedIso: string): DateRange {
+  if (!current.from || (current.from && current.to)) {
+    return { from: clickedIso, to: "" }
+  }
+  return normalizeDateRange({ from: current.from, to: clickedIso })
+}
+
+export function isDateInRange(iso: string, range: DateRange): boolean {
+  if (!range.from) return false
+  if (!range.to) return iso === range.from
+  const normalized = normalizeDateRange(range)
+  return iso >= normalized.from && iso <= normalized.to
+}
+
+export function formatKoreanDateRange(range: DateRange): string {
+  if (!range.from) return "기간 선택"
+  if (!range.to) return `${formatKoreanDate(range.from)} ~ 종료일 선택`
+  const normalized = normalizeDateRange(range)
+  return `${formatKoreanDate(normalized.from)} ~ ${formatKoreanDate(normalized.to)}`
+}
+
+export function buildPresetDateRange(
+  anchorIso: string,
+  preset: "7d" | "30d" | "month",
+): DateRange {
+  const parsed = parseIsoDate(anchorIso) ?? { year: 2026, monthIndex: 11, day: 12 }
+  const anchor = new Date(parsed.year, parsed.monthIndex, parsed.day)
+  if (preset === "month") {
+    return {
+      from: toIsoDate(parsed.year, parsed.monthIndex, 1),
+      to: toIsoDate(parsed.year, parsed.monthIndex, parsed.day),
+    }
+  }
+  const daysBack = preset === "7d" ? 6 : 29
+  const start = new Date(anchor.getFullYear(), anchor.getMonth(), anchor.getDate() - daysBack)
+  return {
+    from: toIsoDate(start.getFullYear(), start.getMonth(), start.getDate()),
+    to: toIsoDate(anchor.getFullYear(), anchor.getMonth(), anchor.getDate()),
+  }
+}

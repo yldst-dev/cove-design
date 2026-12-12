@@ -24,6 +24,7 @@ const Toaster = ({ theme = "system", ...props }: ToasterProps) => {
       style={
         {
           fontFamily: "var(--font-sans)",
+          fontSize: "15px",
           "--normal-bg": "var(--popover)",
           "--normal-text": "var(--popover-foreground)",
           "--normal-border": "var(--border)",

@@ -15,7 +15,7 @@ Cove Design Guide (`cove-design`) 저장소의 관리 기준과 커밋, 푸시, 
 | `src/domain/` | 순수 타입, 검증, 포맷, 카탈로그, 규칙 원본 | 같은 `domain/` 내부만 참조. React·브라우저 API·상위 계층 임포트 금지. 상대 경로에 `.ts` 확장자 유지 |
 | `src/application/` | 포트(`ports.ts`), 유스케이스 서비스, 아키텍처 테스트 | `domain/`, `application/`만 참조. React·`infrastructure/`·`presentation/` 임포트 금지. 상대 경로에 `.ts` 확장자 유지 |
 | `src/infrastructure/` | 브라우저 저장소, 클립보드, Web Crypto 어댑터, DI 컨테이너 | `presentation/` 임포트 금지 |
-| `src/presentation/` | 30종 UI 프리미티브(`components/ui/`), 모션 프리셋(`lib/motion.ts`), 10개 가이드 패널(`features/guide/`) | `src/App.tsx`에서 `TokensPanel` 외 패널은 `React.lazy`로 코드 스플리팅 유지 |
+| `src/presentation/` | 62종 UI 프리미티브(`components/ui/`), 모션 프리셋(`lib/motion.ts`), 14개 가이드 패널(`features/guide/`) | `src/App.tsx`에서 `TokensPanel` 외 패널은 `React.lazy`로 코드 스플리팅 유지 |
 | `scripts/generate-agent-specs.mjs` | 에이전트 스펙 및 스킬 시트 단일 생성기 | `src/domain/*`, `src/index.css`, `src/presentation/lib/motion.ts`, `skills/cove-design/SKILL.md`를 읽어 `public/*`와 `skills/cove-design/references/*` 생성 |
 | `skills/cove-design/` | 배포용 `cove-design` Agent Skill | `SKILL.md`와 `scripts/install.sh`만 직접 편집. `references/*.md`는 생성 결과물이므로 수동 수정 금지 |
 | `public/` | 정적 에이전트 엔드포인트(`llms.txt`, JSON 3종, `sheets/*.md`, `skill/*`, `_headers`) | 생성 결과물이므로 수동 수정 금지. 반드시 원본 수정 후 `npm run generate:specs` 실행 |

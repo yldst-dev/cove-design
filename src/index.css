@@ -17,6 +17,10 @@
   --color-danger-surface: var(--danger-surface);
   --color-danger-foreground: var(--danger-foreground);
   --color-danger-stroke: var(--danger-stroke);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
   --color-accent-foreground: var(--accent-foreground);
   --color-accent: var(--accent);
   --color-muted-foreground: var(--muted-foreground);
@@ -62,6 +66,10 @@
   --danger-surface: oklch(0.962 0.028 22);
   --danger-foreground: oklch(0.465 0.185 25);
   --danger-stroke: oklch(0.855 0.075 23);
+  --chart-1: oklch(0.24 0.018 260);
+  --chart-2: oklch(0.54 0.14 252);
+  --chart-3: oklch(0.56 0.095 178);
+  --chart-4: oklch(0.66 0.125 76);
   --border: oklch(0.898 0.007 260);
   --input: oklch(0.875 0.008 260);
   --ring: oklch(0.54 0.16 258);
@@ -90,6 +98,10 @@
   --danger-surface: oklch(0.245 0.055 24);
   --danger-foreground: oklch(0.82 0.135 22);
   --danger-stroke: oklch(0.41 0.105 24);
+  --chart-1: oklch(0.92 0.008 260);
+  --chart-2: oklch(0.68 0.14 250);
+  --chart-3: oklch(0.71 0.105 175);
+  --chart-4: oklch(0.78 0.12 82);
   --border: oklch(0.305 0.01 260);
   --input: oklch(0.34 0.012 260);
   --ring: oklch(0.66 0.15 258);
