@@ -7,7 +7,7 @@ Live JSON: https://cove.design.yldst.com/components-catalog.json
 | Component | Engine | Category | File | Summary | Accessibility Rule |
 | --- | --- | --- | --- | --- | --- |
 | `Accordion` | Base UI | layout | `src/presentation/components/ui/accordion.tsx` | 자주 묻는 질문과 접이식 상세 영역 | 키보드 화살표 이동과 aria-expanded 자동 관리 |
-| `Alert` | Cove | feedback | `src/presentation/components/ui/alert.tsx` | 중립 안내와 위험 경고 배너 | role alert로 중요 경고 즉시 전달 |
+| `Alert` | Cove | feedback | `src/presentation/components/ui/alert.tsx` | 정보(기본), 경고(노란색), 위험(빨간색) 3종 인라인 알림 배너 | role alert로 중요 경고 즉시 전달 |
 | `AlertDialog` | Base UI | overlay | `src/presentation/components/ui/alert-dialog.tsx` | 삭제와 폐기 전 2단계 확인 모달 | 포커스 트랩과 ESC 닫기, 그림자 없는 1px 경계 |
 | `Avatar` | Base UI | data | `src/presentation/components/ui/avatar.tsx` | 사용자 이니셜과 프로필 원형 배지 | 이미지 로드 실패 시 이니셜 폴백 유지 |
 | `Badge` | Cove | data | `src/presentation/components/ui/badge.tsx` | 둥근 사각 8px 상태 라벨 | 비클릭 상태에 알약형 대신 rounded-md 적용 |
@@ -30,7 +30,7 @@ Live JSON: https://cove.design.yldst.com/components-catalog.json
 | `Separator` | Base UI | layout | `src/presentation/components/ui/separator.tsx` | 섹션 구분용 1px 가로 세로 실선 | 장식용 구분선 역할 분리 |
 | `Skeleton` | Cove | feedback | `src/presentation/components/ui/skeleton.tsx` | 부드러운 CSS 그라데이션 쉬머 로딩 블록 | prefers-reduced-motion 시 애니메이션 자동 정지 |
 | `Slider` | Base UI | input | `src/presentation/components/ui/slider.tsx` | 임계치와 비율 조절 범위 슬라이더 | 키보드 좌우 증감과 포커스 링 대응 |
-| `Toaster` | Sonner | feedback | `src/presentation/components/ui/sonner.tsx` | 라이트 다크 테마 연동 토스트 알림 | 우측 하단 비차단 상태 피드백 |
+| `Toaster` | Sonner | feedback | `src/presentation/components/ui/sonner.tsx` | 정보(기본), 경고(노란색), 위험(빨간색) 의미 색상 토스트 알림 | richColors와 OKLCH 시맨틱 토큰 연동, 그림자 없는 1px 경계 |
 | `Switch` | Base UI | input | `src/presentation/components/ui/switch.tsx` | 즉시 적용 설정용 토글 스위치 | aria-checked와 키보드 Space 전환 |
 | `Table` | Cove | data | `src/presentation/components/ui/table.tsx` | CRM과 감사 로그용 반응형 데이터 표 | 수평 스크롤 래퍼와 정렬 버튼 지원 |
 | `Tabs` | Base UI | layout | `src/presentation/components/ui/tabs.tsx` | 가로 세로 전환과 Motion 공유 알약 탭 | 높이 고정 없이 min-h-11 이상 유지 |

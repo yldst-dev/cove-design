@@ -12,6 +12,7 @@ const Toaster = ({ theme = "system", ...props }: ToasterProps) => {
   return (
     <Sonner
       theme={theme}
+      richColors
       className="toaster group"
       icons={{
         success: <CircleCheckIcon className="size-4" />,
@@ -22,15 +23,29 @@ const Toaster = ({ theme = "system", ...props }: ToasterProps) => {
       }}
       style={
         {
+          fontFamily: "var(--font-sans)",
           "--normal-bg": "var(--popover)",
           "--normal-text": "var(--popover-foreground)",
           "--normal-border": "var(--border)",
+          "--info-bg": "var(--popover)",
+          "--info-text": "var(--popover-foreground)",
+          "--info-border": "var(--border)",
+          "--success-bg": "var(--popover)",
+          "--success-text": "var(--popover-foreground)",
+          "--success-border": "var(--border)",
+          "--warning-bg": "var(--warning-surface)",
+          "--warning-text": "var(--warning-foreground)",
+          "--warning-border": "var(--warning-stroke)",
+          "--error-bg": "var(--danger-surface)",
+          "--error-text": "var(--danger-foreground)",
+          "--error-border": "var(--danger-stroke)",
           "--border-radius": "1rem",
         } as CSSProperties
       }
       toastOptions={{
         classNames: {
-          toast: "cn-toast shadow-none! border border-border",
+          toast: "cn-toast shadow-none! border",
+          description: "opacity-85",
         },
       }}
       {...props}

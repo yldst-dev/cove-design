@@ -7,7 +7,7 @@ Live JSON: https://cove.design.yldst.com/design-tokens.json
 - **Single Neutral Hue (260):** Both light and dark themes share cool neutral hue `260` with one restrained blue focus ring (`--ring`) and one red danger token (`--destructive`).
 - **Typography:** Single sans family `Pretendard Variable` with `word-break: keep-all`, proportional numerals globally, and optical kerning strictly inside CSS (`h1, h2, h3` and `.metric-figure`).
 
-## 2. OKLCH Semantic Palette (18 Variables)
+## 2. OKLCH Semantic Palette (24 Variables)
 
 | Token | Role | Light | Dark |
 | --- | --- | --- | --- |
@@ -26,6 +26,12 @@ Live JSON: https://cove.design.yldst.com/design-tokens.json
 | `--accent` | 호버와 선택 강조 배경 | `oklch(0.946 0.006 260)` | `oklch(0.26 0.01 260)` |
 | `--accent-foreground` | 선택 강조 글자 | `oklch(0.195 0.014 260)` | `oklch(0.965 0.004 260)` |
 | `--destructive` | 삭제와 폐기 같은 위험 동작 | `oklch(0.555 0.22 27)` | `oklch(0.704 0.191 22)` |
+| `--warning-surface` | 경고성 팝업과 알림 배너 배경 (노란색 계열) | `oklch(0.968 0.042 90)` | `oklch(0.255 0.042 78)` |
+| `--warning-foreground` | 경고성 팝업과 알림 배너 글자 및 아이콘 | `oklch(0.41 0.115 72)` | `oklch(0.875 0.125 86)` |
+| `--warning-stroke` | 경고성 팝업과 알림 배너 1px 경계선 | `oklch(0.865 0.088 86)` | `oklch(0.42 0.085 80)` |
+| `--danger-surface` | 위험성 팝업과 알림 배너 배경 (빨간색 계열) | `oklch(0.962 0.028 22)` | `oklch(0.245 0.055 24)` |
+| `--danger-foreground` | 위험성 팝업과 알림 배너 글자 및 아이콘 | `oklch(0.465 0.185 25)` | `oklch(0.82 0.135 22)` |
+| `--danger-stroke` | 위험성 팝업과 알림 배너 1px 경계선 | `oklch(0.855 0.075 23)` | `oklch(0.41 0.105 24)` |
 | `--border` | 1px 표면 경계선과 구분선 | `oklch(0.898 0.007 260)` | `oklch(0.305 0.01 260)` |
 | `--input` | 입력 필드 외곽선 | `oklch(0.875 0.008 260)` | `oklch(0.34 0.012 260)` |
 | `--ring` | 키보드 포커스 링 강조색 | `oklch(0.54 0.16 258)` | `oklch(0.66 0.15 258)` |
@@ -67,6 +73,12 @@ Live JSON: https://cove.design.yldst.com/design-tokens.json
   --color-input: var(--input);
   --color-border: var(--border);
   --color-destructive: var(--destructive);
+  --color-warning-surface: var(--warning-surface);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-warning-stroke: var(--warning-stroke);
+  --color-danger-surface: var(--danger-surface);
+  --color-danger-foreground: var(--danger-foreground);
+  --color-danger-stroke: var(--danger-stroke);
   --color-accent-foreground: var(--accent-foreground);
   --color-accent: var(--accent);
   --color-muted-foreground: var(--muted-foreground);
@@ -106,6 +118,12 @@ Live JSON: https://cove.design.yldst.com/design-tokens.json
   --accent: oklch(0.946 0.006 260);
   --accent-foreground: oklch(0.195 0.014 260);
   --destructive: oklch(0.555 0.22 27);
+  --warning-surface: oklch(0.968 0.042 90);
+  --warning-foreground: oklch(0.41 0.115 72);
+  --warning-stroke: oklch(0.865 0.088 86);
+  --danger-surface: oklch(0.962 0.028 22);
+  --danger-foreground: oklch(0.465 0.185 25);
+  --danger-stroke: oklch(0.855 0.075 23);
   --border: oklch(0.898 0.007 260);
   --input: oklch(0.875 0.008 260);
   --ring: oklch(0.54 0.16 258);
@@ -128,6 +146,12 @@ Live JSON: https://cove.design.yldst.com/design-tokens.json
   --accent: oklch(0.26 0.01 260);
   --accent-foreground: oklch(0.965 0.004 260);
   --destructive: oklch(0.704 0.191 22);
+  --warning-surface: oklch(0.255 0.042 78);
+  --warning-foreground: oklch(0.875 0.125 86);
+  --warning-stroke: oklch(0.42 0.085 80);
+  --danger-surface: oklch(0.245 0.055 24);
+  --danger-foreground: oklch(0.82 0.135 22);
+  --danger-stroke: oklch(0.41 0.105 24);
   --border: oklch(0.305 0.01 260);
   --input: oklch(0.34 0.012 260);
   --ring: oklch(0.66 0.15 258);

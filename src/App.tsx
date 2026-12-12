@@ -1,4 +1,5 @@
 import {
+  BellRingIcon,
   BotIcon,
   CommandIcon,
   GlobeIcon,
@@ -44,6 +45,11 @@ import { cn } from "@/presentation/lib/utils"
 const ControlsPanel = lazy(() =>
   import("@/presentation/features/guide/controls-panel").then((mod) => ({
     default: mod.ControlsPanel,
+  })),
+)
+const NoticesPanel = lazy(() =>
+  import("@/presentation/features/guide/notices-panel").then((mod) => ({
+    default: mod.NoticesPanel,
   })),
 )
 const FormsPanel = lazy(() =>
@@ -120,6 +126,7 @@ export default function App() {
   const tabs: { id: GuideTabId; label: string; icon: LucideIcon; count?: number }[] = [
     { id: "tokens", label: "토큰", icon: LayersIcon },
     { id: "controls", label: "컨트롤", icon: SlidersHorizontalIcon },
+    { id: "notices", label: "알림", icon: BellRingIcon },
     { id: "forms", label: "폼", icon: TextCursorInputIcon },
     { id: "list", label: "목록", icon: KeyRoundIcon, count: apiKeys.active.length },
     { id: "crm", label: "CRM", icon: UsersIcon },
@@ -151,6 +158,7 @@ export default function App() {
   const renderPanel = (current: GuideTabId) => {
     if (current === "tokens") return <TokensPanel />
     if (current === "controls") return <ControlsPanel />
+    if (current === "notices") return <NoticesPanel />
     if (current === "forms") return <FormsPanel />
     if (current === "list") return <ListPanel controller={apiKeys} />
     if (current === "crm") return <CrmPanel />
@@ -258,6 +266,7 @@ export default function App() {
                         className={cn(
                           "data-active:border-transparent data-active:bg-transparent group-data-[variant=line]/tabs-list:data-active:border-transparent group-data-[variant=line]/tabs-list:data-active:bg-transparent group-data-[variant=default]/tabs-list:data-active:border-transparent group-data-[variant=default]/tabs-list:data-active:bg-transparent",
                           wide ? "px-4" : "gap-1.5 px-2 text-[13px]",
+                          !wide && id === "agent" && "col-span-3",
                         )}
                       >
                         {active && (

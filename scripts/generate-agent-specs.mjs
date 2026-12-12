@@ -59,6 +59,18 @@ const RULE_AUTOMATION_DETAILS = {
     forbidTokens: ["hardcoded hex colors", "rainbow gradients"],
     requireTokens: ["oklch(... 260)", "CSS semantic variables"],
   },
+  "semantic-notice-tones": {
+    auditRuleId: "playwright-style-check",
+    forbidTokens: [
+      "rendering warning/error toasts in neutral popover gray",
+      "--warning-border: var(--warning-border) CSS custom property self-cycle",
+      "border-border overriding Sonner richColors border-color",
+    ],
+    requireTokens: [
+      "Sonner richColors mapped to --popover (info), --warning-surface/--warning-foreground/--warning-stroke (warning), --danger-surface/--danger-foreground/--danger-stroke (error)",
+      "Alert variants default, warning, and destructive sharing the same OKLCH tokens",
+    ],
+  },
   "no-mono-font": {
     auditRuleId: "no-mono-font",
     forbidTokens: ["font-mono", "JetBrains_Mono", "Geist_Mono", "--font-mono", "monospace"],
@@ -175,7 +187,7 @@ Live JSON: ${COVE_SITE_URL}/design-tokens.json
 - **Single Neutral Hue (260):** Both light and dark themes share cool neutral hue \`260\` with one restrained blue focus ring (\`--ring\`) and one red danger token (\`--destructive\`).
 - **Typography:** Single sans family \`Pretendard Variable\` with \`word-break: keep-all\`, proportional numerals globally, and optical kerning strictly inside CSS (\`h1, h2, h3\` and \`.metric-figure\`).
 
-## 2. OKLCH Semantic Palette (18 Variables)
+## 2. OKLCH Semantic Palette (${COVE_SEMANTIC_TOKENS.length} Variables)
 
 | Token | Role | Light | Dark |
 | --- | --- | --- | --- |
@@ -349,7 +361,7 @@ Companion Audit Skill: ${DESIGN_PRO_REPO_URL}
 - [Components Catalog JSON](${COVE_SITE_URL}/components-catalog.json): All ${COVE_COMPONENT_CATALOG.length} UI primitives and ${COVE_PATTERN_BLUEPRINTS.length} page templates with engine and accessibility requirements.
 
 ## Focused Reference Sheets
-- [Tokens & Surfaces](${COVE_SITE_URL}/sheets/tokens.md): OKLCH 18 semantic variables, Pretendard Variable, concentric radii, full CSS source.
+- [Tokens & Surfaces](${COVE_SITE_URL}/sheets/tokens.md): OKLCH ${COVE_SEMANTIC_TOKENS.length} semantic variables, Pretendard Variable, concentric radii, full CSS source.
 - [Craft Rules & Finish Gate](${COVE_SITE_URL}/sheets/rules.md): Shadowless matte rules, tight proportional numerals, plain Korean copy, audit commands.
 - [Components & Accessibility](${COVE_SITE_URL}/sheets/components.md): Base UI wrappers, zero native browser widgets, Combobox empty-height and OTP label fixes.
 - [Page Pattern Blueprints](${COVE_SITE_URL}/sheets/patterns.md): CRM table/drawer, admin console, SaaS asymmetric pricing, auth/OTP/skeleton patterns.

@@ -1,12 +1,12 @@
 {
   "name": "Cove Design Guide",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "companionSkill": {
     "name": "design-pro",
     "repository": "https://github.com/yldst-dev/design-pro",
     "auditCommand": "node ~/.gemini/config/skills/design-pro/scripts/audit.mjs src"
   },
-  "ruleCount": 22,
+  "ruleCount": 23,
   "rules": [
     {
       "id": "shadowless",
@@ -90,6 +90,25 @@
       "requireTokens": [
         "oklch(... 260)",
         "CSS semantic variables"
+      ]
+    },
+    {
+      "id": "semantic-notice-tones",
+      "category": "surface",
+      "source": "cove",
+      "severity": "recommended",
+      "title": "상태별 팝업과 알림 의미 색상",
+      "require": "정보성 팝업과 알림은 기본 무광 스타일(--popover), 경고성은 노란색 계열(--warning-surface, --warning-foreground, --warning-stroke), 위험성은 빨간색 계열(--danger-surface, --danger-foreground, --danger-stroke)로 구분하고 Sonner richColors와 무그림자 1px 경계를 유지합니다.",
+      "avoid": "경고나 위험 팝업을 기본 회색 표면 하나로 뭉개거나 Sonner 내부 변수명(--warning-border)과 자기 참조 충돌이 나는 토큰 이름을 쓰지 않습니다.",
+      "auditRuleId": "playwright-style-check",
+      "forbidTokens": [
+        "rendering warning/error toasts in neutral popover gray",
+        "--warning-border: var(--warning-border) CSS custom property self-cycle",
+        "border-border overriding Sonner richColors border-color"
+      ],
+      "requireTokens": [
+        "Sonner richColors mapped to --popover (info), --warning-surface/--warning-foreground/--warning-stroke (warning), --danger-surface/--danger-foreground/--danger-stroke (error)",
+        "Alert variants default, warning, and destructive sharing the same OKLCH tokens"
       ]
     },
     {

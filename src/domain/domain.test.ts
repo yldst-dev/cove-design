@@ -37,6 +37,7 @@ import { formatDate } from "./date-format.ts"
 import { formatFileSize } from "./files.ts"
 import { parseGuideTabId } from "./guide.ts"
 import { PRICING_TIERS, formatTierPrice, isValidEmail } from "./landing.ts"
+import { NOTICE_PRESETS, NOTICE_SPECIMENS, filterNoticeSpecimens } from "./notices.ts"
 import {
   apiBaseURL,
   isExternalListen,
@@ -105,6 +106,7 @@ test("guide tab parser falls back to tokens on unknown values", () => {
   assert.equal(parseGuideTabId("crm"), "crm")
   assert.equal(parseGuideTabId("admin"), "admin")
   assert.equal(parseGuideTabId("landing"), "landing")
+  assert.equal(parseGuideTabId("notices"), "notices")
   assert.equal(parseGuideTabId("agent"), "agent")
   assert.equal(parseGuideTabId("unknown"), "tokens")
   assert.equal(parseGuideTabId(null), "tokens")
@@ -245,9 +247,10 @@ test("api key domain operations create, rotate, revoke, remove, and purge immuta
 test("agent spec catalog, rule filtering, and component search return accurate results", () => {
   assert.equal(AGENT_ENDPOINTS.length, 12)
   assert.equal(buildEndpointUrl("/llms.txt"), "https://cove.design.yldst.com/llms.txt")
-  assert.equal(COVE_DESIGN_RULES.length, 22)
+  assert.equal(COVE_DESIGN_RULES.length, 23)
   assert.ok(COVE_DESIGN_RULES.some((r) => r.id === "sheet-slide-transition"))
   assert.ok(COVE_DESIGN_RULES.some((r) => r.id === "chart-bar-motion"))
+  assert.ok(COVE_DESIGN_RULES.some((r) => r.id === "semantic-notice-tones"))
   assert.equal(COVE_COMPONENT_CATALOG.length, 30)
 
   assert.equal(filterDesignRules(COVE_DESIGN_RULES, "all").length, COVE_DESIGN_RULES.length)
@@ -257,4 +260,14 @@ test("agent spec catalog, rule filtering, and component search return accurate r
   assert.equal(comboboxHits.length, 1)
   assert.equal(comboboxHits[0].name, "SearchableCombobox")
   assert.equal(searchComponents(COVE_COMPONENT_CATALOG, "존재하지않는컴포넌트").length, 0)
+})
+
+test("notice specimens and presets cover info, warning, and danger tones accurately", () => {
+  assert.equal(NOTICE_SPECIMENS.length, 3)
+  assert.equal(filterNoticeSpecimens(NOTICE_SPECIMENS, "all").length, 3)
+  assert.equal(filterNoticeSpecimens(NOTICE_SPECIMENS, "warning")[0].tokens.surface, "--warning-surface")
+  assert.equal(filterNoticeSpecimens(NOTICE_SPECIMENS, "danger")[0].tokens.surface, "--danger-surface")
+  assert.equal(filterNoticeSpecimens(NOTICE_SPECIMENS, "info")[0].tokens.surface, "--popover")
+  assert.equal(NOTICE_PRESETS.filter((p) => p.tone === "warning").length, 2)
+  assert.equal(NOTICE_PRESETS.filter((p) => p.tone === "danger").length, 2)
 })

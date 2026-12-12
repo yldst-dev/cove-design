@@ -1,7 +1,7 @@
 {
   "$schema": "https://cove.design.yldst.com/design-tokens.json",
   "name": "Cove Design Guide",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "siteUrl": "https://cove.design.yldst.com",
   "repository": "https://github.com/yldst-dev/cove-design",
   "colorSpace": "oklch",
@@ -138,6 +138,42 @@
       "role": "삭제와 폐기 같은 위험 동작",
       "light": "oklch(0.555 0.22 27)",
       "dark": "oklch(0.704 0.191 22)"
+    },
+    {
+      "token": "--warning-surface",
+      "role": "경고성 팝업과 알림 배너 배경 (노란색 계열)",
+      "light": "oklch(0.968 0.042 90)",
+      "dark": "oklch(0.255 0.042 78)"
+    },
+    {
+      "token": "--warning-foreground",
+      "role": "경고성 팝업과 알림 배너 글자 및 아이콘",
+      "light": "oklch(0.41 0.115 72)",
+      "dark": "oklch(0.875 0.125 86)"
+    },
+    {
+      "token": "--warning-stroke",
+      "role": "경고성 팝업과 알림 배너 1px 경계선",
+      "light": "oklch(0.865 0.088 86)",
+      "dark": "oklch(0.42 0.085 80)"
+    },
+    {
+      "token": "--danger-surface",
+      "role": "위험성 팝업과 알림 배너 배경 (빨간색 계열)",
+      "light": "oklch(0.962 0.028 22)",
+      "dark": "oklch(0.245 0.055 24)"
+    },
+    {
+      "token": "--danger-foreground",
+      "role": "위험성 팝업과 알림 배너 글자 및 아이콘",
+      "light": "oklch(0.465 0.185 25)",
+      "dark": "oklch(0.82 0.135 22)"
+    },
+    {
+      "token": "--danger-stroke",
+      "role": "위험성 팝업과 알림 배너 1px 경계선",
+      "light": "oklch(0.855 0.075 23)",
+      "dark": "oklch(0.41 0.105 24)"
     },
     {
       "token": "--border",

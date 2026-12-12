@@ -10,7 +10,7 @@ description: >-
   CRM tables, admin consoles, SaaS landing pages, forms, auth/OTP flows, or design
   systems grounded in Cove Design Guide and its live agent sheets.
 metadata:
-  version: "1.2.0"
+  version: "1.3.0"
   license: MIT
   site_url: https://cove.design.yldst.com
   repo_url: https://github.com/yldst-dev/cove-design
@@ -68,7 +68,7 @@ Use local bundled sheets first for zero-latency offline access, and fetch live e
 | Structured rules (JSON) | — | `https://cove.design.yldst.com/design-rules.json` |
 | Component catalog (JSON) | — | `https://cove.design.yldst.com/components-catalog.json` |
 | Tokens, OKLCH, typography, radii | [references/tokens.md](./references/tokens.md) | `https://cove.design.yldst.com/sheets/tokens.md` |
-| 22 craft & Cove rules | [references/rules.md](./references/rules.md) | `https://cove.design.yldst.com/sheets/rules.md` |
+| 23 craft & Cove rules | [references/rules.md](./references/rules.md) | `https://cove.design.yldst.com/sheets/rules.md` |
 | 30 UI primitives & Base UI fixes | [references/components.md](./references/components.md) | `https://cove.design.yldst.com/sheets/components.md` |
 | Page blueprints (CRM, Admin, Landing, Auth) | [references/patterns.md](./references/patterns.md) | `https://cove.design.yldst.com/sheets/patterns.md` |
 | Motion springs & CSS shimmer | [references/motion.md](./references/motion.md) | `https://cove.design.yldst.com/sheets/motion.md` |
@@ -91,6 +91,7 @@ Never copy demo brand text or placeholder rows verbatim into a target product. I
    - Currency inputs: format thousand-separator commas live on change (`formatAmountInput`) and parse cleanly on submit (`parseAmountInput`).
    - Right slide-over sheets (`Dialog variant="sheet"`) & Tailwind v4 overlays: Tailwind v4 maps `translate-x-*` and `scale-*` to standalone CSS `translate`/`scale` properties (not `transform`), so animate sheets with `translate-x-0 transition-[translate] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]` and `data-starting-style:translate-x-[calc(100%+1.5rem)] data-ending-style:translate-x-[calc(100%+1.5rem)]` (and popovers/modals with `scale-100 transition-[opacity,scale]`). Always retain the closing item's content until `onOpenChangeComplete(false)` so the sheet glides out smoothly without going blank.
    - Animated bar charts (`AdminPanel` traffic trend): Use stable slot keys (`key={index}`) so switching periods (`7일`/`30일`/`90일`) morphs bar height smoothly with `chartBarSpring` (`stiffness: 260, damping: 26, mass: 0.9`, `delay: index * 0.045`). Gate initial mount rise from `0%` via `requestAnimationFrame` inside a fixed-height (`h-32`) track so `rounded-xl` corners stay crisp and parent `<AnimatePresence initial={false}>` never suppresses entrance.
+   - Semantic notice & toast colors (`Toaster` & `Alert`): Differentiate popup messages and inline alerts strictly by severity using shadowless matte OKLCH tokens — informational (`toast.info`/`toast.success`/`Alert default`) uses neutral `--popover`/`--popover-foreground`/`--border`, warning (`toast.warning`/`Alert warning`) uses warm yellow `--warning-surface`/`--warning-foreground`/`--warning-stroke`, and danger (`toast.error`/`Alert destructive`) uses crimson red `--danger-surface`/`--danger-foreground`/`--danger-stroke`. Avoid naming custom tokens `--warning-border` so Sonner's `--warning-border` variable never self-cycles.
 
 ### Safe Adaptation Axes
 - **Brand accent:** Keep neutral 260-hue matte light/dark tokens as the foundation, or tune `--ring` and `--primary` slightly to match a client brand while keeping WCAG AA contrast (`>= 4.5:1`).
