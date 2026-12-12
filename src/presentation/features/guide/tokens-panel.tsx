@@ -13,16 +13,24 @@ import {
   WindIcon,
   type LucideIcon,
 } from "lucide-react"
-import { AnimatePresence, motion } from "motion/react"
+import { AnimatePresence, LayoutGroup, motion } from "motion/react"
 import { useEffect, useState } from "react"
 import { toast } from "sonner"
 
 import { DESIGN_SPEC_FACTS, TOKEN_SWATCHES, type DesignSpecKey } from "@/domain/guide"
+import {
+  RADIUS_PRESETS,
+  buildRadiusCssSnippet,
+  getRadiusPreset,
+  type RadiusPresetId,
+} from "@/domain/radius"
 import { appServices } from "@/infrastructure/container"
+import { CopyButton } from "@/presentation/components/copy-button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/presentation/components/ui/card"
 import { Separator } from "@/presentation/components/ui/separator"
 import { ActionTooltip } from "@/presentation/components/ui/tooltip"
 import { pillSpring, staggerItem, staggerList } from "@/presentation/lib/motion"
+import { cn } from "@/presentation/lib/utils"
 
 const specIcons: Record<DesignSpecKey, LucideIcon> = {
   radius: BoxIcon,
@@ -32,14 +40,6 @@ const specIcons: Record<DesignSpecKey, LucideIcon> = {
   motion: WindIcon,
 }
 
-const radiusSpecimens = [
-  { label: "배지", value: "8px", radiusClass: "rounded-md" },
-  { label: "입력창", value: "12px", radiusClass: "rounded-xl" },
-  { label: "내부 블록", value: "16px", radiusClass: "rounded-2xl" },
-  { label: "카드", value: "24px", radiusClass: "rounded-3xl" },
-  { label: "버튼", value: "알약형", radiusClass: "rounded-full" },
-] as const
-
 const typeSpecimens = [
   { role: "페이지 제목", size: "30px", sample: "Cove Design Guide", textClass: "text-3xl font-semibold" },
   { role: "섹션 제목", size: "20px", sample: "토큰과 표면 기준", textClass: "text-xl font-semibold" },
@@ -47,8 +47,27 @@ const typeSpecimens = [
   { role: "본문과 설명", size: "15px", sample: "그림자 없는 무광 표면과 1px 테두리", textClass: "text-[15px] font-normal" },
 ] as const
 
-export function TokensPanel() {
+export function TokensPanel({
+  radiusPreset,
+  onRadiusChange,
+}: {
+  radiusPreset: RadiusPresetId
+  onRadiusChange: (next: RadiusPresetId) => void
+}) {
   const [copiedToken, setCopiedToken] = useState<string | null>(null)
+  const activeRadius = getRadiusPreset(radiusPreset)
+  const radiusCssSnippet = buildRadiusCssSnippet(radiusPreset)
+  const radiusSpecimens = [
+    { label: "배지", value: activeRadius.values.md, radiusClass: "rounded-md" },
+    { label: "입력창", value: activeRadius.values.xl, radiusClass: "rounded-xl" },
+    { label: "내부 블록", value: activeRadius.values["2xl"], radiusClass: "rounded-2xl" },
+    { label: "카드", value: activeRadius.values["3xl"], radiusClass: "rounded-3xl" },
+    {
+      label: "컨트롤",
+      value: activeRadius.values.control === "9999px" ? "알약형" : activeRadius.values.control,
+      radiusClass: "rounded-control",
+    },
+  ] as const
 
   useEffect(() => {
     if (!copiedToken) return
@@ -81,6 +100,14 @@ export function TokensPanel() {
         >
           {DESIGN_SPEC_FACTS.map((fact, index) => {
             const Icon = specIcons[fact.key]
+            const metric =
+              fact.key === "radius"
+                ? activeRadius.id === "sharp"
+                  ? "0px"
+                  : `${activeRadius.values["3xl"].replace("px", "")}/${activeRadius.values["2xl"].replace("px", "")}/${activeRadius.values.xl.replace("px", "")}`
+                : fact.metric
+            const detail =
+              fact.key === "radius" ? `${activeRadius.label} 스케일` : fact.detail
             return (
               <motion.div
                 key={fact.key}
@@ -93,10 +120,8 @@ export function TokensPanel() {
                   <Icon className="size-4" />
                   <span className="text-[13px]">{fact.term}</span>
                 </div>
-                <p className="metric-figure text-base font-semibold text-foreground">
-                  {fact.metric}
-                </p>
-                <p className="text-[13px] text-muted-foreground">{fact.detail}</p>
+                <p className="metric-figure text-base font-semibold text-foreground">{metric}</p>
+                <p className="text-[13px] text-muted-foreground">{detail}</p>
               </motion.div>
             )
           })}
@@ -193,23 +218,65 @@ export function TokensPanel() {
           </div>
 
           <div className="flex min-w-0 flex-col gap-3">
-            <h3 className="flex items-center gap-2 text-sm font-semibold text-foreground">
-              <RulerIcon className="size-4 text-muted-foreground" />
-              <span>동심원 곡률 스케일</span>
-            </h3>
-            <div className="grid grid-cols-5 gap-2.5 rounded-2xl bg-secondary/40 p-4">
-              {radiusSpecimens.map((item) => (
-                <div key={item.label} className="flex flex-col items-center gap-2 text-center">
-                  <span
-                    aria-hidden
-                    className={`size-11 border border-border bg-card ${item.radiusClass}`}
-                  />
-                  <span className="metric-figure text-[13px] font-semibold text-foreground">
-                    {item.value}
-                  </span>
-                  <span className="text-[13px] text-muted-foreground">{item.label}</span>
-                </div>
-              ))}
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <h3 className="flex items-center gap-2 text-sm font-semibold text-foreground">
+                <RulerIcon className="size-4 text-muted-foreground" />
+                <span>동심원 곡률 스케일</span>
+              </h3>
+              <CopyButton value={radiusCssSnippet} label="선택한 곡률 CSS 복사" />
+            </div>
+
+            <LayoutGroup id="tokens-radius-presets">
+              <div
+                role="group"
+                aria-label="곡률 스케일 프리셋 선택"
+                className="grid w-full grid-cols-5 gap-1 rounded-track border border-border bg-secondary p-1"
+              >
+                {RADIUS_PRESETS.map((item) => {
+                  const active = item.id === radiusPreset
+                  return (
+                    <button
+                      key={item.id}
+                      type="button"
+                      onClick={() => onRadiusChange(item.id)}
+                      aria-pressed={active}
+                      className={cn(
+                        "relative flex min-h-10 flex-col items-center justify-center rounded-control px-1.5 py-1 text-[13px] font-medium transition-colors duration-200 outline-none focus-visible:ring-3 focus-visible:ring-ring/50",
+                        active ? "text-foreground" : "text-muted-foreground hover:text-foreground",
+                      )}
+                    >
+                      {active && (
+                        <motion.span
+                          layoutId="tokens-radius-pill"
+                          transition={pillSpring}
+                          className="absolute inset-0 rounded-control border border-border bg-card"
+                        />
+                      )}
+                      <span className="relative z-10">{item.label}</span>
+                    </button>
+                  )
+                })}
+              </div>
+            </LayoutGroup>
+
+            <div className="flex flex-col gap-3.5 rounded-2xl bg-secondary/40 p-4">
+              <div className="grid grid-cols-5 gap-2.5">
+                {radiusSpecimens.map((item) => (
+                  <div key={item.label} className="flex flex-col items-center gap-2 text-center">
+                    <span
+                      aria-hidden
+                      className={`size-11 border border-border bg-card transition-[border-radius] duration-200 ${item.radiusClass}`}
+                    />
+                    <span className="metric-figure text-[13px] font-semibold text-foreground">
+                      {item.value}
+                    </span>
+                    <span className="text-[13px] text-muted-foreground">{item.label}</span>
+                  </div>
+                ))}
+              </div>
+              <p className="text-[15px] leading-relaxed text-muted-foreground">
+                {activeRadius.summary} 추천: {activeRadius.recommendedFor}
+              </p>
             </div>
 
             <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-border bg-secondary/45 px-4 py-3">
@@ -221,7 +288,7 @@ export function TokensPanel() {
               </div>
               <div className="metric-figure flex items-center gap-2 text-sm font-medium text-foreground">
                 <ClockIcon className="size-4 shrink-0 text-muted-foreground" />
-                <span>2026.12.12 13:50</span>
+                <span>2026.12.13</span>
               </div>
             </div>
           </div>

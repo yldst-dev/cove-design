@@ -42,7 +42,7 @@ export function Stepper({
                 <span
                   aria-hidden
                   className={cn(
-                    "metric-figure flex size-7 shrink-0 items-center justify-center rounded-full border text-[13px] font-semibold",
+                    "metric-figure flex size-7 shrink-0 items-center justify-center rounded-control border text-[13px] font-semibold",
                     completed || current
                       ? "border-primary bg-primary text-primary-foreground"
                       : "border-border bg-secondary text-muted-foreground",

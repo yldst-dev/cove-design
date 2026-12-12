@@ -69,6 +69,13 @@ import {
   isWildcardHost,
   parseListenAddress,
 } from "./network-address.ts"
+import {
+  DEFAULT_RADIUS_PRESET,
+  RADIUS_PRESETS,
+  buildRadiusCssSnippet,
+  getRadiusPreset,
+  parseRadiusPreset,
+} from "./radius.ts"
 import { nextColorSchemeMode, parseColorSchemeMode, resolveColorScheme } from "./theme.ts"
 import {
   buildPaginationRange,
@@ -422,4 +429,27 @@ test("date range, pagination, split ratio, multi-select, carousel, and command h
   assert.equal(filtered[0].items.length, 1)
   assert.equal(filtered[0].items[0].id, "1")
   assert.equal(filterCommandGroups(groups, "없는검색어").length, 0)
+})
+
+test("radius presets parse safely and generate concentric CSS snippets", () => {
+  assert.equal(DEFAULT_RADIUS_PRESET, "pill")
+  assert.equal(RADIUS_PRESETS.length, 5)
+  assert.equal(parseRadiusPreset("sharp"), "sharp")
+  assert.equal(parseRadiusPreset("compact"), "compact")
+  assert.equal(parseRadiusPreset("balanced"), "balanced")
+  assert.equal(parseRadiusPreset("soft"), "soft")
+  assert.equal(parseRadiusPreset("pill"), "pill")
+  assert.equal(parseRadiusPreset("invalid"), "pill")
+  assert.equal(parseRadiusPreset(null), "pill")
+
+  assert.equal(getRadiusPreset("sharp").values["3xl"], "0px")
+  assert.equal(getRadiusPreset("balanced").values.control, "8px")
+  assert.equal(getRadiusPreset("soft").values.control, "12px")
+  assert.equal(getRadiusPreset("pill").values.control, "9999px")
+  assert.equal(getRadiusPreset("pill").values.track, "26px")
+
+  const balancedCss = buildRadiusCssSnippet("balanced")
+  assert.ok(balancedCss.includes("--cove-radius-3xl: 14px;"))
+  assert.ok(balancedCss.includes("--cove-radius-control: 8px;"))
+  assert.ok(balancedCss.includes("--cove-radius-track: 12px;"))
 })

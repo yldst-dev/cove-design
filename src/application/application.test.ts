@@ -5,8 +5,10 @@ import { INITIAL_API_KEYS } from "../domain/api-key.ts"
 import { createApiKeyService } from "./api-key-service.ts"
 import type { KeyValueStorage } from "./ports.ts"
 import {
+  RADIUS_STORAGE_KEY,
   TAB_STORAGE_KEY,
   THEME_STORAGE_KEY,
+  createRadiusPreferenceService,
   createTabPreferenceService,
   createThemePreferenceService,
 } from "./preferences-service.ts"
@@ -71,4 +73,13 @@ test("theme and tab preference services persist and restore safely", () => {
   tabs.save("forms")
   assert.equal(storage.get(TAB_STORAGE_KEY), "forms")
   assert.equal(tabs.read(), "forms")
+
+  const radius = createRadiusPreferenceService(storage)
+  assert.equal(radius.read(), "pill")
+  radius.save("balanced")
+  assert.equal(storage.get(RADIUS_STORAGE_KEY), "balanced")
+  assert.equal(radius.read(), "balanced")
+  radius.save("pill")
+  assert.equal(storage.get(RADIUS_STORAGE_KEY), null)
+  assert.equal(radius.read(), "pill")
 })

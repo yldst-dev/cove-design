@@ -84,14 +84,15 @@ export const COVE_SEMANTIC_TOKENS: readonly SemanticTokenSpec[] = [
 ]
 
 export const COVE_RADIUS_SCALE = [
-  { token: "--radius-sm", px: "6px", rem: "0.375rem", usage: "체크박스와 작은 내부 칩" },
-  { token: "--radius-md", px: "8px", rem: "0.5rem", usage: "배지와 인라인 코드 조각" },
-  { token: "--radius-lg", px: "10px", rem: "0.625rem", usage: "소형 항목과 보조 박스" },
-  { token: "--radius-xl", px: "12px", rem: "0.75rem", usage: "입력창, 셀렉트, 드롭다운 메뉴 항목" },
-  { token: "--radius-2xl", px: "16px", rem: "1rem", usage: "카드 내부 블록, 팝오버, 툴팁" },
-  { token: "--radius-3xl", px: "24px", rem: "1.5rem", usage: "최상위 카드, 다이얼로그, 모달" },
-  { token: "--radius-4xl", px: "32px", rem: "2rem", usage: "대형 랜딩 쇼케이스 스테이지" },
-  { token: "rounded-full", px: "9999px", rem: "9999px", usage: "버튼, 탭, 스위치 등 클릭 가능한 컨트롤 전용" },
+  { token: "--radius-sm", px: "0px~6px", rem: "var(--cove-radius-sm)", usage: "체크박스와 작은 내부 칩" },
+  { token: "--radius-md", px: "0px~8px", rem: "var(--cove-radius-md)", usage: "배지와 인라인 코드 조각" },
+  { token: "--radius-lg", px: "0px~10px", rem: "var(--cove-radius-lg)", usage: "소형 항목과 보조 박스" },
+  { token: "--radius-xl", px: "0px~12px", rem: "var(--cove-radius-xl)", usage: "입력창, 셀렉트, 드롭다운 메뉴 항목" },
+  { token: "--radius-2xl", px: "0px~16px", rem: "var(--cove-radius-2xl)", usage: "카드 내부 블록, 팝오버, 툴팁" },
+  { token: "--radius-3xl", px: "0px~24px", rem: "var(--cove-radius-3xl)", usage: "최상위 카드, 다이얼로그, 모달" },
+  { token: "--radius-4xl", px: "0px~32px", rem: "var(--cove-radius-4xl)", usage: "대형 랜딩 쇼케이스 스테이지" },
+  { token: "rounded-control", px: "0px~9999px", rem: "var(--cove-radius-control)", usage: "버튼, 탭, 토글 등 클릭 가능한 컨트롤 (5종 프리셋 연동)" },
+  { token: "rounded-track", px: "0px~26px", rem: "var(--cove-radius-track)", usage: "세그먼트 탭, 메뉴바, 필터 바 외곽 트랙 (5종 프리셋 연동)" },
 ] as const
 
 export const AGENT_ENDPOINTS: readonly AgentEndpoint[] = [
@@ -114,7 +115,7 @@ export const AGENT_ENDPOINTS: readonly AgentEndpoint[] = [
     path: "/design-tokens.json",
     title: "디자인 토큰 JSON",
     format: "JSON",
-    summary: "라이트와 다크 OKLCH 28개 변수, 곡률 8단계, 타이포, 모션 수치를 구조화했습니다.",
+    summary: "라이트와 다크 OKLCH 28개 변수, 선택형 곡률 5종 프리셋, 타이포, 모션 수치를 구조화했습니다.",
   },
   {
     id: "rules-json",
@@ -205,9 +206,9 @@ export const COVE_DESIGN_RULES: readonly CoveDesignRule[] = [
     category: "surface",
     source: "cove",
     severity: "recommended",
-    title: "동심원 곡률과 카드 중첩 금지",
-    require: "바깥 카드 24px, 내부 블록 16px, 입력창 12px로 동심원을 맞추고 단일 카드 안에서 공백과 구분선으로 나눕니다.",
-    avoid: "테두리가 있는 카드 안에 또 다른 카드를 중첩하거나 0px 직각 모서리를 쓰지 않습니다.",
+    title: "선택형 동심원 곡률 스케일과 카드 중첩 금지",
+    require: "제품 성격에 맞춰 sharp(0px), compact(4px), balanced(8px), soft(12px), pill(24px) 5종 프리셋 중 하나를 --cove-radius-* 변수로 선택하고 바깥 카드와 내부 블록과 입력창의 동심원 비례를 유지합니다.",
+    avoid: "테두리가 있는 카드 안에 또 다른 카드를 중첩하거나, 한 화면에 서로 다른 임의 곡률 픽셀을 뒤섞지 않습니다.",
   },
   {
     id: "oklch-dual-theme",
@@ -305,8 +306,8 @@ export const COVE_DESIGN_RULES: readonly CoveDesignRule[] = [
     source: "design-pro",
     severity: "error",
     title: "44px 이상 도톰한 인터랙티브 컨트롤",
-    require: "버튼, 입력창, 탭, 토글 높이를 최소 44px로 맞추고 클릭 가능한 컨트롤에만 알약형 rounded-full을 씁니다.",
-    avoid: "높이가 눌린 얇은 탭이나 클릭되지 않는 상태 문구에 알약 테두리를 두르지 않습니다.",
+    require: "버튼, 입력창, 탭, 토글 높이를 최소 44px로 맞추고 클릭 가능한 컨트롤에는 선택한 프리셋과 연동되는 rounded-control과 rounded-track을 씁니다.",
+    avoid: "높이가 눌린 얇은 탭이나 클릭되지 않는 상태 문구에 버튼 곡률 테두리를 두르지 않습니다.",
   },
   {
     id: "zero-native-browser-ui",

@@ -1,7 +1,7 @@
 {
   "$schema": "https://cove.design.yldst.com/design-tokens.json",
   "name": "Cove Design Guide",
-  "version": "1.4.0",
+  "version": "1.5.0",
   "siteUrl": "https://cove.design.yldst.com",
   "repository": "https://github.com/yldst-dev/cove-design",
   "colorSpace": "oklch",
@@ -224,54 +224,153 @@
       "dark": "oklch(0.66 0.15 258)"
     }
   ],
+  "defaultRadiusPreset": "pill",
+  "radiusPresets": [
+    {
+      "id": "sharp",
+      "label": "직각",
+      "shortMetric": "0px",
+      "summary": "모든 모서리를 0px로 정렬하는 건축적 직선 구조입니다.",
+      "recommendedFor": "금융 트레이딩, 개발자 도구, 에디토리얼 브랜드",
+      "values": {
+        "sm": "0px",
+        "md": "0px",
+        "lg": "0px",
+        "xl": "0px",
+        "2xl": "0px",
+        "3xl": "0px",
+        "4xl": "0px",
+        "control": "0px",
+        "track": "0px"
+      }
+    },
+    {
+      "id": "compact",
+      "label": "단정",
+      "shortMetric": "4px",
+      "summary": "고밀도 정보와 표가 많은 업무 화면에 맞는 절제된 곡률입니다.",
+      "recommendedFor": "B2B 어드민 콘솔, ERP, 개발자 대시보드, 문서 포털",
+      "values": {
+        "sm": "3px",
+        "md": "4px",
+        "lg": "5px",
+        "xl": "6px",
+        "2xl": "8px",
+        "3xl": "10px",
+        "4xl": "12px",
+        "control": "6px",
+        "track": "9px"
+      }
+    },
+    {
+      "id": "balanced",
+      "label": "표준",
+      "shortMetric": "8px",
+      "summary": "카드 14px와 버튼 8px로 균형을 맞춘 범용 제품 스케일입니다.",
+      "recommendedFor": "범용 SaaS, CRM, 커머스 관리, 팀 협업 대시보드",
+      "values": {
+        "sm": "4px",
+        "md": "6px",
+        "lg": "7px",
+        "xl": "8px",
+        "2xl": "10px",
+        "3xl": "14px",
+        "4xl": "18px",
+        "control": "8px",
+        "track": "12px"
+      }
+    },
+    {
+      "id": "soft",
+      "label": "부드러움",
+      "shortMetric": "12px",
+      "summary": "완전 알약형 대신 12px 스퀘어클 버튼과 20px 카드를 씁니다.",
+      "recommendedFor": "모던 웹앱, 생산성 도구, 친근한 비즈니스 제품",
+      "values": {
+        "sm": "5px",
+        "md": "8px",
+        "lg": "9px",
+        "xl": "10px",
+        "2xl": "14px",
+        "3xl": "20px",
+        "4xl": "24px",
+        "control": "12px",
+        "track": "16px"
+      }
+    },
+    {
+      "id": "pill",
+      "label": "알약",
+      "shortMetric": "24px",
+      "summary": "24px 카드와 9999px 알약형 컨트롤로 구성한 Cove 기본 시그니처입니다.",
+      "recommendedFor": "소비자 핀테크, 브랜드 쇼케이스, 온보딩 중심 서비스",
+      "values": {
+        "sm": "6px",
+        "md": "8px",
+        "lg": "10px",
+        "xl": "12px",
+        "2xl": "16px",
+        "3xl": "24px",
+        "4xl": "32px",
+        "control": "9999px",
+        "track": "26px"
+      }
+    }
+  ],
   "radii": [
     {
       "token": "--radius-sm",
-      "px": "6px",
-      "rem": "0.375rem",
+      "px": "0px~6px",
+      "rem": "var(--cove-radius-sm)",
       "usage": "체크박스와 작은 내부 칩"
     },
     {
       "token": "--radius-md",
-      "px": "8px",
-      "rem": "0.5rem",
+      "px": "0px~8px",
+      "rem": "var(--cove-radius-md)",
       "usage": "배지와 인라인 코드 조각"
     },
     {
       "token": "--radius-lg",
-      "px": "10px",
-      "rem": "0.625rem",
+      "px": "0px~10px",
+      "rem": "var(--cove-radius-lg)",
       "usage": "소형 항목과 보조 박스"
     },
     {
       "token": "--radius-xl",
-      "px": "12px",
-      "rem": "0.75rem",
+      "px": "0px~12px",
+      "rem": "var(--cove-radius-xl)",
       "usage": "입력창, 셀렉트, 드롭다운 메뉴 항목"
     },
     {
       "token": "--radius-2xl",
-      "px": "16px",
-      "rem": "1rem",
+      "px": "0px~16px",
+      "rem": "var(--cove-radius-2xl)",
       "usage": "카드 내부 블록, 팝오버, 툴팁"
     },
     {
       "token": "--radius-3xl",
-      "px": "24px",
-      "rem": "1.5rem",
+      "px": "0px~24px",
+      "rem": "var(--cove-radius-3xl)",
       "usage": "최상위 카드, 다이얼로그, 모달"
     },
     {
       "token": "--radius-4xl",
-      "px": "32px",
-      "rem": "2rem",
+      "px": "0px~32px",
+      "rem": "var(--cove-radius-4xl)",
       "usage": "대형 랜딩 쇼케이스 스테이지"
     },
     {
-      "token": "rounded-full",
-      "px": "9999px",
-      "rem": "9999px",
-      "usage": "버튼, 탭, 스위치 등 클릭 가능한 컨트롤 전용"
+      "token": "rounded-control",
+      "px": "0px~9999px",
+      "rem": "var(--cove-radius-control)",
+      "usage": "버튼, 탭, 토글 등 클릭 가능한 컨트롤 (5종 프리셋 연동)"
+    },
+    {
+      "token": "rounded-track",
+      "px": "0px~26px",
+      "rem": "var(--cove-radius-track)",
+      "usage": "세그먼트 탭, 메뉴바, 필터 바 외곽 트랙 (5종 프리셋 연동)"
     }
   ],
   "motion": {

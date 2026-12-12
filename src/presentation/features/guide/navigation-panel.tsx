@@ -155,7 +155,7 @@ export function NavigationPanel() {
           <div
             role="group"
             aria-label="탐색과 상태 분류 필터"
-            className="inline-flex flex-wrap items-center gap-1 rounded-full border border-border bg-secondary p-1"
+            className="inline-flex flex-wrap items-center gap-1 rounded-track border border-border bg-secondary p-1"
           >
             {categoryOptions.map((option) => {
               const active = category === option.id
@@ -166,7 +166,7 @@ export function NavigationPanel() {
                   onClick={() => setCategory(option.id)}
                   aria-pressed={active}
                   className={cn(
-                    "relative min-h-10 rounded-full px-3.5 text-sm font-medium transition-colors duration-200 outline-none focus-visible:ring-3 focus-visible:ring-ring/50",
+                    "relative min-h-10 rounded-control px-3.5 text-sm font-medium transition-colors duration-200 outline-none focus-visible:ring-3 focus-visible:ring-ring/50",
                     active ? "text-foreground" : "text-muted-foreground hover:text-foreground",
                   )}
                 >
@@ -174,7 +174,7 @@ export function NavigationPanel() {
                     <motion.span
                       layoutId="nav-category-pill"
                       transition={pillSpring}
-                      className="absolute inset-0 rounded-full border border-border bg-card"
+                      className="absolute inset-0 rounded-control border border-border bg-card"
                     />
                   )}
                   <span className="relative z-10">{option.label}</span>
@@ -515,7 +515,7 @@ export function NavigationPanel() {
                 <div
                   role="group"
                   aria-label="빈 화면 상태 유형 선택"
-                  className="inline-flex w-fit flex-wrap items-center gap-1 rounded-full border border-border bg-secondary p-1"
+                  className="inline-flex w-fit flex-wrap items-center gap-1 rounded-track border border-border bg-secondary p-1"
                 >
                   {emptyOptions.map((option) => {
                     const active = emptyVariant === option.id
@@ -526,7 +526,7 @@ export function NavigationPanel() {
                         onClick={() => setEmptyVariant(option.id)}
                         aria-pressed={active}
                         className={cn(
-                          "relative min-h-10 rounded-full px-3.5 text-sm font-medium transition-colors duration-150 outline-none focus-visible:ring-3 focus-visible:ring-ring/50",
+                          "relative min-h-10 rounded-control px-3.5 text-sm font-medium transition-colors duration-150 outline-none focus-visible:ring-3 focus-visible:ring-ring/50",
                           active ? "text-foreground" : "text-muted-foreground hover:text-foreground",
                         )}
                       >
@@ -534,7 +534,7 @@ export function NavigationPanel() {
                           <motion.span
                             layoutId="empty-variant-pill"
                             transition={pillSpring}
-                            className="absolute inset-0 rounded-full border border-border bg-card"
+                            className="absolute inset-0 rounded-control border border-border bg-card"
                           />
                         )}
                         <span className="relative z-10">{option.label}</span>

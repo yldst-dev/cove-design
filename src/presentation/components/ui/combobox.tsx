@@ -49,7 +49,7 @@ export function SearchableCombobox({
         />
         <ComboboxPrimitive.Trigger
           aria-label="목록 열기"
-          className="group/cb-trigger absolute top-1/2 right-1.5 flex size-8 -translate-y-1/2 items-center justify-center rounded-full text-muted-foreground transition-colors duration-150 hover:bg-secondary hover:text-foreground outline-none"
+          className="group/cb-trigger absolute top-1/2 right-1.5 flex size-8 -translate-y-1/2 items-center justify-center rounded-control text-muted-foreground transition-colors duration-150 hover:bg-secondary hover:text-foreground outline-none"
         >
           <ChevronDownIcon className="size-4 transition-transform duration-200 group-data-popup-open/cb-trigger:rotate-180" />
         </ComboboxPrimitive.Trigger>

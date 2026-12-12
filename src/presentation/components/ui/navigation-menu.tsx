@@ -31,7 +31,7 @@ function NavigationMenuList({ className, ...props }: NavigationMenuPrimitive.Lis
     <NavigationMenuPrimitive.List
       data-slot="navigation-menu-list"
       className={cn(
-        "inline-flex flex-wrap items-center gap-1 rounded-full border border-border bg-secondary p-1",
+        "inline-flex flex-wrap items-center gap-1 rounded-track border border-border bg-secondary p-1",
         className,
       )}
       {...props}
@@ -52,7 +52,7 @@ function NavigationMenuTrigger({
     <NavigationMenuPrimitive.Trigger
       data-slot="navigation-menu-trigger"
       className={cn(
-        "group/nav inline-flex min-h-10 items-center gap-1.5 rounded-full border border-transparent px-4 text-sm font-medium text-foreground transition-colors duration-150 outline-none hover:bg-card focus-visible:ring-3 focus-visible:ring-ring/50 data-popup-open:border-border data-popup-open:bg-card",
+        "group/nav inline-flex min-h-10 items-center gap-1.5 rounded-control border border-transparent px-4 text-sm font-medium text-foreground transition-colors duration-150 outline-none hover:bg-card focus-visible:ring-3 focus-visible:ring-ring/50 data-popup-open:border-border data-popup-open:bg-card",
         className,
       )}
       {...props}

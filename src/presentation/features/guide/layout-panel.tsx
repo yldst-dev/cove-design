@@ -122,7 +122,7 @@ export function LayoutPanel() {
           <div
             role="group"
             aria-label="확장 요소 분류 필터"
-            className="inline-flex flex-wrap items-center gap-1 rounded-full border border-border bg-secondary p-1"
+            className="inline-flex flex-wrap items-center gap-1 rounded-track border border-border bg-secondary p-1"
           >
             {categoryOptions.map((option) => {
               const active = category === option.id
@@ -133,7 +133,7 @@ export function LayoutPanel() {
                   onClick={() => setCategory(option.id)}
                   aria-pressed={active}
                   className={cn(
-                    "relative min-h-10 rounded-full px-3.5 text-sm font-medium transition-colors duration-200 outline-none focus-visible:ring-3 focus-visible:ring-ring/50",
+                    "relative min-h-10 rounded-control px-3.5 text-sm font-medium transition-colors duration-200 outline-none focus-visible:ring-3 focus-visible:ring-ring/50",
                     active ? "text-foreground" : "text-muted-foreground hover:text-foreground",
                   )}
                 >
@@ -141,7 +141,7 @@ export function LayoutPanel() {
                     <motion.span
                       layoutId="layout-category-pill"
                       transition={pillSpring}
-                      className="absolute inset-0 rounded-full border border-border bg-card"
+                      className="absolute inset-0 rounded-control border border-border bg-card"
                     />
                   )}
                   <span className="relative z-10">{option.label}</span>
@@ -448,7 +448,7 @@ export function LayoutPanel() {
                         render={
                           <button
                             type="button"
-                            className="inline-flex min-h-11 items-center gap-2.5 rounded-full border border-border bg-secondary px-3.5 text-sm font-medium text-foreground transition-colors duration-150 hover:bg-card outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
+                            className="inline-flex min-h-11 items-center gap-2.5 rounded-control border border-border bg-secondary px-3.5 text-sm font-medium text-foreground transition-colors duration-150 hover:bg-card outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
                           />
                         }
                       >

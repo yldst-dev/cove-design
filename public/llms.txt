@@ -1,8 +1,8 @@
 # Cove Design Guide
 
-> Shadowless flat matte OKLCH design system with concentric radii (24/16/12/full), 44px plump touch controls, Pretendard Variable typography, 62 Base UI and Motion primitives, Motion spring choreography, and 4-layer Clean Architecture.
+> Shadowless flat matte OKLCH design system with configurable concentric radii (sharp/compact/balanced/soft/pill), 44px plump touch controls, Pretendard Variable typography, 62 Base UI and Motion primitives, Motion spring choreography, and 4-layer Clean Architecture.
 
-Version: 1.4.0
+Version: 1.5.0
 Live Site: https://cove.design.yldst.com
 Repository: https://github.com/yldst-dev/cove-design
 Companion Audit Skill: https://github.com/yldst-dev/design-pro

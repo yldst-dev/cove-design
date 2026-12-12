@@ -19,12 +19,12 @@ Companion Gate: https://github.com/yldst-dev/design-pro
 - **Forbid patterns:** `backdrop-blur`, `backdrop-blur-sm`, `backdrop-blur-md`, `backdrop-blur-lg`
 - **Preferred patterns:** `bg-card`, `bg-popover`, `bg-foreground/45`
 
-### 3. 동심원 곡률과 카드 중첩 금지 (`concentric-radii`)
+### 3. 선택형 동심원 곡률 스케일과 카드 중첩 금지 (`concentric-radii`)
 - **Source:** `cove` | **Severity:** `recommended` | **Category:** `surface`
-- **Require:** 바깥 카드 24px, 내부 블록 16px, 입력창 12px로 동심원을 맞추고 단일 카드 안에서 공백과 구분선으로 나눕니다.
-- **Avoid:** 테두리가 있는 카드 안에 또 다른 카드를 중첩하거나 0px 직각 모서리를 쓰지 않습니다.
-- **Forbid patterns:** `rounded-none`, `nested Card inside Card`
-- **Preferred patterns:** `rounded-3xl`, `rounded-2xl`, `rounded-xl`, `rounded-md`
+- **Require:** 제품 성격에 맞춰 sharp(0px), compact(4px), balanced(8px), soft(12px), pill(24px) 5종 프리셋 중 하나를 --cove-radius-* 변수로 선택하고 바깥 카드와 내부 블록과 입력창의 동심원 비례를 유지합니다.
+- **Avoid:** 테두리가 있는 카드 안에 또 다른 카드를 중첩하거나, 한 화면에 서로 다른 임의 곡률 픽셀을 뒤섞지 않습니다.
+- **Forbid patterns:** `nested Card inside Card`, `ad-hoc mixed border-radius pixels outside --cove-radius-*`
+- **Preferred patterns:** `data-radius="sharp|compact|balanced|soft|pill"`, `--cove-radius-3xl / --cove-radius-2xl / --cove-radius-xl / --cove-radius-control / --cove-radius-track`
 
 ### 4. OKLCH 라이트 다크 단일 팔레트 (`oklch-dual-theme`)
 - **Source:** `cove` | **Severity:** `recommended` | **Category:** `surface`
@@ -98,10 +98,10 @@ Companion Gate: https://github.com/yldst-dev/design-pro
 
 ### 14. 44px 이상 도톰한 인터랙티브 컨트롤 (`plump-touch-controls`)
 - **Source:** `design-pro` | **Severity:** `error` | **Category:** `control`
-- **Require:** 버튼, 입력창, 탭, 토글 높이를 최소 44px로 맞추고 클릭 가능한 컨트롤에만 알약형 rounded-full을 씁니다.
-- **Avoid:** 높이가 눌린 얇은 탭이나 클릭되지 않는 상태 문구에 알약 테두리를 두르지 않습니다.
-- **Forbid patterns:** `group-data-horizontal/tabs:h-8`, `h-[calc(100%-1px)]`, `rounded-full on static badges`
-- **Preferred patterns:** `min-h-11`, `rounded-full on buttons/tabs/switches`
+- **Require:** 버튼, 입력창, 탭, 토글 높이를 최소 44px로 맞추고 클릭 가능한 컨트롤에는 선택한 프리셋과 연동되는 rounded-control과 rounded-track을 씁니다.
+- **Avoid:** 높이가 눌린 얇은 탭이나 클릭되지 않는 상태 문구에 버튼 곡률 테두리를 두르지 않습니다.
+- **Forbid patterns:** `group-data-horizontal/tabs:h-8`, `h-[calc(100%-1px)]`, `rounded-control on static badges`
+- **Preferred patterns:** `min-h-11`, `rounded-control on buttons/tabs/toggles`, `rounded-track on segmented tracks`
 
 ### 15. 브라우저 기본 위젯 전면 대체 (`zero-native-browser-ui`)
 - **Source:** `cove` | **Severity:** `error` | **Category:** `control`

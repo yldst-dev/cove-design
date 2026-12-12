@@ -117,7 +117,7 @@ export function NoticesPanel() {
               <div
                 role="group"
                 aria-label="알림 유형 필터"
-                className="inline-flex items-center gap-1 rounded-full border border-border bg-secondary p-1"
+                className="inline-flex items-center gap-1 rounded-track border border-border bg-secondary p-1"
               >
                 {toneFilterOptions.map((option) => {
                   const active = toneFilter === option.id
@@ -131,7 +131,7 @@ export function NoticesPanel() {
                       }}
                       aria-pressed={active}
                       className={cn(
-                        "relative min-h-10 rounded-full px-3.5 text-sm font-medium transition-colors duration-200 outline-none focus-visible:ring-3 focus-visible:ring-ring/50",
+                        "relative min-h-10 rounded-control px-3.5 text-sm font-medium transition-colors duration-200 outline-none focus-visible:ring-3 focus-visible:ring-ring/50",
                         active ? "text-foreground" : "text-muted-foreground hover:text-foreground",
                       )}
                     >
@@ -139,7 +139,7 @@ export function NoticesPanel() {
                         <motion.span
                           layoutId="notice-filter-pill"
                           transition={pillSpring}
-                          className="absolute inset-0 rounded-full border border-border bg-card"
+                          className="absolute inset-0 rounded-control border border-border bg-card"
                         />
                       )}
                       <span className="relative z-10">{option.label}</span>

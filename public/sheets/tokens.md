@@ -40,18 +40,31 @@ Live JSON: https://cove.design.yldst.com/design-tokens.json
 | `--input` | 입력 필드 외곽선 | `oklch(0.875 0.008 260)` | `oklch(0.34 0.012 260)` |
 | `--ring` | 키보드 포커스 링 강조색 | `oklch(0.54 0.16 258)` | `oklch(0.66 0.15 258)` |
 
-## 3. Concentric Radius Scale
+## 3. Configurable Concentric Radius Scale (5 Presets)
 
-| Token | Value | Usage |
-| --- | --- | --- |
-| `--radius-sm` | 6px (0.375rem) | 체크박스와 작은 내부 칩 |
-| `--radius-md` | 8px (0.5rem) | 배지와 인라인 코드 조각 |
-| `--radius-lg` | 10px (0.625rem) | 소형 항목과 보조 박스 |
-| `--radius-xl` | 12px (0.75rem) | 입력창, 셀렉트, 드롭다운 메뉴 항목 |
-| `--radius-2xl` | 16px (1rem) | 카드 내부 블록, 팝오버, 툴팁 |
-| `--radius-3xl` | 24px (1.5rem) | 최상위 카드, 다이얼로그, 모달 |
-| `--radius-4xl` | 32px (2rem) | 대형 랜딩 쇼케이스 스테이지 |
-| `rounded-full` | 9999px (9999px) | 버튼, 탭, 스위치 등 클릭 가능한 컨트롤 전용 |
+Select one preset on `<html data-radius="...">` (default: `pill`) or override `--cove-radius-*` variables in `:root`. Use `rounded-control` on clickable buttons/tabs/toggles and `rounded-track` on segmented pill tracks so switching presets updates containers and controls concentrically.
+
+| Preset | Label | Card (`3xl`) | Inner (`2xl`) | Input (`xl`) | Control (`control`) | Track (`track`) | Badge (`md`) | Recommended For |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `sharp` | 직각 (0px) | `0px` | `0px` | `0px` | `0px` | `0px` | `0px` | 금융 트레이딩, 개발자 도구, 에디토리얼 브랜드 |
+| `compact` | 단정 (4px) | `10px` | `8px` | `6px` | `6px` | `9px` | `4px` | B2B 어드민 콘솔, ERP, 개발자 대시보드, 문서 포털 |
+| `balanced` | 표준 (8px) | `14px` | `10px` | `8px` | `8px` | `12px` | `6px` | 범용 SaaS, CRM, 커머스 관리, 팀 협업 대시보드 |
+| `soft` | 부드러움 (12px) | `20px` | `14px` | `10px` | `12px` | `16px` | `8px` | 모던 웹앱, 생산성 도구, 친근한 비즈니스 제품 |
+| `pill` | 알약 (24px) | `24px` | `16px` | `12px` | `9999px` | `26px` | `8px` | 소비자 핀테크, 브랜드 쇼케이스, 온보딩 중심 서비스 |
+
+### Semantic Radius Roles
+
+| Token | Range | CSS Variable | Usage |
+| --- | --- | --- | --- |
+| `--radius-sm` | 0px~6px | `var(--cove-radius-sm)` | 체크박스와 작은 내부 칩 |
+| `--radius-md` | 0px~8px | `var(--cove-radius-md)` | 배지와 인라인 코드 조각 |
+| `--radius-lg` | 0px~10px | `var(--cove-radius-lg)` | 소형 항목과 보조 박스 |
+| `--radius-xl` | 0px~12px | `var(--cove-radius-xl)` | 입력창, 셀렉트, 드롭다운 메뉴 항목 |
+| `--radius-2xl` | 0px~16px | `var(--cove-radius-2xl)` | 카드 내부 블록, 팝오버, 툴팁 |
+| `--radius-3xl` | 0px~24px | `var(--cove-radius-3xl)` | 최상위 카드, 다이얼로그, 모달 |
+| `--radius-4xl` | 0px~32px | `var(--cove-radius-4xl)` | 대형 랜딩 쇼케이스 스테이지 |
+| `rounded-control` | 0px~9999px | `var(--cove-radius-control)` | 버튼, 탭, 토글 등 클릭 가능한 컨트롤 (5종 프리셋 연동) |
+| `rounded-track` | 0px~26px | `var(--cove-radius-track)` | 세그먼트 탭, 메뉴바, 필터 바 외곽 트랙 (5종 프리셋 연동) |
 
 ## 4. Typography & Touch Targets
 - Page title (`h1`): `30px` (`text-3xl`), `font-semibold`, `letter-spacing: -0.025em`
@@ -103,13 +116,15 @@ Live JSON: https://cove.design.yldst.com/design-tokens.json
   --color-card: var(--card);
   --color-foreground: var(--foreground);
   --color-background: var(--background);
-  --radius-sm: 0.375rem;
-  --radius-md: 0.5rem;
-  --radius-lg: 0.625rem;
-  --radius-xl: 0.75rem;
-  --radius-2xl: 1rem;
-  --radius-3xl: 1.5rem;
-  --radius-4xl: 2rem;
+  --radius-sm: var(--cove-radius-sm);
+  --radius-md: var(--cove-radius-md);
+  --radius-lg: var(--cove-radius-lg);
+  --radius-xl: var(--cove-radius-xl);
+  --radius-2xl: var(--cove-radius-2xl);
+  --radius-3xl: var(--cove-radius-3xl);
+  --radius-4xl: var(--cove-radius-4xl);
+  --radius-control: var(--cove-radius-control);
+  --radius-track: var(--cove-radius-track);
 }
 
 :root {
@@ -141,7 +156,16 @@ Live JSON: https://cove.design.yldst.com/design-tokens.json
   --border: oklch(0.898 0.007 260);
   --input: oklch(0.875 0.008 260);
   --ring: oklch(0.54 0.16 258);
-  --radius: 0.75rem;
+  --cove-radius-sm: 6px;
+  --cove-radius-md: 8px;
+  --cove-radius-lg: 10px;
+  --cove-radius-xl: 12px;
+  --cove-radius-2xl: 16px;
+  --cove-radius-3xl: 24px;
+  --cove-radius-4xl: 32px;
+  --cove-radius-control: 9999px;
+  --cove-radius-track: 26px;
+  --radius: var(--cove-radius-xl);
 }
 
 .dark {
@@ -173,6 +197,54 @@ Live JSON: https://cove.design.yldst.com/design-tokens.json
   --border: oklch(0.305 0.01 260);
   --input: oklch(0.34 0.012 260);
   --ring: oklch(0.66 0.15 258);
+}
+
+:root[data-radius="sharp"] {
+  --cove-radius-sm: 0px;
+  --cove-radius-md: 0px;
+  --cove-radius-lg: 0px;
+  --cove-radius-xl: 0px;
+  --cove-radius-2xl: 0px;
+  --cove-radius-3xl: 0px;
+  --cove-radius-4xl: 0px;
+  --cove-radius-control: 0px;
+  --cove-radius-track: 0px;
+}
+
+:root[data-radius="compact"] {
+  --cove-radius-sm: 3px;
+  --cove-radius-md: 4px;
+  --cove-radius-lg: 5px;
+  --cove-radius-xl: 6px;
+  --cove-radius-2xl: 8px;
+  --cove-radius-3xl: 10px;
+  --cove-radius-4xl: 12px;
+  --cove-radius-control: 6px;
+  --cove-radius-track: 9px;
+}
+
+:root[data-radius="balanced"] {
+  --cove-radius-sm: 4px;
+  --cove-radius-md: 6px;
+  --cove-radius-lg: 7px;
+  --cove-radius-xl: 8px;
+  --cove-radius-2xl: 10px;
+  --cove-radius-3xl: 14px;
+  --cove-radius-4xl: 18px;
+  --cove-radius-control: 8px;
+  --cove-radius-track: 12px;
+}
+
+:root[data-radius="soft"] {
+  --cove-radius-sm: 5px;
+  --cove-radius-md: 8px;
+  --cove-radius-lg: 9px;
+  --cove-radius-xl: 10px;
+  --cove-radius-2xl: 14px;
+  --cove-radius-3xl: 20px;
+  --cove-radius-4xl: 24px;
+  --cove-radius-control: 12px;
+  --cove-radius-track: 16px;
 }
 
 @layer base {

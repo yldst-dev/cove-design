@@ -162,7 +162,7 @@ export function AdminPanel({ onNavigate }: AdminPanelProps) {
               <div
                 role="group"
                 aria-label="조회 기간"
-                className="inline-flex items-center gap-0.5 rounded-full border border-border bg-secondary p-1"
+                className="inline-flex items-center gap-0.5 rounded-track border border-border bg-secondary p-1"
               >
                 {periodOptions.map((option) => {
                   const active = period === option.id
@@ -176,7 +176,7 @@ export function AdminPanel({ onNavigate }: AdminPanelProps) {
                       }}
                       aria-pressed={active}
                       className={cn(
-                        "metric-figure relative min-h-9 rounded-full px-3.5 text-sm font-medium transition-colors duration-200 outline-none focus-visible:ring-3 focus-visible:ring-ring/50",
+                        "metric-figure relative min-h-9 rounded-control px-3.5 text-sm font-medium transition-colors duration-200 outline-none focus-visible:ring-3 focus-visible:ring-ring/50",
                         active ? "text-foreground" : "text-muted-foreground hover:text-foreground",
                       )}
                     >
@@ -184,7 +184,7 @@ export function AdminPanel({ onNavigate }: AdminPanelProps) {
                         <motion.span
                           layoutId="admin-period-pill"
                           transition={pillSpring}
-                          className="absolute inset-0 rounded-full border border-border bg-card"
+                          className="absolute inset-0 rounded-control border border-border bg-card"
                         />
                       )}
                       <span className="relative z-10">{option.label}</span>

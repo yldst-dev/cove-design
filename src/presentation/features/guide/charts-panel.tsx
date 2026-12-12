@@ -149,7 +149,7 @@ export function ChartsPanel() {
           <div
             role="group"
             aria-label="차트 기간 선택"
-            className="inline-flex items-center gap-1 rounded-full border border-border bg-secondary p-1"
+            className="inline-flex items-center gap-1 rounded-track border border-border bg-secondary p-1"
           >
             {periodOptions.map((option) => {
               const active = period === option.id
@@ -160,7 +160,7 @@ export function ChartsPanel() {
                   onClick={() => setPeriod(option.id)}
                   aria-pressed={active}
                   className={cn(
-                    "relative min-h-10 rounded-full px-4 text-sm font-medium transition-colors duration-200 outline-none focus-visible:ring-3 focus-visible:ring-ring/50",
+                    "relative min-h-10 rounded-control px-4 text-sm font-medium transition-colors duration-200 outline-none focus-visible:ring-3 focus-visible:ring-ring/50",
                     active ? "text-foreground" : "text-muted-foreground hover:text-foreground",
                   )}
                 >
@@ -168,7 +168,7 @@ export function ChartsPanel() {
                     <motion.span
                       layoutId="charts-period-pill"
                       transition={pillSpring}
-                      className="absolute inset-0 rounded-full border border-border bg-card"
+                      className="absolute inset-0 rounded-control border border-border bg-card"
                     />
                   )}
                   <span className="relative z-10">{option.label}</span>
@@ -185,7 +185,7 @@ export function ChartsPanel() {
             <div
               role="group"
               aria-label="그래프 유형 필터"
-              className="inline-flex flex-wrap items-center gap-1 rounded-full border border-border bg-secondary p-1"
+              className="inline-flex flex-wrap items-center gap-1 rounded-track border border-border bg-secondary p-1"
             >
               {categoryOptions.map((option) => {
                 const active = category === option.id
@@ -196,7 +196,7 @@ export function ChartsPanel() {
                     onClick={() => setCategory(option.id)}
                     aria-pressed={active}
                     className={cn(
-                      "relative min-h-10 rounded-full px-3.5 text-sm font-medium transition-colors duration-200 outline-none focus-visible:ring-3 focus-visible:ring-ring/50",
+                      "relative min-h-10 rounded-control px-3.5 text-sm font-medium transition-colors duration-200 outline-none focus-visible:ring-3 focus-visible:ring-ring/50",
                       active ? "text-foreground" : "text-muted-foreground hover:text-foreground",
                     )}
                   >
@@ -204,7 +204,7 @@ export function ChartsPanel() {
                       <motion.span
                         layoutId="charts-category-pill"
                         transition={pillSpring}
-                        className="absolute inset-0 rounded-full border border-border bg-card"
+                        className="absolute inset-0 rounded-control border border-border bg-card"
                       />
                     )}
                     <span className="relative z-10">{option.label}</span>
@@ -223,7 +223,7 @@ export function ChartsPanel() {
                   type="button"
                   onClick={() => copyToken(swatch.token)}
                   aria-label={`${swatch.token} 변수 복사`}
-                  className="inline-flex min-h-10 items-center gap-2 rounded-full border border-border bg-card px-3 text-[13px] font-medium text-foreground transition-colors duration-150 hover:bg-secondary outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
+                  className="inline-flex min-h-10 items-center gap-2 rounded-control border border-border bg-card px-3 text-[13px] font-medium text-foreground transition-colors duration-150 hover:bg-secondary outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
                 >
                   {copied ? (
                     <CheckIcon className="size-3.5 text-foreground" />

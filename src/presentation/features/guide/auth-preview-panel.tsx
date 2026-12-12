@@ -90,7 +90,7 @@ export function AuthPreviewPanel() {
                 <motion.span
                   layoutId="auth-view-pill"
                   transition={pillSpring}
-                  className="absolute inset-0 rounded-full border border-border bg-card"
+                  className="absolute inset-0 rounded-control border border-border bg-card"
                 />
               )}
               <LogInIcon className="relative z-10 size-4" />
@@ -104,7 +104,7 @@ export function AuthPreviewPanel() {
                 <motion.span
                   layoutId="auth-view-pill"
                   transition={pillSpring}
-                  className="absolute inset-0 rounded-full border border-border bg-card"
+                  className="absolute inset-0 rounded-control border border-border bg-card"
                 />
               )}
               <ShieldCheckIcon className="relative z-10 size-4" />
@@ -118,7 +118,7 @@ export function AuthPreviewPanel() {
                 <motion.span
                   layoutId="auth-view-pill"
                   transition={pillSpring}
-                  className="absolute inset-0 rounded-full border border-border bg-card"
+                  className="absolute inset-0 rounded-control border border-border bg-card"
                 />
               )}
               <Link2Icon className="relative z-10 size-4" />
@@ -132,7 +132,7 @@ export function AuthPreviewPanel() {
                 <motion.span
                   layoutId="auth-view-pill"
                   transition={pillSpring}
-                  className="absolute inset-0 rounded-full border border-border bg-card"
+                  className="absolute inset-0 rounded-control border border-border bg-card"
                 />
               )}
               <LoaderCircleIcon
@@ -187,7 +187,7 @@ export function AuthPreviewPanel() {
                             type="button"
                             onClick={() => setShowPassword((prev) => !prev)}
                             aria-label={showPassword ? "비밀번호 숨기기" : "비밀번호 보기"}
-                            className="absolute top-1/2 right-1.5 flex size-8 -translate-y-1/2 items-center justify-center rounded-full text-muted-foreground transition-colors duration-200 hover:bg-secondary hover:text-foreground outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
+                            className="absolute top-1/2 right-1.5 flex size-8 -translate-y-1/2 items-center justify-center rounded-control text-muted-foreground transition-colors duration-200 hover:bg-secondary hover:text-foreground outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
                           >
                             {showPassword ? (
                               <EyeOffIcon className="size-4" />

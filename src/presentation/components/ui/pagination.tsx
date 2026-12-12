@@ -32,7 +32,7 @@ export function Pagination({
         disabled={safePage <= 1}
         aria-label="이전 페이지"
         onClick={() => onPageChange(safePage - 1)}
-        className="inline-flex min-h-11 items-center gap-1 rounded-full border border-border bg-card px-3.5 text-sm font-medium text-foreground transition-colors duration-150 hover:bg-secondary disabled:pointer-events-none disabled:opacity-45 outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
+        className="inline-flex min-h-11 items-center gap-1 rounded-control border border-border bg-card px-3.5 text-sm font-medium text-foreground transition-colors duration-150 hover:bg-secondary disabled:pointer-events-none disabled:opacity-45 outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
       >
         <ChevronLeftIcon className="size-4" />
         <span>이전</span>
@@ -58,7 +58,7 @@ export function Pagination({
                 aria-label={`${token}페이지`}
                 onClick={() => onPageChange(token)}
                 className={cn(
-                  "metric-figure inline-flex size-11 items-center justify-center rounded-full border text-sm font-medium transition-colors duration-150 outline-none focus-visible:ring-3 focus-visible:ring-ring/50",
+                  "metric-figure inline-flex size-11 items-center justify-center rounded-control border text-sm font-medium transition-colors duration-150 outline-none focus-visible:ring-3 focus-visible:ring-ring/50",
                   active
                     ? "border-primary bg-primary text-primary-foreground"
                     : "border-transparent bg-transparent text-foreground hover:border-border hover:bg-secondary",
@@ -76,7 +76,7 @@ export function Pagination({
         disabled={safePage >= safeTotal}
         aria-label="다음 페이지"
         onClick={() => onPageChange(safePage + 1)}
-        className="inline-flex min-h-11 items-center gap-1 rounded-full border border-border bg-card px-3.5 text-sm font-medium text-foreground transition-colors duration-150 hover:bg-secondary disabled:pointer-events-none disabled:opacity-45 outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
+        className="inline-flex min-h-11 items-center gap-1 rounded-control border border-border bg-card px-3.5 text-sm font-medium text-foreground transition-colors duration-150 hover:bg-secondary disabled:pointer-events-none disabled:opacity-45 outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
       >
         <span>다음</span>
         <ChevronRightIcon className="size-4" />

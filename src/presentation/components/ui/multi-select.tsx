@@ -126,7 +126,7 @@ export function MultiSelect({
               type="button"
               aria-label={`${item.label} 선택 해제`}
               onClick={() => onChange(toggleSelection(value, item.value))}
-              className="inline-flex min-h-9 items-center gap-1.5 rounded-full border border-border bg-secondary px-3 text-[13px] font-medium text-foreground transition-colors duration-150 hover:bg-card outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
+              className="inline-flex min-h-9 items-center gap-1.5 rounded-control border border-border bg-secondary px-3 text-[13px] font-medium text-foreground transition-colors duration-150 hover:bg-card outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
             >
               <span>{item.label}</span>
               <XIcon className="size-3.5 text-muted-foreground" />

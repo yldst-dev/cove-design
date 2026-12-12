@@ -158,7 +158,7 @@ export function LandingPanel() {
               <div
                 role="group"
                 aria-label="결제 주기"
-                className="inline-flex items-center gap-1 rounded-full border border-border bg-secondary p-1"
+                className="inline-flex items-center gap-1 rounded-track border border-border bg-secondary p-1"
               >
                 {billingOptions.map((option) => {
                   const active = billing === option.id
@@ -169,7 +169,7 @@ export function LandingPanel() {
                       onClick={() => setBilling(option.id)}
                       aria-pressed={active}
                       className={cn(
-                        "relative min-h-10 rounded-full px-4 text-sm font-medium transition-colors duration-200 outline-none focus-visible:ring-3 focus-visible:ring-ring/50",
+                        "relative min-h-10 rounded-control px-4 text-sm font-medium transition-colors duration-200 outline-none focus-visible:ring-3 focus-visible:ring-ring/50",
                         active ? "text-foreground" : "text-muted-foreground hover:text-foreground",
                       )}
                     >
@@ -177,7 +177,7 @@ export function LandingPanel() {
                         <motion.span
                           layoutId="billing-pill"
                           transition={pillSpring}
-                          className="absolute inset-0 rounded-full border border-border bg-card"
+                          className="absolute inset-0 rounded-control border border-border bg-card"
                         />
                       )}
                       <span className="relative z-10">{option.label}</span>

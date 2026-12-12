@@ -301,7 +301,7 @@ export function FormsPanel() {
                       type="button"
                       onClick={() => setShowPassword((prev) => !prev)}
                       aria-label={showPassword ? "비밀번호 숨기기" : "비밀번호 보기"}
-                      className="absolute top-1/2 right-1.5 flex size-8 -translate-y-1/2 items-center justify-center rounded-full text-muted-foreground transition-colors duration-200 hover:bg-secondary hover:text-foreground outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
+                      className="absolute top-1/2 right-1.5 flex size-8 -translate-y-1/2 items-center justify-center rounded-control text-muted-foreground transition-colors duration-200 hover:bg-secondary hover:text-foreground outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
                     >
                       {showPassword ? (
                         <EyeOffIcon className="size-4" />

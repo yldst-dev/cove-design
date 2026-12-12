@@ -175,7 +175,7 @@ export function ListPanel({ controller }: ListPanelProps) {
                     <motion.span
                       layoutId="keys-filter-pill"
                       transition={pillSpring}
-                      className="absolute inset-0 rounded-full border border-border bg-card"
+                      className="absolute inset-0 rounded-control border border-border bg-card"
                     />
                   )}
                   <CheckCircle2Icon className="relative z-10 size-4" />
@@ -192,7 +192,7 @@ export function ListPanel({ controller }: ListPanelProps) {
                     <motion.span
                       layoutId="keys-filter-pill"
                       transition={pillSpring}
-                      className="absolute inset-0 rounded-full border border-border bg-card"
+                      className="absolute inset-0 rounded-control border border-border bg-card"
                     />
                   )}
                   <BanIcon className="relative z-10 size-4" />

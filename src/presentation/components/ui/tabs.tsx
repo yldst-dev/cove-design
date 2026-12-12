@@ -19,7 +19,7 @@ const tabsListVariants = cva(
   {
     variants: {
       variant: {
-        default: "gap-1 rounded-full border border-border bg-secondary p-1.5",
+        default: "gap-1 rounded-track border border-border bg-secondary p-1.5",
         line: "gap-1 bg-transparent p-0",
       },
     },
@@ -49,7 +49,7 @@ function TabsTrigger({ className, ...props }: TabsPrimitive.Tab.Props) {
     <TabsPrimitive.Tab
       data-slot="tabs-trigger"
       className={cn(
-        "relative inline-flex min-h-11 flex-1 items-center justify-center gap-2 rounded-full border border-transparent px-5 py-2.5 text-sm font-medium whitespace-nowrap text-muted-foreground transition-colors duration-200 data-vertical:w-full data-vertical:justify-start hover:text-foreground focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+        "relative inline-flex min-h-11 flex-1 items-center justify-center gap-2 rounded-control border border-transparent px-5 py-2.5 text-sm font-medium whitespace-nowrap text-muted-foreground transition-colors duration-200 data-vertical:w-full data-vertical:justify-start hover:text-foreground focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
         "group-data-[variant=default]/tabs-list:data-active:border-border group-data-[variant=default]/tabs-list:data-active:bg-card group-data-[variant=default]/tabs-list:data-active:text-foreground",
         "group-data-[variant=line]/tabs-list:not-data-active:hover:bg-secondary/70 group-data-[variant=line]/tabs-list:data-active:border-border group-data-[variant=line]/tabs-list:data-active:bg-card group-data-[variant=line]/tabs-list:data-active:text-foreground",
         className,

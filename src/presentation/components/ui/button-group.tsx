@@ -11,7 +11,7 @@ function ButtonGroup({
       role="group"
       data-slot="button-group"
       className={cn(
-        "inline-flex items-stretch overflow-hidden rounded-full border border-border bg-card divide-x divide-border [&>button]:rounded-none [&>button]:border-0",
+        "inline-flex items-stretch overflow-hidden rounded-control border border-border bg-card divide-x divide-border [&>button]:rounded-none [&>button]:border-0",
         className,
       )}
       {...props}

@@ -18,6 +18,7 @@ import {
   COVE_VERSION,
   DESIGN_PRO_REPO_URL,
 } from "../src/domain/guide.ts"
+import { DEFAULT_RADIUS_PRESET, RADIUS_PRESETS } from "../src/domain/radius.ts"
 
 const rootDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..")
 const publicDir = path.join(rootDir, "public")
@@ -51,8 +52,11 @@ const RULE_AUTOMATION_DETAILS = {
   },
   "concentric-radii": {
     auditRuleId: "manual-triage",
-    forbidTokens: ["rounded-none", "nested Card inside Card"],
-    requireTokens: ["rounded-3xl", "rounded-2xl", "rounded-xl", "rounded-md"],
+    forbidTokens: ["nested Card inside Card", "ad-hoc mixed border-radius pixels outside --cove-radius-*"],
+    requireTokens: [
+      "data-radius=\"sharp|compact|balanced|soft|pill\"",
+      "--cove-radius-3xl / --cove-radius-2xl / --cove-radius-xl / --cove-radius-control / --cove-radius-track",
+    ],
   },
   "oklch-dual-theme": {
     auditRuleId: "manual-triage",
@@ -119,8 +123,8 @@ const RULE_AUTOMATION_DETAILS = {
   },
   "plump-touch-controls": {
     auditRuleId: "no-skinny-tabs",
-    forbidTokens: ["group-data-horizontal/tabs:h-8", "h-[calc(100%-1px)]", "rounded-full on static badges"],
-    requireTokens: ["min-h-11", "rounded-full on buttons/tabs/switches"],
+    forbidTokens: ["group-data-horizontal/tabs:h-8", "h-[calc(100%-1px)]", "rounded-control on static badges"],
+    requireTokens: ["min-h-11", "rounded-control on buttons/tabs/toggles", "rounded-track on segmented tracks"],
   },
   "zero-native-browser-ui": {
     auditRuleId: "manual-triage",
@@ -206,11 +210,22 @@ Live JSON: ${COVE_SITE_URL}/design-tokens.json
 | --- | --- | --- | --- |
 ${COVE_SEMANTIC_TOKENS.map((t) => `| \`${t.token}\` | ${t.role} | \`${t.light}\` | \`${t.dark}\` |`).join("\n")}
 
-## 3. Concentric Radius Scale
+## 3. Configurable Concentric Radius Scale (5 Presets)
 
-| Token | Value | Usage |
-| --- | --- | --- |
-${COVE_RADIUS_SCALE.map((r) => `| \`${r.token}\` | ${r.px} (${r.rem}) | ${r.usage} |`).join("\n")}
+Select one preset on \`<html data-radius="...">\` (default: \`${DEFAULT_RADIUS_PRESET}\`) or override \`--cove-radius-*\` variables in \`:root\`. Use \`rounded-control\` on clickable buttons/tabs/toggles and \`rounded-track\` on segmented pill tracks so switching presets updates containers and controls concentrically.
+
+| Preset | Label | Card (\`3xl\`) | Inner (\`2xl\`) | Input (\`xl\`) | Control (\`control\`) | Track (\`track\`) | Badge (\`md\`) | Recommended For |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+${RADIUS_PRESETS.map(
+  (p) =>
+    `| \`${p.id}\` | ${p.label} (${p.shortMetric}) | \`${p.values["3xl"]}\` | \`${p.values["2xl"]}\` | \`${p.values.xl}\` | \`${p.values.control}\` | \`${p.values.track}\` | \`${p.values.md}\` | ${p.recommendedFor} |`,
+).join("\n")}
+
+### Semantic Radius Roles
+
+| Token | Range | CSS Variable | Usage |
+| --- | --- | --- | --- |
+${COVE_RADIUS_SCALE.map((r) => `| \`${r.token}\` | ${r.px} | \`${r.rem}\` | ${r.usage} |`).join("\n")}
 
 ## 4. Typography & Touch Targets
 - Page title (\`h1\`): \`30px\` (\`text-3xl\`), \`font-semibold\`, \`letter-spacing: -0.025em\`
@@ -362,7 +377,7 @@ const architectureSheet = `# Cove Design Guide: 4-Layer Clean Architecture Sheet
 
 const llmsTxt = `# ${COVE_BRAND_NAME}
 
-> Shadowless flat matte OKLCH design system with concentric radii (24/16/12/full), 44px plump touch controls, Pretendard Variable typography, ${COVE_COMPONENT_CATALOG.length} Base UI and Motion primitives, Motion spring choreography, and 4-layer Clean Architecture.
+> Shadowless flat matte OKLCH design system with configurable concentric radii (sharp/compact/balanced/soft/pill), 44px plump touch controls, Pretendard Variable typography, ${COVE_COMPONENT_CATALOG.length} Base UI and Motion primitives, Motion spring choreography, and 4-layer Clean Architecture.
 
 Version: ${COVE_VERSION}
 Live Site: ${COVE_SITE_URL}
@@ -462,6 +477,8 @@ const designTokensJson = {
     borderWidthPx: 1,
   },
   colors: COVE_SEMANTIC_TOKENS,
+  defaultRadiusPreset: DEFAULT_RADIUS_PRESET,
+  radiusPresets: RADIUS_PRESETS,
   radii: COVE_RADIUS_SCALE,
   motion: {
     reducedMotionPolicy: "user",

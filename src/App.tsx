@@ -2,6 +2,7 @@ import {
   BarChart3Icon,
   BellRingIcon,
   BotIcon,
+  CheckIcon,
   Columns2Icon,
   CommandIcon,
   CompassIcon,
@@ -14,6 +15,7 @@ import {
   MoonIcon,
   SettingsIcon,
   SlidersHorizontalIcon,
+  SquareRoundCornerIcon,
   SunIcon,
   TextCursorInputIcon,
   UsersIcon,
@@ -23,9 +25,16 @@ import { AnimatePresence, LayoutGroup, MotionConfig, motion } from "motion/react
 import { Suspense, lazy, useEffect, useMemo, useState } from "react"
 
 import type { GuideTabId } from "@/domain/guide"
+import { RADIUS_PRESETS, getRadiusPreset } from "@/domain/radius"
 import type { ColorSchemeMode } from "@/domain/theme"
 import { Button } from "@/presentation/components/ui/button"
 import { CommandDialog, type CommandActionGroup } from "@/presentation/components/ui/command"
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/presentation/components/ui/dropdown-menu"
 import { Skeleton } from "@/presentation/components/ui/skeleton"
 import { Toaster } from "@/presentation/components/ui/sonner"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/presentation/components/ui/tabs"
@@ -35,6 +44,7 @@ import { useApiKeys } from "@/presentation/hooks/use-api-keys"
 import { useColorScheme } from "@/presentation/hooks/use-color-scheme"
 import { useGuideTab } from "@/presentation/hooks/use-guide-tab"
 import { useMediaQuery } from "@/presentation/hooks/use-media-query"
+import { useRadiusPreset } from "@/presentation/hooks/use-radius-preset"
 import { panelEase, pillSpring } from "@/presentation/lib/motion"
 import { cn } from "@/presentation/lib/utils"
 
@@ -122,10 +132,12 @@ function PanelFallback() {
 
 export default function App() {
   const { mode, resolved, setMode } = useColorScheme()
+  const { preset: radiusPreset, setPreset: setRadiusPreset } = useRadiusPreset()
   const { tab, selectTab } = useGuideTab()
   const apiKeys = useApiKeys()
   const wide = useMediaQuery("(min-width: 768px)")
   const [paletteOpen, setPaletteOpen] = useState(false)
+  const activeRadius = getRadiusPreset(radiusPreset)
 
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
@@ -170,6 +182,19 @@ export default function App() {
         })),
       },
       {
+        heading: "곡률 스케일",
+        items: RADIUS_PRESETS.map((item) => ({
+          id: `radius-${item.id}`,
+          label: `${item.label} 곡률 (${item.shortMetric}) 적용`,
+          hint: item.recommendedFor,
+          icon: SquareRoundCornerIcon,
+          onSelect: () => {
+            setRadiusPreset(item.id)
+            setPaletteOpen(false)
+          },
+        })),
+      },
+      {
         heading: "화면 테마",
         items: themeOptions.map((item) => ({
           id: `theme-${item.id}`,
@@ -186,7 +211,9 @@ export default function App() {
   )
 
   const renderPanel = (current: GuideTabId) => {
-    if (current === "tokens") return <TokensPanel />
+    if (current === "tokens") {
+      return <TokensPanel radiusPreset={radiusPreset} onRadiusChange={setRadiusPreset} />
+    }
     if (current === "controls") return <ControlsPanel />
     if (current === "layout") return <LayoutPanel />
     if (current === "navigation") return <NavigationPanel />
@@ -221,6 +248,44 @@ export default function App() {
               </div>
 
               <div className="flex shrink-0 items-center gap-2">
+                <DropdownMenu>
+                  <ActionTooltip content={`곡률: ${activeRadius.label} (${activeRadius.shortMetric})`} side="bottom">
+                    <DropdownMenuTrigger
+                      render={
+                        <Button
+                          type="button"
+                          variant="outline"
+                          size="icon"
+                          aria-label="곡률 스케일 선택"
+                          className="hidden sm:inline-flex"
+                        />
+                      }
+                    >
+                      <SquareRoundCornerIcon />
+                    </DropdownMenuTrigger>
+                  </ActionTooltip>
+                  <DropdownMenuContent align="end" className="min-w-48">
+                    {RADIUS_PRESETS.map((item) => {
+                      const active = item.id === radiusPreset
+                      return (
+                        <DropdownMenuItem
+                          key={item.id}
+                          onClick={() => setRadiusPreset(item.id)}
+                          className="justify-between"
+                        >
+                          <span className="flex items-center gap-2">
+                            <span>{item.label}</span>
+                            <span className="metric-figure text-[13px] text-muted-foreground">
+                              {item.shortMetric}
+                            </span>
+                          </span>
+                          {active && <CheckIcon className="size-4 text-foreground" />}
+                        </DropdownMenuItem>
+                      )
+                    })}
+                  </DropdownMenuContent>
+                </DropdownMenu>
+
                 <ActionTooltip content="빠른 이동 (⌘K)" side="bottom">
                   <Button
                     type="button"
@@ -238,7 +303,7 @@ export default function App() {
                   <div
                     role="group"
                     aria-label="화면 테마 선택"
-                    className="inline-flex items-center rounded-full border border-border bg-secondary p-1"
+                    className="inline-flex items-center rounded-track border border-border bg-secondary p-1"
                   >
                     {themeOptions.map(({ id, label, icon: Icon }) => {
                       const active = mode === id
@@ -250,7 +315,7 @@ export default function App() {
                             aria-label={label}
                             aria-pressed={active}
                             className={cn(
-                              "relative flex size-11 items-center justify-center rounded-full transition-colors duration-200 outline-none focus-visible:ring-3 focus-visible:ring-ring/50",
+                              "relative flex size-11 items-center justify-center rounded-control transition-colors duration-200 outline-none focus-visible:ring-3 focus-visible:ring-ring/50",
                               active
                                 ? "text-foreground"
                                 : "text-muted-foreground hover:text-foreground",
@@ -260,7 +325,7 @@ export default function App() {
                               <motion.span
                                 layoutId="theme-pill"
                                 transition={pillSpring}
-                                className="absolute inset-0 rounded-full border border-border bg-card"
+                                className="absolute inset-0 rounded-control border border-border bg-card"
                               />
                             )}
                             <Icon className="relative z-10 size-4" />
@@ -307,7 +372,7 @@ export default function App() {
                           <motion.span
                             layoutId="guide-nav-pill"
                             transition={pillSpring}
-                            className="absolute inset-0 rounded-full border border-border bg-card"
+                            className="absolute inset-0 rounded-control border border-border bg-card"
                           />
                         )}
                         <Icon className="relative z-10 size-4" />

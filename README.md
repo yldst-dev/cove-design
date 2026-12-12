@@ -1,6 +1,6 @@
 # Cove Design Guide
 
-**Cove Design Guide**는 그림자 없는 OKLCH 무광 표면, 동심원 곡률(24px / 16px / 12px / 알약형), 44px 이상 도톰한 터치 컨트롤, `Pretendard Variable` 비례 숫자 타이포그래피, `@base-ui/react` 프리미티브, `motion/react` 스프링 전환, 4계층 클린 아키텍처를 하나의 라이브 가이드와 AI 에이전트용 스펙으로 통합한 웹 디자인 시스템입니다.
+**Cove Design Guide**는 그림자 없는 OKLCH 무광 표면, 선택형 동심원 곡률 5종(`sharp` 0px / `compact` 4px / `balanced` 8px / `soft` 12px / `pill` 24px), 44px 이상 도톰한 터치 컨트롤, `Pretendard Variable` 비례 숫자 타이포그래피, `@base-ui/react` 프리미티브, `motion/react` 스프링 전환, 4계층 클린 아키텍처를 하나의 라이브 가이드와 AI 에이전트용 스펙으로 통합한 웹 디자인 시스템입니다.
 
 - 라이브 사이트: [https://cove.design.yldst.com](https://cove.design.yldst.com)
 - 에이전트 진입 인덱스: [https://cove.design.yldst.com/llms.txt](https://cove.design.yldst.com/llms.txt)
@@ -15,7 +15,7 @@
 | --- | --- | --- |
 | `/llms.txt` | Markdown | 전체 인덱스, 설치 명령, 빠른 실행 순서 |
 | `/llms-full.txt` | Markdown | 토큰·규칙·컴포넌트·패턴·아키텍처 단일 통합 문서 |
-| `/design-tokens.json` | JSON | 라이트·다크 OKLCH 28개 변수, 곡률 8단계, 타이포, 모션 수치 |
+| `/design-tokens.json` | JSON | 라이트·다크 OKLCH 28개 변수, 선택형 곡률 5종 프리셋, 타이포, 모션 수치 |
 | `/design-rules.json` | JSON | `design-pro` 14개 엄격 규칙과 Cove 시스템 기준 10개 |
 | `/components-catalog.json` | JSON | 62종 UI 프리미티브와 14개 페이지 패턴 카탈로그 |
 | `/sheets/tokens.md` | Markdown | OKLCH 팔레트와 CSS 변수 시트 |

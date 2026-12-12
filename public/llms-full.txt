@@ -1,4 +1,4 @@
-# Cove Design Guide — Full Specification (v1.4.0)
+# Cove Design Guide — Full Specification (v1.5.0)
 
 Live Site: https://cove.design.yldst.com
 GitHub Repository: https://github.com/yldst-dev/cove-design
@@ -48,18 +48,31 @@ Live JSON: https://cove.design.yldst.com/design-tokens.json
 | `--input` | 입력 필드 외곽선 | `oklch(0.875 0.008 260)` | `oklch(0.34 0.012 260)` |
 | `--ring` | 키보드 포커스 링 강조색 | `oklch(0.54 0.16 258)` | `oklch(0.66 0.15 258)` |
 
-## 3. Concentric Radius Scale
+## 3. Configurable Concentric Radius Scale (5 Presets)
 
-| Token | Value | Usage |
-| --- | --- | --- |
-| `--radius-sm` | 6px (0.375rem) | 체크박스와 작은 내부 칩 |
-| `--radius-md` | 8px (0.5rem) | 배지와 인라인 코드 조각 |
-| `--radius-lg` | 10px (0.625rem) | 소형 항목과 보조 박스 |
-| `--radius-xl` | 12px (0.75rem) | 입력창, 셀렉트, 드롭다운 메뉴 항목 |
-| `--radius-2xl` | 16px (1rem) | 카드 내부 블록, 팝오버, 툴팁 |
-| `--radius-3xl` | 24px (1.5rem) | 최상위 카드, 다이얼로그, 모달 |
-| `--radius-4xl` | 32px (2rem) | 대형 랜딩 쇼케이스 스테이지 |
-| `rounded-full` | 9999px (9999px) | 버튼, 탭, 스위치 등 클릭 가능한 컨트롤 전용 |
+Select one preset on `<html data-radius="...">` (default: `pill`) or override `--cove-radius-*` variables in `:root`. Use `rounded-control` on clickable buttons/tabs/toggles and `rounded-track` on segmented pill tracks so switching presets updates containers and controls concentrically.
+
+| Preset | Label | Card (`3xl`) | Inner (`2xl`) | Input (`xl`) | Control (`control`) | Track (`track`) | Badge (`md`) | Recommended For |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `sharp` | 직각 (0px) | `0px` | `0px` | `0px` | `0px` | `0px` | `0px` | 금융 트레이딩, 개발자 도구, 에디토리얼 브랜드 |
+| `compact` | 단정 (4px) | `10px` | `8px` | `6px` | `6px` | `9px` | `4px` | B2B 어드민 콘솔, ERP, 개발자 대시보드, 문서 포털 |
+| `balanced` | 표준 (8px) | `14px` | `10px` | `8px` | `8px` | `12px` | `6px` | 범용 SaaS, CRM, 커머스 관리, 팀 협업 대시보드 |
+| `soft` | 부드러움 (12px) | `20px` | `14px` | `10px` | `12px` | `16px` | `8px` | 모던 웹앱, 생산성 도구, 친근한 비즈니스 제품 |
+| `pill` | 알약 (24px) | `24px` | `16px` | `12px` | `9999px` | `26px` | `8px` | 소비자 핀테크, 브랜드 쇼케이스, 온보딩 중심 서비스 |
+
+### Semantic Radius Roles
+
+| Token | Range | CSS Variable | Usage |
+| --- | --- | --- | --- |
+| `--radius-sm` | 0px~6px | `var(--cove-radius-sm)` | 체크박스와 작은 내부 칩 |
+| `--radius-md` | 0px~8px | `var(--cove-radius-md)` | 배지와 인라인 코드 조각 |
+| `--radius-lg` | 0px~10px | `var(--cove-radius-lg)` | 소형 항목과 보조 박스 |
+| `--radius-xl` | 0px~12px | `var(--cove-radius-xl)` | 입력창, 셀렉트, 드롭다운 메뉴 항목 |
+| `--radius-2xl` | 0px~16px | `var(--cove-radius-2xl)` | 카드 내부 블록, 팝오버, 툴팁 |
+| `--radius-3xl` | 0px~24px | `var(--cove-radius-3xl)` | 최상위 카드, 다이얼로그, 모달 |
+| `--radius-4xl` | 0px~32px | `var(--cove-radius-4xl)` | 대형 랜딩 쇼케이스 스테이지 |
+| `rounded-control` | 0px~9999px | `var(--cove-radius-control)` | 버튼, 탭, 토글 등 클릭 가능한 컨트롤 (5종 프리셋 연동) |
+| `rounded-track` | 0px~26px | `var(--cove-radius-track)` | 세그먼트 탭, 메뉴바, 필터 바 외곽 트랙 (5종 프리셋 연동) |
 
 ## 4. Typography & Touch Targets
 - Page title (`h1`): `30px` (`text-3xl`), `font-semibold`, `letter-spacing: -0.025em`
@@ -111,13 +124,15 @@ Live JSON: https://cove.design.yldst.com/design-tokens.json
   --color-card: var(--card);
   --color-foreground: var(--foreground);
   --color-background: var(--background);
-  --radius-sm: 0.375rem;
-  --radius-md: 0.5rem;
-  --radius-lg: 0.625rem;
-  --radius-xl: 0.75rem;
-  --radius-2xl: 1rem;
-  --radius-3xl: 1.5rem;
-  --radius-4xl: 2rem;
+  --radius-sm: var(--cove-radius-sm);
+  --radius-md: var(--cove-radius-md);
+  --radius-lg: var(--cove-radius-lg);
+  --radius-xl: var(--cove-radius-xl);
+  --radius-2xl: var(--cove-radius-2xl);
+  --radius-3xl: var(--cove-radius-3xl);
+  --radius-4xl: var(--cove-radius-4xl);
+  --radius-control: var(--cove-radius-control);
+  --radius-track: var(--cove-radius-track);
 }
 
 :root {
@@ -149,7 +164,16 @@ Live JSON: https://cove.design.yldst.com/design-tokens.json
   --border: oklch(0.898 0.007 260);
   --input: oklch(0.875 0.008 260);
   --ring: oklch(0.54 0.16 258);
-  --radius: 0.75rem;
+  --cove-radius-sm: 6px;
+  --cove-radius-md: 8px;
+  --cove-radius-lg: 10px;
+  --cove-radius-xl: 12px;
+  --cove-radius-2xl: 16px;
+  --cove-radius-3xl: 24px;
+  --cove-radius-4xl: 32px;
+  --cove-radius-control: 9999px;
+  --cove-radius-track: 26px;
+  --radius: var(--cove-radius-xl);
 }
 
 .dark {
@@ -181,6 +205,54 @@ Live JSON: https://cove.design.yldst.com/design-tokens.json
   --border: oklch(0.305 0.01 260);
   --input: oklch(0.34 0.012 260);
   --ring: oklch(0.66 0.15 258);
+}
+
+:root[data-radius="sharp"] {
+  --cove-radius-sm: 0px;
+  --cove-radius-md: 0px;
+  --cove-radius-lg: 0px;
+  --cove-radius-xl: 0px;
+  --cove-radius-2xl: 0px;
+  --cove-radius-3xl: 0px;
+  --cove-radius-4xl: 0px;
+  --cove-radius-control: 0px;
+  --cove-radius-track: 0px;
+}
+
+:root[data-radius="compact"] {
+  --cove-radius-sm: 3px;
+  --cove-radius-md: 4px;
+  --cove-radius-lg: 5px;
+  --cove-radius-xl: 6px;
+  --cove-radius-2xl: 8px;
+  --cove-radius-3xl: 10px;
+  --cove-radius-4xl: 12px;
+  --cove-radius-control: 6px;
+  --cove-radius-track: 9px;
+}
+
+:root[data-radius="balanced"] {
+  --cove-radius-sm: 4px;
+  --cove-radius-md: 6px;
+  --cove-radius-lg: 7px;
+  --cove-radius-xl: 8px;
+  --cove-radius-2xl: 10px;
+  --cove-radius-3xl: 14px;
+  --cove-radius-4xl: 18px;
+  --cove-radius-control: 8px;
+  --cove-radius-track: 12px;
+}
+
+:root[data-radius="soft"] {
+  --cove-radius-sm: 5px;
+  --cove-radius-md: 8px;
+  --cove-radius-lg: 9px;
+  --cove-radius-xl: 10px;
+  --cove-radius-2xl: 14px;
+  --cove-radius-3xl: 20px;
+  --cove-radius-4xl: 24px;
+  --cove-radius-control: 12px;
+  --cove-radius-track: 16px;
 }
 
 @layer base {
@@ -276,12 +348,12 @@ Companion Gate: https://github.com/yldst-dev/design-pro
 - **Forbid patterns:** `backdrop-blur`, `backdrop-blur-sm`, `backdrop-blur-md`, `backdrop-blur-lg`
 - **Preferred patterns:** `bg-card`, `bg-popover`, `bg-foreground/45`
 
-### 3. 동심원 곡률과 카드 중첩 금지 (`concentric-radii`)
+### 3. 선택형 동심원 곡률 스케일과 카드 중첩 금지 (`concentric-radii`)
 - **Source:** `cove` | **Severity:** `recommended` | **Category:** `surface`
-- **Require:** 바깥 카드 24px, 내부 블록 16px, 입력창 12px로 동심원을 맞추고 단일 카드 안에서 공백과 구분선으로 나눕니다.
-- **Avoid:** 테두리가 있는 카드 안에 또 다른 카드를 중첩하거나 0px 직각 모서리를 쓰지 않습니다.
-- **Forbid patterns:** `rounded-none`, `nested Card inside Card`
-- **Preferred patterns:** `rounded-3xl`, `rounded-2xl`, `rounded-xl`, `rounded-md`
+- **Require:** 제품 성격에 맞춰 sharp(0px), compact(4px), balanced(8px), soft(12px), pill(24px) 5종 프리셋 중 하나를 --cove-radius-* 변수로 선택하고 바깥 카드와 내부 블록과 입력창의 동심원 비례를 유지합니다.
+- **Avoid:** 테두리가 있는 카드 안에 또 다른 카드를 중첩하거나, 한 화면에 서로 다른 임의 곡률 픽셀을 뒤섞지 않습니다.
+- **Forbid patterns:** `nested Card inside Card`, `ad-hoc mixed border-radius pixels outside --cove-radius-*`
+- **Preferred patterns:** `data-radius="sharp|compact|balanced|soft|pill"`, `--cove-radius-3xl / --cove-radius-2xl / --cove-radius-xl / --cove-radius-control / --cove-radius-track`
 
 ### 4. OKLCH 라이트 다크 단일 팔레트 (`oklch-dual-theme`)
 - **Source:** `cove` | **Severity:** `recommended` | **Category:** `surface`
@@ -355,10 +427,10 @@ Companion Gate: https://github.com/yldst-dev/design-pro
 
 ### 14. 44px 이상 도톰한 인터랙티브 컨트롤 (`plump-touch-controls`)
 - **Source:** `design-pro` | **Severity:** `error` | **Category:** `control`
-- **Require:** 버튼, 입력창, 탭, 토글 높이를 최소 44px로 맞추고 클릭 가능한 컨트롤에만 알약형 rounded-full을 씁니다.
-- **Avoid:** 높이가 눌린 얇은 탭이나 클릭되지 않는 상태 문구에 알약 테두리를 두르지 않습니다.
-- **Forbid patterns:** `group-data-horizontal/tabs:h-8`, `h-[calc(100%-1px)]`, `rounded-full on static badges`
-- **Preferred patterns:** `min-h-11`, `rounded-full on buttons/tabs/switches`
+- **Require:** 버튼, 입력창, 탭, 토글 높이를 최소 44px로 맞추고 클릭 가능한 컨트롤에는 선택한 프리셋과 연동되는 rounded-control과 rounded-track을 씁니다.
+- **Avoid:** 높이가 눌린 얇은 탭이나 클릭되지 않는 상태 문구에 버튼 곡률 테두리를 두르지 않습니다.
+- **Forbid patterns:** `group-data-horizontal/tabs:h-8`, `h-[calc(100%-1px)]`, `rounded-control on static badges`
+- **Preferred patterns:** `min-h-11`, `rounded-control on buttons/tabs/toggles`, `rounded-track on segmented tracks`
 
 ### 15. 브라우저 기본 위젯 전면 대체 (`zero-native-browser-ui`)
 - **Source:** `cove` | **Severity:** `error` | **Category:** `control`
@@ -716,14 +788,14 @@ name: cove-design
 description: >-
   Design, build, extend, and audit web interfaces following Cove Design Guide
   (https://cove.design.yldst.com): 100% shadowless flat matte OKLCH light/dark surfaces,
-  concentric squircle radii (24px/16px/12px/full), 44px plump interactive controls,
-  Pretendard Variable with tight proportional numerals, Base UI primitives replacing all
-  native browser widgets, Motion spring choreography, 4-layer Clean Architecture, and
-  mandatory design-pro audit verification. Use when creating or upgrading web apps,
-  CRM tables, admin consoles, SaaS landing pages, forms, auth/OTP flows, or design
-  systems grounded in Cove Design Guide and its live agent sheets.
+  configurable concentric radius presets (sharp 0px / compact 4px / balanced 8px / soft 12px / pill 24px),
+  44px plump interactive controls, Pretendard Variable with tight proportional numerals,
+  Base UI primitives replacing all native browser widgets, Motion spring choreography,
+  4-layer Clean Architecture, and mandatory design-pro audit verification. Use when creating
+  or upgrading web apps, CRM tables, admin consoles, SaaS landing pages, forms, auth/OTP flows,
+  or design systems grounded in Cove Design Guide and its live agent sheets.
 metadata:
-  version: "1.4.0"
+  version: "1.5.0"
   license: MIT
   site_url: https://cove.design.yldst.com
   repo_url: https://github.com/yldst-dev/cove-design
@@ -793,8 +865,8 @@ Never copy demo brand text or placeholder rows verbatim into a target product. I
 
 ### Non-Negotiable Invariants
 1. **100% Shadowless Flat Matte Surfaces:** Zero drop shadows (`shadow-*`, `drop-shadow`, `box-shadow`), zero `backdrop-blur`, zero glossy gradients. Separate depth strictly through OKLCH luminance contrast (`--background` -> `--card` -> `--secondary`) and `1px` `--border` hairlines.
-2. **Concentric Squircle Radii:** Outer cards/dialogs `rounded-3xl` (`24px`), inner panels `rounded-2xl` (`16px`), inputs/selects/menu items `rounded-xl` (`12px`), non-interactive badges `rounded-md` (`8px`), and `rounded-full` strictly on interactive controls (buttons, tabs, switches). Zero nested bordered cards.
-3. **44px Plump Touch Controls:** Every button, input, select trigger, segmented tab trigger, and icon action meets `min-h-11` (`44px`) or `size-11`. Never apply skinny `h-8` tab height locks.
+2. **Configurable Concentric Radii (Never Force Pill-Only):** Choose the radius preset that fits the target product (`sharp`, `compact`, `balanced`, `soft`, or `pill`) via `<html data-radius="...">` or `--cove-radius-*` CSS variables. Keep concentric nesting (`3xl` outer cards/dialogs >= `2xl` inner blocks >= `xl` inputs >= `md` static badges) and use `rounded-control` on clickable buttons/tabs/toggles and `rounded-track` on segmented bars so every control follows the chosen preset automatically. Zero nested bordered cards.
+3. **44px Plump Touch Controls:** Every button, input, select trigger, segmented tab trigger, and icon action meets `min-h-11` (`44px`) or `size-11` regardless of the selected radius preset. Never apply skinny `h-8` tab height locks.
 4. **Typography, Readable Prose & Tight Numerals:** Use `Pretendard Variable` with `word-break: keep-all`. Keep Q&A questions at `16px` (`text-base`) and explanatory prose (`AccordionContent`, `Alert`, `CardDescription`, `DialogDescription`, `AlertDialogDescription`, `FieldDescription`, `Toaster`) at `15px` (`text-[15px]`) with relaxed leading, and cap text-heavy lists to `2~3` visible items by default (`DEFAULT_VISIBLE_TEXT_ITEMS = 3`) behind an expand/collapse toggle. Zero monospace fonts outside genuine code blocks. Zero Tailwind `tracking-*` classes in JSX; keep optical tracking in global CSS (`h1, h2, h3` at `-0.025em`, `.metric-figure` at `-0.035em`). Use `proportional-nums` outside multi-row aligned data tables and compact slash ratios (`1/4`).
 5. **Zero Native Browser Widgets:** Never expose native HTML `title` tooltips, `<select>`, `<input type="date">`, `window.alert`, or `window.confirm`. Use `@base-ui/react` primitives (`ActionTooltip`, `Select`, `SearchableCombobox`, `DatePicker`, `AlertDialog`, `Dialog`, `Checkbox`, `RadioGroup`, `Switch`, `Slider`, `OtpInput`).
 6. **Natural Plain Korean Copy:** Zero middot separators (`·`, `•`), zero ALL-CAPS eyebrow kickers or `01/02` decorative ordinals, zero UI emojis, and plain everyday Korean copy understandable in one read.
@@ -806,7 +878,22 @@ Never copy demo brand text or placeholder rows verbatim into a target product. I
    - Animated charts (`BarChart`, `CurveChart`, `PolygonChart`, `DonutChart`, `HorizontalBarChart`, `StackedBarChart`): Use matte OKLCH `--chart-1`..`--chart-4` tokens with zero SVG gradients or drop shadows, pure domain geometry (`src/domain/charts.ts`: monotone cubic spline, polar polygon, donut arc segments, stacked column normalization), stable slot keys (`key={index}`), `requestAnimationFrame` mount gate, and `chartBarSpring` (`stiffness: 260, damping: 26, mass: 0.9`) morphing across period switches (`7일`/`30일`/`90일`).
    - Semantic notice & toast colors (`Toaster` & `Alert`): Differentiate popup messages and inline alerts strictly by severity using shadowless matte OKLCH tokens — informational (`toast.info`/`toast.success`/`Alert default`) uses neutral `--popover`/`--popover-foreground`/`--border`, warning (`toast.warning`/`Alert warning`) uses warm yellow `--warning-surface`/`--warning-foreground`/`--warning-stroke`, and danger (`toast.error`/`Alert destructive`) uses crimson red `--danger-surface`/`--danger-foreground`/`--danger-stroke`. Avoid naming custom tokens `--warning-border` so Sonner's `--warning-border` variable never self-cycles.
 
+### Choosing & Adjusting the Radius Scale (`data-radius`)
+Do not lock every project to `pill` (`24px` cards + `9999px` capsules). Pick the preset matching the user's request or product domain (or let the user select one), and apply it cleanly with `<html data-radius="<preset>">` or custom `--cove-radius-*` tokens in `:root`:
+
+| Preset | Korean Label | Card (`3xl`) | Inner (`2xl`) | Input (`xl`) | Control (`control`) | Track (`track`) | Best Fit |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `sharp` | 직각 (`0px`) | `0px` | `0px` | `0px` | `0px` | `0px` | Trading terminals, developer tools, editorial/brutalist brands |
+| `compact` | 단정 (`4px`) | `10px` | `8px` | `6px` | `6px` | `9px` | High-density B2B admin consoles, ERP, developer portals |
+| `balanced` | 표준 (`8px`) | `14px` | `10px` | `8px` | `8px` | `12px` | General SaaS, CRM, e-commerce backoffice (classic shadcn feel) |
+| `soft` | 부드러움 (`12px`) | `20px` | `14px` | `10px` | `12px` | `16px` | Modern productivity web apps without full capsule pills |
+| `pill` *(default)* | 알약 (`24px`) | `24px` | `16px` | `12px` | `9999px` | `26px` | Consumer fintech, brand showcases, Cove signature look |
+
+- Custom intermediate scales are also supported: override `--cove-radius-sm` through `--cove-radius-4xl`, `--cove-radius-control`, and `--cove-radius-track` on `:root` while preserving `3xl >= 2xl >= xl >= md >= sm` concentricity.
+- Keep genuinely circular indicators (`Switch`, `RadioGroup`, `Slider` thumb, `Progress` bar, chart legend dots, `Timeline` nodes) `rounded-full`; use `rounded-control` and `rounded-track` on interactive buttons, tabs, toggles, chips, and segmented bars.
+
 ### Safe Adaptation Axes
+- **Radius scale:** Choose any of the 5 presets (`sharp`, `compact`, `balanced`, `soft`, `pill`) or define a concentric `--cove-radius-*` scale matching the brand.
 - **Brand accent:** Keep neutral 260-hue matte light/dark tokens as the foundation, or tune `--ring` and `--primary` slightly to match a client brand while keeping WCAG AA contrast (`>= 4.5:1`).
 - **Page composition:** Combine blueprints from [references/patterns.md](./references/patterns.md) (CRM pipeline table + right drawer sheet, admin quota console + animated bar chart + audit log, SaaS landing + `1:1.12:1` asymmetric pricing grid, auth + 6-digit OTP + 1.8s CSS shimmer skeleton).
 - **Motion:** Reuse `pillSpring` (`stiffness: 460, damping: 34, mass: 0.85`), `panelEase` (`0.22s, [0.22, 1, 0.36, 1]`), `sheetEase` (`0.3s, [0.22, 1, 0.36, 1]`), `chartBarSpring` (`stiffness: 260, damping: 26, mass: 0.9`), CSS `.skeleton-shimmer`, and wrap the app in `<MotionConfig reducedMotion="user">`.

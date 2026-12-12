@@ -178,7 +178,7 @@ export function SettingsPanel() {
           <div
             role="tablist"
             aria-label="설정 분류"
-            className="grid w-full grid-cols-4 items-center gap-1 rounded-full border border-border bg-secondary p-1 sm:inline-flex sm:w-fit"
+            className="grid w-full grid-cols-4 items-center gap-1 rounded-track border border-border bg-secondary p-1 sm:inline-flex sm:w-fit"
           >
             {settingsTabs.map((item) => {
               const Icon = item.icon
@@ -191,7 +191,7 @@ export function SettingsPanel() {
                   aria-selected={active}
                   onClick={() => setActiveTab(item.id)}
                   className={cn(
-                    "relative inline-flex min-h-10 items-center justify-center gap-1.5 rounded-full px-2 text-[13px] font-medium whitespace-nowrap transition-colors duration-200 outline-none focus-visible:ring-3 focus-visible:ring-ring/50 sm:gap-2 sm:px-4 sm:text-sm",
+                    "relative inline-flex min-h-10 items-center justify-center gap-1.5 rounded-control px-2 text-[13px] font-medium whitespace-nowrap transition-colors duration-200 outline-none focus-visible:ring-3 focus-visible:ring-ring/50 sm:gap-2 sm:px-4 sm:text-sm",
                     active ? "text-foreground" : "text-muted-foreground hover:text-foreground",
                   )}
                 >
@@ -199,7 +199,7 @@ export function SettingsPanel() {
                     <motion.span
                       layoutId="settings-tab-pill"
                       transition={pillSpring}
-                      className="absolute inset-0 rounded-full border border-border bg-card"
+                      className="absolute inset-0 rounded-control border border-border bg-card"
                     />
                   )}
                   <Icon className="relative z-10 size-4" />

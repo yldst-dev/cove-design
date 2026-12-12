@@ -43,7 +43,7 @@ export function CodePreview({
             <div
               role="group"
               aria-label={`${title} 보기 전환`}
-              className="inline-flex items-center gap-1 rounded-full border border-border bg-secondary p-1"
+              className="inline-flex items-center gap-1 rounded-track border border-border bg-secondary p-1"
             >
               {(
                 [
@@ -60,7 +60,7 @@ export function CodePreview({
                     onClick={() => setMode(option.id)}
                     aria-pressed={active}
                     className={cn(
-                      "relative inline-flex min-h-9 items-center gap-1.5 rounded-full px-3 text-[13px] font-medium transition-colors duration-150 outline-none focus-visible:ring-3 focus-visible:ring-ring/50",
+                      "relative inline-flex min-h-9 items-center gap-1.5 rounded-control px-3 text-[13px] font-medium transition-colors duration-150 outline-none focus-visible:ring-3 focus-visible:ring-ring/50",
                       active ? "text-foreground" : "text-muted-foreground hover:text-foreground",
                     )}
                   >
@@ -68,7 +68,7 @@ export function CodePreview({
                       <motion.span
                         layoutId={`code-preview-pill-${groupId}`}
                         transition={pillSpring}
-                        className="absolute inset-0 rounded-full border border-border bg-card"
+                        className="absolute inset-0 rounded-control border border-border bg-card"
                       />
                     )}
                     <TabIcon className="relative z-10 size-3.5" />

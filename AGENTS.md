@@ -34,7 +34,7 @@ UI를 추가하거나 수정할 때는 `cove-design` 시트와 `design-pro` 기�
 
 1. **100% 무그림자 무광 표면:** `shadow-*`, `drop-shadow`, `box-shadow`, `backdrop-blur`, 장식 그라데이션을 금지합니다. 명도 대비와 `1px` 실선 경계로만 계층을 나눕니다.
 2. **OKLCH 라이트·다크 토큰:** 기본 중립 팔레트(Hue 260)와 시맨틱 알림 토큰(`--warning-surface/foreground/stroke`, `--danger-surface/foreground/stroke`)을 `src/index.css` 변수로만 참조합니다.
-3. **동심원 곡률과 44px 터치 컨트롤:** 카드·모달 `rounded-3xl`(24px), 내부 블록 `rounded-2xl`(16px), 입력창·메뉴 항목 `rounded-xl`(12px), 비클릭 배지 `rounded-md`(8px), 클릭 가능한 컨트롤(버튼·탭·스위치)만 `rounded-full`과 `min-h-11`(44px) 이상을 적용합니다. 카드 안에 테두리 카드를 중첩하지 않습니다.
+3. **선택형 동심원 곡률과 44px 터치 컨트롤:** 곡률은 5종 프리셋(`sharp` 0px, `compact` 4px, `balanced` 8px, `soft` 12px, `pill` 24px 기본)을 `data-radius`와 `--cove-radius-*` 변수로 조절합니다. 클릭 가능한 컨트롤(버튼·탭·토글·칩)은 `rounded-control`과 `min-h-11`(44px), 세그먼트 외곽 트랙은 `rounded-track`을 사용하고 카드 안에 테두리 카드를 중첩하지 않습니다.
 4. **타이포그래피와 카피:** `Pretendard Variable`과 `word-break: keep-all`을 사용합니다. 코드 블록 외 고정폭 글꼴, JSX `tracking-*`, 중간점 구분자, 장식 영문 키커, 표 외 `tabular-nums`, 번역투·전문어를 배제하고 `.metric-figure` 비례 숫자와 일상 한국어를 사용합니다.
 5. **브라우저 기본 위젯 금지:** HTML `title` 툴팁, 기본 `<select>`, `<input type="date">`, `window.alert`/`confirm`을 노출하지 않고 `src/presentation/components/ui/`의 `@base-ui/react` 래퍼를 사용합니다.
 6. **주요 구현 함정 방지:**

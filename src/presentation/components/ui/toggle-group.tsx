@@ -11,7 +11,7 @@ function ToggleGroup<Value extends string>({
     <ToggleGroupPrimitive
       data-slot="toggle-group"
       className={cn(
-        "inline-flex flex-wrap items-center gap-1 rounded-full border border-border bg-secondary p-1",
+        "inline-flex flex-wrap items-center gap-1 rounded-track border border-border bg-secondary p-1",
         className,
       )}
       {...props}
@@ -24,7 +24,7 @@ function Toggle({ className, ...props }: TogglePrimitive.Props) {
     <TogglePrimitive
       data-slot="toggle"
       className={cn(
-        "inline-flex min-h-10 items-center justify-center gap-1.5 rounded-full border border-transparent px-3.5 text-sm font-medium text-muted-foreground transition-colors duration-150 outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 data-pressed:border-border data-pressed:bg-card data-pressed:text-foreground disabled:pointer-events-none disabled:opacity-45 [&_svg]:size-4",
+        "inline-flex min-h-10 items-center justify-center gap-1.5 rounded-control border border-transparent px-3.5 text-sm font-medium text-muted-foreground transition-colors duration-150 outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 data-pressed:border-border data-pressed:bg-card data-pressed:text-foreground disabled:pointer-events-none disabled:opacity-45 [&_svg]:size-4",
         className,
       )}
       {...props}

@@ -1,5 +1,6 @@
 import { createApiKeyService } from "@/application/api-key-service"
 import {
+  createRadiusPreferenceService,
   createTabPreferenceService,
   createThemePreferenceService,
 } from "@/application/preferences-service"
@@ -13,6 +14,7 @@ export const appServices = {
     clock: systemClock,
   }),
   themePreference: createThemePreferenceService(createBrowserStorage("local")),
+  radiusPreference: createRadiusPreferenceService(createBrowserStorage("local")),
   tabPreference: createTabPreferenceService(createBrowserStorage("session")),
   clipboard: browserClipboard,
 } as const
