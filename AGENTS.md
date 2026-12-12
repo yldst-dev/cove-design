@@ -17,7 +17,8 @@ Cove Design Guide (`cove-design`) 저장소의 관리 기준과 커밋, 푸시, 
 | `src/infrastructure/` | 브라우저 저장소, 클립보드, Web Crypto 어댑터, DI 컨테이너 | `presentation/` 임포트 금지 |
 | `src/presentation/` | 62종 UI 프리미티브(`components/ui/`), 모션 프리셋(`lib/motion.ts`), 14개 가이드 패널(`features/guide/`) | `src/App.tsx`에서 `TokensPanel` 외 패널은 `React.lazy`로 코드 스플리팅 유지 |
 | `scripts/generate-agent-specs.mjs` | 에이전트 스펙 및 스킬 시트 단일 생성기 | `src/domain/*`, `src/index.css`, `src/presentation/lib/motion.ts`, `skills/cove-design/SKILL.md`를 읽어 `public/*`와 `skills/cove-design/references/*` 생성 |
-| `scripts/post-release.mjs` | 릴리스 후 자동 배포·검증·스킬 동기화 실행기 | `npm run release:sync`로 호출. Cloudflare Workers 배포, 라이브 엔드포인트 버전·CORS 검증, 전역 `cove-design` 스킬 동기화를 일괄 실행 |
+| `scripts/post-release.mjs` | 릴리스 후 자동 배포·검증·스킬 동기화 실행기 | `npm run release:sync`로 호출. Cloudflare Workers 배포, 라이브 엔드포인트 버전·CORS 검증(`--verify-only` 지원), 전역 `cove-design` 스킬 동기화를 일괄 실행 |
+| `.github/workflows/deploy.yml` | GitHub 릴리스 자동 배포 워크플로 | GitHub Release 발행(`release.published`) 또는 수동 실행(`workflow_dispatch`) 시 린트·테스트·빌드·Cloudflare Workers 배포·라이브 검증 자동 실행 |
 | `skills/cove-design/` | 배포용 `cove-design` Agent Skill | `SKILL.md`와 `scripts/install.sh`만 직접 편집. `references/*.md`는 생성 결과물이므로 수동 수정 금지 |
 | `public/` | 정적 에이전트 엔드포인트(`llms.txt`, JSON 3종, `sheets/*.md`, `skill/*`, `_headers`) | 생성 결과물이므로 수동 수정 금지. 반드시 원본 수정 후 `npm run generate:specs` 실행 |
 
@@ -112,7 +113,8 @@ npm run release:sync
 배포 설정 원본은 `wrangler.jsonc`이며, 정적 자산(`dist/`)을 SPA 모드와 커스텀 도메인 `cove.design.yldst.com`으로 호스팅합니다.
 
 ### 사전 점검 및 배포
-일반 릴리스에서는 `npm run release:sync`(`scripts/post-release.mjs`)가 배포, 라이브 엔드포인트 검증, 전역 `cove-design` 스킬 동기화를 자동으로 순서대로 수행합니다. 개별 진단이나 수동 배포가 필요할 때 아래 명령을 사용합니다.
+- **원격 자동 배포 (GitHub Actions):** `.github/workflows/deploy.yml`이 GitHub Release 발행(`release.published`) 시 자동으로 린트·테스트·빌드·Cloudflare Workers 배포·라이브 검증(`node scripts/post-release.mjs --verify-only`)을 수행합니다. 저장소 시크릿에 `CLOUDFLARE_API_TOKEN`과 `CLOUDFLARE_ACCOUNT_ID`가 등록되어 있어야 합니다.
+- **로컬 릴리스 연계:** 일반 로컬 릴리스에서는 `npm run release:sync`(`scripts/post-release.mjs`)가 배포, 라이브 엔드포인트 검증, 전역 `cove-design` 스킬 동기화를 자동으로 순서대로 수행합니다. 개별 진단이나 수동 배포가 필요할 때 아래 명령을 사용합니다.
 
 ```bash
 npx wrangler whoami

@@ -61,6 +61,14 @@ async function verifyLiveEndpoints() {
   return []
 }
 
+const verifyOnly = process.argv.includes("--verify-only")
+
+if (verifyOnly) {
+  const liveResults = await verifyLiveEndpoints()
+  console.log(JSON.stringify({ version: expectedVersion, liveEndpoints: liveResults }, null, 2))
+  process.exit(0)
+}
+
 runCommand("npm", ["run", "deploy"])
 const liveResults = await verifyLiveEndpoints()
 
