@@ -17,6 +17,7 @@ Cove Design Guide (`cove-design`) 저장소의 관리 기준과 커밋, 푸시, 
 | `src/infrastructure/` | 브라우저 저장소, 클립보드, Web Crypto 어댑터, DI 컨테이너 | `presentation/` 임포트 금지 |
 | `src/presentation/` | 62종 UI 프리미티브(`components/ui/`), 모션 프리셋(`lib/motion.ts`), 14개 가이드 패널(`features/guide/`) | `src/App.tsx`에서 `TokensPanel` 외 패널은 `React.lazy`로 코드 스플리팅 유지 |
 | `scripts/generate-agent-specs.mjs` | 에이전트 스펙 및 스킬 시트 단일 생성기 | `src/domain/*`, `src/index.css`, `src/presentation/lib/motion.ts`, `skills/cove-design/SKILL.md`를 읽어 `public/*`와 `skills/cove-design/references/*` 생성 |
+| `scripts/post-release.mjs` | 릴리스 후 자동 배포·검증·스킬 동기화 실행기 | `npm run release:sync`로 호출. Cloudflare Workers 배포, 라이브 엔드포인트 버전·CORS 검증, 전역 `cove-design` 스킬 동기화를 일괄 실행 |
 | `skills/cove-design/` | 배포용 `cove-design` Agent Skill | `SKILL.md`와 `scripts/install.sh`만 직접 편집. `references/*.md`는 생성 결과물이므로 수동 수정 금지 |
 | `public/` | 정적 에이전트 엔드포인트(`llms.txt`, JSON 3종, `sheets/*.md`, `skill/*`, `_headers`) | 생성 결과물이므로 수동 수정 금지. 반드시 원본 수정 후 `npm run generate:specs` 실행 |
 
@@ -73,6 +74,8 @@ npm run build
 
 ## 5. 버전 상향, 커밋, 푸시, 릴리스 절차
 
+**필수 자동 연계 규칙:** 사용자가 "커밋·푸시·릴리스"를 요청하면 "배포"나 "스킬 동기화"를 별도로 언급하지 않더라도 중단하거나 되묻지 말고, 커밋·태그·푸시·GitHub Release 생성 직후 반드시 `npm run release:sync`까지 연속 실행해 Cloudflare Workers 배포, 라이브 검증, 전역 `cove-design` 스킬 동기화를 한 번에 완료합니다.
+
 ### SemVer 기준
 - `PATCH` (`v1.3.1`): 버그 수정, 오타·접근성·스타일 미세 보정
 - `MINOR` (`v1.4.0`): 새 컴포넌트, 새 가이드 패널, 새 토큰·규칙·모션 패턴 추가
@@ -85,10 +88,11 @@ npm run build
 
 버전을 올린 뒤 반드시 `npm run build`를 실행해 `public/*`와 `skills/cove-design/references/*`에 새 버전을 반영합니다.
 
-### 커밋 및 GitHub 릴리스 명령
+### 커밋, GitHub 릴리스, 자동 배포 및 스킬 동기화 명령
 - 커밋 메시지는 Conventional Commits(`feat:`, `fix:`, `docs:`, `refactor:`, `chore:`) 영문 형식을 사용합니다.
 - 커밋 메시지와 릴리스 노트에 생성 도구명, 모델명, `Co-Authored-By` 줄을 넣지 않습니다.
-- 브랜치는 `main`을 기준으로 하며, 릴리스 시 annotated 태그(`vX.Y.Z`)와 GitHub Release를 함께 생성합니다.
+- 릴리스 노트에 백틱 코드가 포함되므로 `gh release create`에는 반드시 단일 따옴표 heredoc(`--notes-file - <<'EOF'`)을 사용해 셸 치환을 막습니다.
+- 브랜치는 `main`을 기준으로 하며, 릴리스 시 annotated 태그(`vX.Y.Z`), GitHub Release, `npm run release:sync`(배포·라이브 검증·전역 스킬 동기화)를 순서대로 끝까지 실행합니다.
 
 ```bash
 git status -sb
@@ -97,7 +101,10 @@ git commit -m "feat: <concise change summary> for vX.Y.Z"
 git tag -a vX.Y.Z -m "Release Cove Design Guide vX.Y.Z"
 git push origin main
 git push origin vX.Y.Z
-gh release create vX.Y.Z --title "Cove Design Guide vX.Y.Z" --notes "<release highlights>"
+gh release create vX.Y.Z --title "Cove Design Guide vX.Y.Z" --notes-file - <<'EOF'
+<release highlights>
+EOF
+npm run release:sync
 ```
 
 ## 6. Cloudflare Workers 배포 및 라이브 검증
@@ -105,6 +112,8 @@ gh release create vX.Y.Z --title "Cove Design Guide vX.Y.Z" --notes "<release hi
 배포 설정 원본은 `wrangler.jsonc`이며, 정적 자산(`dist/`)을 SPA 모드와 커스텀 도메인 `cove.design.yldst.com`으로 호스팅합니다.
 
 ### 사전 점검 및 배포
+일반 릴리스에서는 `npm run release:sync`(`scripts/post-release.mjs`)가 배포, 라이브 엔드포인트 검증, 전역 `cove-design` 스킬 동기화를 자동으로 순서대로 수행합니다. 개별 진단이나 수동 배포가 필요할 때 아래 명령을 사용합니다.
+
 ```bash
 npx wrangler whoami
 npx wrangler deploy --dry-run

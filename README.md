@@ -78,6 +78,7 @@ npm run lint
 npm test
 npm run build
 npm run deploy
+npm run release:sync
 ```
 
 ## 라이선스
